@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramon Macedo · Automação de processos, dados e BI</title>
+<meta name="description" content="Da sala de aula aos dashboards: automatizo processos e transformo dados em decisões. Portfólio de Ramon Macedo, Analista Pedagógico em São Paulo.">
+<meta name="theme-color" content="#171717">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ramon Macedo · Automação de processos, dados e BI">
+<meta property="og:description" content="Da sala de aula aos dashboards: automatizo processos e transformo dados em decisões.">
+<meta property="og:url" content="https://byramonmacedo.github.io/">
+<meta property="og:image" content="https://byramonmacedo.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc-down" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 10.19h-2.89c-2.37 0-4.3-1.93-4.3-4.3V3c0-.55-.45-1-1-1H8.07C4.99 2 2.5 4 2.5 7.57v8.86C2.5 20 4.99 22 8.07 22h7.86c3.08 0 5.57-2 5.57-5.57v-5.24c0-.55-.45-1-1-1Zm-8.22 4.59-2 2c-.07.07-.16.13-.25.16a.7.7 0 0 1-.56 0 .72.72 0 0 1-.23-.15l-.02-.02-2-2a.754.754 0 0 1 0-1.06c.29-.29.77-.29 1.06 0l.72.74v-4.2c0-.41.34-.75.75-.75s.75.34.75.75v4.19l.72-.72c.29-.29.77-.29 1.06 0 .29.29.29.77 0 1.06ZM17.43 8.81c.95.01 2.27.01 3.4.01.57 0 .87-.67.47-1.07-1.44-1.45-4.02-4.06-5.5-5.54-.41-.41-1.12-.13-1.12.44v3.49c0 1.46 1.24 2.67 2.75 2.67Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M17 3.5H7c-3 0-5 1.5-5 5v7c0 3.5 2 5 5 5h10c3 0 5-1.5 5-5v-7c0-3.5-2-5-5-5Zm.47 6.09-3.13 2.5c-.66.53-1.5.79-2.34.79-.84 0-1.69-.26-2.34-.79l-3.13-2.5a.77.77 0 0 1-.12-1.06c.26-.32.73-.38 1.05-.12l3.13 2.5c.76.61 2.05.61 2.81 0l3.13-2.5c.32-.26.8-.21 1.05.12.27.32.22.8-.1 1.06Z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M9.09 11.5H4.04c.09-5.25 1.12-6.12 4.34-8.03.37-.22.49-.69.27-1.07a.783.783 0 0 0-1.07-.26C3.79 4.25 2.5 5.58 2.5 11.27v5.17c0 1.66 1.35 3 3 3h3.59c1.76 0 3-1.24 3-3V14.5c0-1.75-1.24-3-3-3Zm9.92 0h-5.05c.09-5.25 1.12-6.12 4.34-8.03.37-.22.49-.69.27-1.07a.785.785 0 0 0-1.08-.26c-3.79 2.11-5.08 3.44-5.08 9.13v5.17c0 1.66 1.35 3 3 3h3.6c1.76 0 3-1.24 3-3V14.5c0-1.75-1.24-3-3-3Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM20 20l-4.6-4.6M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8c0 .8.86 1.28 1.53.86l10.1-6.4a1 1 0 0 0 0-1.72L9.53 4.74C8.86 4.32 8 4.8 8 5.6Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="3.6"/><rect x="8.9" y="8.9" width="6.2" height="6.2" rx="1.6"/><path d="M9 2.4v2.8M15 2.4v2.8M9 18.8v2.8M15 18.8v2.8M2.4 9h2.8M2.4 15h2.8M18.8 9h2.8M18.8 15h2.8"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><g fill="none" stroke="var(--hole,#1D2939)" stroke-width="1.7"><path d="M2.3 12h19.4M12 2c2.7 2.8 4.1 6.4 4.1 10S14.7 19.2 12 22c-2.7-2.8-4.1-6.4-4.1-10S9.3 4.8 12 2Z"/><path d="M4.2 6.9c2.3.9 5 1.4 7.8 1.4s5.5-.5 7.8-1.4M4.2 17.1c2.3-.9 5-1.4 7.8-1.4s5.5.5 7.8 1.4"/></g></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path fill="currentColor" d="M16.83 15.64c.67-.44 1.55.04 1.55.84v1.29c0 1.27-.99 2.63-2.18 3.03l-3.19 1.06c-.56.19-1.47.19-2.02 0L7.8 20.8c-1.2-.4-2.18-1.76-2.18-3.03v-1.3c0-.79.88-1.27 1.54-.84l2.06 1.34c.79.53 1.79.79 2.79.79 1 0 2-.26 2.79-.79l2.03-1.33ZM19.98 6.46l-5.99-3.93c-1.08-.71-2.86-.71-3.94 0L4.03 6.46c-1.93 1.25-1.93 4.08 0 5.34l1.6 1.04 4.42 2.88c1.08.71 2.86.71 3.94 0l4.39-2.88 1.37-.9v3.06c0 .41.34.75.75.75s.75-.34.75-.75v-4.92c.4-1.29-.01-2.79-1.27-3.62Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.9 4.6 3.7 7.6 9.5 9.5-5.8 1.9-8.6 4.9-9.5 9.5-.9-4.6-3.7-7.6-9.5-9.5 5.8-1.9 8.6-4.9 9.5-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.7 6.1 4.9 10.3 11 11-6.1.7-10.3 4.9-11 11-.7-6.1-4.9-10.3-11-11 6.1-.7 10.3-4.9 11-11Z"/></symbol>
+</svg>
+
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav" id="nav" aria-label="Principal">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#inicio" data-spy="inicio" class="on">Início</a>
+    <a href="#sobre" data-spy="sobre">Sobre</a>
+    <a href="#servicos" data-spy="servicos">Serviços</a>
+    <a href="#inicio" class="brand" aria-label="Ramon Macedo, voltar ao início">Ramon Macedo</a>
+    <a href="curriculo.html">Currículo</a>
+    <a href="#projetos" data-spy="projetos">Projetos</a>
+    <a href="#contato" data-spy="contato">Contato</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </nav>
+  <div class="menu" id="menu" hidden>
+    <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="curriculo.html">Currículo</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-top">
+    <div class="hello"><span class="pill">Olá!</span>
+      <svg class="dd dd-1" viewBox="0 0 34 36" aria-hidden="true"><path d="M3 22c3-6 4-12 3-19M12 27c5-4 9-8 12-14M18 33c5-2 9-4 13-8" fill="none" stroke="#FD853A" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <h1 class="hero-t"><span class="ln"><span>Eu sou <em>Ramon</em>,</span></span> <span class="ln"><span>Analista Pedagógico</span></span></h1>
+    <svg class="dd dd-2" viewBox="0 0 76 92" aria-hidden="true"><path d="M60 4C44 6 28 12 16 22M66 26C50 34 34 46 24 62M70 52c-6 10-10 22-10 36" fill="none" stroke="#FEB273" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-quote">
+      <svg class="q" aria-hidden="true"><use href="#i-quote"/></svg>
+      <p>Da sala de aula aos dashboards: automatizo processos e transformo dados em decisões.</p>
+    </div>
+    <div class="hero-stat">
+      <b><span data-count="21">21</span> automações</b>
+      <span>em uso real, em dois sistemas</span>
+    </div>
+    <div class="hero-photo">
+      <span class="arc" aria-hidden="true"></span>
+      <img src="assets/img/ramon.webp" srcset="assets/img/ramon-560.webp 560w, assets/img/ramon.webp 832w" sizes="(max-width: 760px) 78vw, 452px" width="832" height="1148" alt="Ramon Macedo, de camisa preta e braços cruzados" fetchpriority="high">
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-or" href="#projetos">Projetos <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="btn btn-glass" href="assets/Ramon_Macedo_CV.pdf" download="Ramon_Macedo_CV.pdf">Currículo <svg class="doc" aria-hidden="true"><use href="#i-doc-down"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="sec dark round services" id="servicos">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="blobs" aria-hidden="true">
+    <img class="blob b1" src="assets/img/blob-1.webp" alt="" width="280" height="325" loading="lazy">
+    <img class="blob b2" src="assets/img/blob-2.webp" alt="" width="156" height="159" loading="lazy">
+    <img class="blob b3" src="assets/img/blob-3.webp" alt="" width="405" height="594" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sv-head">
+      <h2 class="h2 light rv">O que eu <em>faço</em></h2>
+      <p class="rv" style="--d:.1s">Mapeio o processo com quem faz a tarefa, automatizo em etapas pequenas, testo em homologação e acompanho em produção.</p>
+    </div>
+    <div class="sv-cards" id="svCards">
+      <article class="sv-card rv" style="--d:.05s">
+        <h3>Automação de processos</h3>
+        <p>Bots agendados, webhooks e Power Automate no lugar do copiar e colar.</p>
+        <div class="sv-stack"><span></span><span></span><img src="assets/img/hub-calendario.webp" alt="Tela do calendário da equipe no hub interno, com dados fictícios" width="1440" height="820" loading="lazy"></div>
+        <a class="sv-go" href="#automacoes" aria-label="Ver as automações"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </article>
+      <article class="sv-card rv" style="--d:.15s">
+        <h3>Integração por API</h3>
+        <p>Discord, Supabase, PostgreSQL e Excel conversando sem digitação.</p>
+        <div class="sv-stack"><span></span><span></span><img src="assets/img/hub-chamado.webp" alt="Tela de abertura de chamado no hub interno, com dados fictícios" width="1440" height="820" loading="lazy"></div>
+        <a class="sv-go" href="#hub" aria-label="Ver o hub por dentro"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </article>
+      <article class="sv-card rv" style="--d:.25s">
+        <h3>Dados e painéis</h3>
+        <p>Bases tratadas com Python e SQL, painéis em Power BI e Excel.</p>
+        <div class="sv-stack"><span></span><span></span><img src="assets/img/hub-painel.webp" alt="Painel de chamados do hub interno, com dados fictícios" width="1440" height="820" loading="lazy"></div>
+        <button class="sv-go" type="button" data-open="bi" aria-label="Abrir o BI"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></button>
+      </article>
+    </div>
+    <div class="dots on-dark" id="svDots" role="tablist" aria-label="Serviços">
+      <button type="button" class="on" aria-label="Automação de processos"></button>
+      <button type="button" aria-label="Integração por API"></button>
+      <button type="button" aria-label="Dados e painéis"></button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="sec exp" id="sobre">
+  <div class="wrap">
+    <h2 class="h2 center rv">Minha <em>experiência</em></h2>
+    <ol class="tl" id="tl">
+      <li class="tl-item">
+        <div class="tl-co rv"><h3>Zouphy</h3><span>2026 – atual</span></div>
+        <span class="tl-dot" aria-hidden="true"><i></i></span>
+        <div class="tl-role rv" style="--d:.08s">
+          <h3>Analista Pedagógico</h3>
+          <ul class="bul">
+            <li><b>Automação de processos de suporte:</b> formulário web, webhook do Discord e fluxo no Power Automate registram chamados e demandas no Excel em poucos minutos, eliminando a digitação manual.</li>
+            <li><b>Integração entre sistemas por API:</b> Hub Interno de suporte com Supabase (PostgreSQL, TypeScript) e API do Discord, que marca automaticamente os responsáveis de cada chamado.</li>
+            <li><b>Bot agendado em produção (pg_cron):</b> detecta números de chamado, avisa a disponibilidade em homologação e envia lembretes diários, com monitoramento e ajustes conforme o uso da equipe.</li>
+            <li><b>Relatórios operacionais e dashboards:</b> painéis de chamados (vinculados ao Zendesk), demandas e atividades atualizados pelas planilhas; extração de PDF com Python para bases tratadas em Power BI e Excel.</li>
+            <li><b>Mapeamento de processos e regras de negócio</b> com áreas de negócio e equipe técnica, testes e validação de funcionalidades em homologação e documentação das soluções em tutoriais.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-co rv"><h3>Instituto Caravana</h3><span>2025 – 2026</span></div>
+        <span class="tl-dot" aria-hidden="true"><i></i></span>
+        <div class="tl-role rv" style="--d:.08s"><h3>Educador Social</h3><p>Oficinas com realidade virtual e educação ambiental; acompanhamento de demandas, prazos e fluxos operacionais.</p></div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-co rv"><h3>TRIEduc</h3><span>2025 · freelancer</span></div>
+        <span class="tl-dot" aria-hidden="true"><i></i></span>
+        <div class="tl-role rv" style="--d:.08s"><h3>Conteúdo e materiais avaliativos</h3><p>Elaboração e revisão de questões e materiais avaliativos.</p></div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-co rv"><h3>Secretaria da Educação de SP</h3><span>2021 – 2024</span></div>
+        <span class="tl-dot" aria-hidden="true"><i></i></span>
+        <div class="tl-role rv" style="--d:.08s"><h3>Professor da Educação Básica</h3><p>Planejamento de atividades para várias turmas e organização de prazos e demandas em alta carga operacional.</p></div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-co rv"><h3>Elife Brasil</h3><span>2018 – 2019 · estágio</span></div>
+        <span class="tl-dot" aria-hidden="true"><i></i></span>
+        <div class="tl-role rv" style="--d:.08s"><h3>Estágio em Conteúdo Digital</h3><p>Produção de conteúdo e análise de engajamento com Excel e Power BI. Foi meu primeiro uso de Power BI no trabalho.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section class="sec why round" id="porque">
+  <div class="wrap center">
+    <h2 class="h2 rv">Por que <em>me contratar</em>?</h2>
+    <p class="why-p rv" style="--d:.08s">Venho da educação: licenciado em Filosofia, fui professor da rede estadual de SP, educador social no Instituto Caravana e elaborei materiais avaliativos na TRIEduc. Hoje, como Analista Pedagógico na Zouphy, uno esse olhar de escola à automação e aos dados.</p>
+    <div class="why-stats rv" style="--d:.16s">
+      <div><b><span data-count="4">4</span> anos</b><span>em sala de aula (2021 – 2024)</span></div>
+      <div><b data-count="21">21</b><span>automações em uso real</span></div>
+    </div>
+    <a class="btn btn-or btn-sm rv" style="--d:.22s" href="#contato">Fale comigo</a>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="sec projects" id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">Projetos em<br><em>destaque</em></h2>
+      <a class="btn btn-or btn-sm rv" style="--d:.1s" href="#automacoes">Ver automações</a>
+    </div>
+    <div class="pj-grid" id="pjGrid">
+      <article class="pj-card pj-zouphy rv is-on" data-p="0" data-open="zouphy" tabindex="0" role="button" aria-label="Abrir o projeto Zouphy Suporte: vídeo e detalhes">
+        <video class="pj-media" muted loop playsinline preload="metadata" poster="assets/img/poster-hub.webp" aria-hidden="true"><source src="assets/video/hub-tour.mp4" type="video/mp4; codecs=avc1.640028"><source src="assets/video/hub-tour.webm" type="video/webm"></video>
+        <span class="pj-shade" aria-hidden="true"></span>
+        <h3 class="pj-title">Zouphy Suporte</h3>
+        <span class="pj-open" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></span>
+        <span class="pj-badge"><svg aria-hidden="true"><use href="#i-play"/></svg>Vídeo · 41 s</span>
+      </article>
+      <article class="pj-card pj-bi rv" style="--d:.1s" data-p="1" data-open="bi" tabindex="0" role="button" aria-label="Abrir o BI interativo">
+        <div class="pj-bi-win" aria-hidden="true"><iframe data-src="demos/bi/?demo=1" title="BI de uso do AVA pelos professores, em demonstração automática" tabindex="-1" loading="lazy"></iframe></div>
+        <span class="pj-shade" aria-hidden="true"></span>
+        <h3 class="pj-title">BI</h3>
+        <span class="pj-open" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></span>
+        <span class="pj-badge"><i class="live" aria-hidden="true"></i>Ao vivo · clique para usar</span>
+      </article>
+      <article class="pj-card pj-poiesis rv" data-p="2" data-open="poiesis" tabindex="0" role="button" aria-label="Abrir o projeto Poiesis: vídeo e detalhes">
+        <video class="pj-media" muted loop playsinline preload="metadata" poster="assets/img/poster-poiesis.webp" aria-hidden="true"><source src="assets/video/poiesis-tour.mp4" type="video/mp4; codecs=avc1.640028"><source src="assets/video/poiesis-tour.webm" type="video/webm"></video>
+        <span class="pj-shade" aria-hidden="true"></span>
+        <h3 class="pj-title">Poiesis</h3>
+        <span class="pj-open" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></span>
+        <span class="pj-badge"><svg aria-hidden="true"><use href="#i-play"/></svg>Vídeo · 27 s</span>
+      </article>
+      <div class="pj-info rv" style="--d:.1s">
+        <div class="dots" id="pjDots" role="tablist" aria-label="Projetos">
+          <button type="button" class="on" role="tab" aria-selected="true" aria-label="Zouphy Suporte"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="BI"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Poiesis"></button>
+        </div>
+        <div class="pj-swap" id="pjSwap" aria-live="polite">
+          <ul class="tags" id="pjTags"></ul>
+          <h3 class="pj-name"><span id="pjName"></span><button type="button" class="round-or" id="pjGo" aria-label="Abrir projeto"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></button></h3>
+          <p class="pj-desc" id="pjDesc"></p>
+          <p class="pj-note" id="pjNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB 3D -->
+<section class="hub3d" id="hub" aria-label="Por dentro do Zouphy Suporte">
+  <div class="h3-pin">
+    <div class="waves" aria-hidden="true"></div>
+    <div class="h3-glow" aria-hidden="true"></div>
+    <div class="h3-head">
+      <span class="kicker">Zouphy Suporte · por dentro</span>
+      <h2 class="h2 light">Do Discord à planilha, <em>sem copiar e colar</em></h2>
+    </div>
+    <div class="h3-stage" id="h3Stage">
+      <div class="h3-scene" id="h3Scene">
+        <figure class="h3-card" data-i="0"><img src="assets/img/hub-painel.webp" srcset="assets/img/hub-painel.webp 1440w, assets/img/hub-painel@2x.webp 2880w" sizes="(min-width: 760px) 86vw, 92vw" width="1440" height="820" alt="Painel do hub: 27 chamados em aberto, 82,5% entregues e filtros por município (dados fictícios)" loading="lazy"><button type="button" class="h3-zoom" data-zoom="0" aria-label="Ampliar a tela do painel"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</button></figure>
+        <figure class="h3-card" data-i="1"><img src="assets/img/hub-chamado.webp" srcset="assets/img/hub-chamado.webp 1440w, assets/img/hub-chamado@2x.webp 2880w" sizes="(min-width: 760px) 86vw, 92vw" width="1440" height="820" alt="Formulário de chamado preenchido, com prévia da mensagem que vai ao canal da equipe (dados fictícios)" loading="lazy"><button type="button" class="h3-zoom" data-zoom="1" aria-label="Ampliar a tela de chamado"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</button></figure>
+        <figure class="h3-card" data-i="2"><img src="assets/img/hub-calendario.webp" srcset="assets/img/hub-calendario.webp 1440w, assets/img/hub-calendario@2x.webp 2880w" sizes="(min-width: 760px) 86vw, 92vw" width="1440" height="820" alt="Calendário da equipe com eventos por categoria e município (dados fictícios)" loading="lazy"><button type="button" class="h3-zoom" data-zoom="2" aria-label="Ampliar a tela do calendário"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Ampliar</button></figure>
+      </div>
+    </div>
+    <ol class="h3-steps" id="h3Steps">
+      <li><button type="button" data-step="0"><span class="n">01</span><b>Painel</b><span class="t">Chamados, demandas e atividades lidos das próprias planilhas, com filtro por município e mês.</span><i class="bar"><i></i></i></button></li>
+      <li><button type="button" data-step="1"><span class="n">02</span><b>Chamado</b><span class="t">Login pelo Discord; o chamado vai ao canal da equipe técnica pelo servidor e entra na fila que o Power Automate grava no Excel.</span><i class="bar"><i></i></i></button></li>
+      <li><button type="button" data-step="2"><span class="n">03</span><b>Calendário</b><span class="t">Avisos automáticos 1 semana, 3 dias e no dia de cada evento; o que cairia no fim de semana vai na sexta.</span><i class="bar"><i></i></i></button></li>
+    </ol>
+    <p class="h3-note">Réplicas das telas com dados e nomes fictícios.</p>
+  </div>
+</section>
+
+<!-- POIESIS -->
+<section class="sec poiesis" id="poiesis">
+  <div class="wrap po-grid">
+    <div class="po-copy">
+      <div class="po-brand rv"><img src="assets/img/poiesis-mark.png" alt="" width="44" height="44"><span class="kicker">Produto próprio · Flutter e Supabase</span></div>
+      <h2 class="h2 rv" style="--d:.06s">Poiesis: a gestão do pequeno negócio <em>no celular</em></h2>
+      <p class="po-lead rv" style="--d:.12s">Começou como registro de vendas e virou gestão completa: comandas, fiado, estoque, agenda sincronizada com o Google Agenda, fluxo de caixa e capital de giro no modelo do Sebrae. Funciona sem internet e sincroniza quando há rede.</p>
+      <ul class="po-list rv" style="--d:.18s">
+        <li><b>Problema:</b> vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta, e sem saber quanto dinheiro estava parado no estoque.</li>
+        <li><b>Solução:</b> app que grava no aparelho e sincroniza com o Supabase, com permissões por pessoa e regras de acesso no PostgreSQL.</li>
+        <li><b>Resultado:</b> 163 arquivos Dart e 58 arquivos de teste; as regras de acesso são testadas antes de cada APK, publicado sem passo manual.</li>
+      </ul>
+      <div class="po-actions rv" style="--d:.24s">
+        <button type="button" class="btn btn-or btn-sm" data-open="poiesis"><svg aria-hidden="true"><use href="#i-play"/></svg>Ver o tour em vídeo</button>
+        <span>Telas redesenhadas com loja e valores de exemplo.</span>
+      </div>
+    </div>
+    <div class="po-stage" id="poStage" aria-label="Telas do Poiesis">
+      <button type="button" class="ph ph-1" data-zoom-po="0"><img src="assets/img/poiesis-agenda.webp" width="544" height="1120" alt="Agenda do Poiesis sincronizada com o Google Agenda (dados de exemplo)" loading="lazy"></button>
+      <button type="button" class="ph ph-2" data-zoom-po="1"><img src="assets/img/poiesis-inicio.webp" width="544" height="1120" alt="Tela inicial do Poiesis com vendas, lucro e fiado do dia (dados de exemplo)" loading="lazy"></button>
+      <button type="button" class="ph ph-3" data-zoom-po="2"><img src="assets/img/poiesis-caixa.webp" width="544" height="1120" alt="Capital de giro calculado pelo Poiesis no modelo do Sebrae (dados de exemplo)" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMAÇÕES -->
+<section class="sec dark round autos" id="automacoes">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="wrap center au-head">
+    <svg class="spk spk-1" aria-hidden="true"><use href="#i-spark"/></svg>
+    <svg class="spk spk-2" aria-hidden="true"><use href="#i-spark"/></svg>
+    <svg class="dd dd-3" viewBox="0 0 34 36" aria-hidden="true"><path d="M3 22c3-6 4-12 3-19M12 27c5-4 9-8 12-14M18 33c5-2 9-4 13-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <h2 class="h2 light rv">Tudo o que foi<br><em>automatizado</em></h2>
+    <p class="lead rv" style="--d:.08s">21 automações em uso real, em dois sistemas. Cada uma substituiu uma tarefa que alguém fazia à mão.</p>
+    <div class="au-filter rv" style="--d:.14s" role="group" aria-label="Filtrar automações">
+      <button type="button" class="on" data-f="all" aria-pressed="true">Todas <span>21</span></button>
+      <button type="button" data-f="zo" aria-pressed="false">Zouphy Suporte <span>15</span></button>
+      <button type="button" data-f="po" aria-pressed="false">Poiesis <span>6</span></button>
+    </div>
+  </div>
+  <div class="au-rail rv" style="--d:.18s">
+    <button type="button" class="au-nav prev" id="auPrev" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+    <div class="au-track" id="auTrack" tabindex="0" aria-label="Lista de automações (role para os lados)"></div>
+    <button type="button" class="au-nav next" id="auNext" aria-label="Próxima"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec cta" id="contato">
+  <div class="wrap center">
+    <h2 class="h2 rv">Tem uma vaga em aberto?<br><em>Vamos conversar</em></h2>
+    <div class="mailbox rv" style="--d:.1s">
+      <span class="mb-ic" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+      <a class="mb-mail" href="mailto:ramon.macedo.1999@gmail.com" id="mailAddr">ramon.macedo.1999@gmail.com</a>
+      <button type="button" class="btn btn-or btn-xs" id="copyMail"><span>Copiar</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-band">
+    <div class="mq-run" id="mqRun"></div>
+  </div>
+</div>
+
+<!-- FORMAÇÃO -->
+<section class="sec edu" id="formacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">Minha<br><em>formação</em></h2>
+      <a class="btn btn-or btn-sm rv" style="--d:.1s" href="curriculo.html">Ver currículo</a>
+    </div>
+    <div class="edu-grid">
+      <article class="edu rv">
+        <div class="edu-top"><div class="edu-card c-or"><svg class="edu-ic" aria-hidden="true"><use href="#i-cpu"/></svg></div><a class="edu-go" href="curriculo.html#formacao" aria-label="Bacharelado em Inteligência Artificial no currículo"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
+        <span class="chip">Em curso</span>
+        <div class="meta"><span>UNIVESP</span><span>2026 – 2030</span></div>
+        <h3>Bacharelado em Inteligência Artificial</h3>
+      </article>
+      <article class="edu rv" style="--d:.1s">
+        <div class="edu-top"><div class="edu-card c-ink" style="--hole:#1D2939"><svg class="edu-ic" aria-hidden="true"><use href="#i-globe"/></svg></div><a class="edu-go" href="curriculo.html#formacao" aria-label="Pós-graduação em Política e Relações Internacionais no currículo"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
+        <span class="chip">Pós-graduação</span>
+        <div class="meta"><span>FAAP</span><span>2025</span></div>
+        <h3>Política e Relações Internacionais</h3>
+      </article>
+      <article class="edu rv" style="--d:.2s">
+        <div class="edu-top"><div class="edu-card c-pe"><svg class="edu-ic" aria-hidden="true"><use href="#i-cap"/></svg></div><a class="edu-go" href="curriculo.html#formacao" aria-label="Licenciatura em Filosofia no currículo"><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
+        <span class="chip">Licenciatura</span>
+        <div class="meta"><span>FAPCOM</span><span>2017 – 2020</span></div>
+        <h3>Licenciatura em Filosofia</h3>
+      </article>
+    </div>
+    <p class="courses rv">Cursos: Cultura Digital na Educação (Mackenzie, 2025) · Inteligência Artificial (EBAC, 2025)</p>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="foot" id="rodape">
+  <div class="wrap">
+    <div class="ft-top">
+      <h2 class="h2 light">Vamos nos <em>conectar</em></h2>
+      <a class="btn btn-or btn-sm" href="https://wa.me/5511948462577" target="_blank" rel="noopener">Fale comigo <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    </div>
+    <div class="ft-cols">
+      <div class="ft-me">
+        <b class="ft-name">Ramon Macedo</b>
+        <p>Procuro vagas em automação de processos, dados e BI, integração de sistemas e também na área da educação.</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/ramon-eduardo-macedo/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://github.com/byramonmacedo" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a href="https://wa.me/5511948462577" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+          <a href="mailto:ramon.macedo.1999@gmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <nav class="ft-col" aria-label="Rodapé">
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="curriculo.html">Currículo</a><a href="#projetos">Projetos</a>
+      </nav>
+      <div class="ft-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5511948462577" target="_blank" rel="noopener">(11) 94846-2577</a>
+        <a href="mailto:ramon.macedo.1999@gmail.com">ramon.macedo.1999@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ramon-eduardo-macedo/" target="_blank" rel="noopener">in/ramon-eduardo-macedo</a>
+      </div>
+      <div class="ft-col">
+        <h4>Repositórios</h4>
+        <p>Privados: mostro em entrevista.<br>GitHub: <a href="https://github.com/byramonmacedo" target="_blank" rel="noopener">byramonmacedo</a></p>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© 2026 Ramon Macedo</span><span>Nomes de pessoas e escolas nas imagens são fictícios ou ocultados</span></div>
+  </div>
+</footer>
+
+<!-- VISUALIZADOR DE PROJETO -->
+<dialog class="viewer" id="viewer" aria-labelledby="vwTitle">
+  <div class="vw-box">
+    <header class="vw-head">
+      <div><span class="kicker" id="vwKicker"></span><h2 id="vwTitle"></h2></div>
+      <button type="button" class="vw-x" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="vw-body" id="vwBody"></div>
+  </div>
+</dialog>
+
+<!-- AMPLIAR IMAGEM -->
+<dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
+  <button type="button" class="lb-x" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Imagem anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+  <figure class="lb-fig"><div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Próxima imagem"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="tpl-zouphy">
+  <div class="vw-video"><video controls playsinline preload="metadata" poster="assets/img/poster-hub.webp"><source src="assets/video/hub-tour.mp4" type="video/mp4; codecs=avc1.640028"><source src="assets/video/hub-tour.webm" type="video/webm"></video></div>
+  <p class="vw-cap">Tour pelas telas do hub: painel, abertura de chamado e calendário. Réplica com dados e nomes fictícios.</p>
+  <div class="psr">
+    <div><h3>Problema</h3><ul><li>Chamados abertos à mão no Discord e copiados um a um para planilhas.</li><li>Ninguém sabia em tempo real quem estava com o quê nem quando uma entrega chegava em homologação.</li><li>Indicadores montados à mão a partir de três planilhas.</li></ul></div>
+    <div><h3>Solução</h3><ul><li>Site interno com login pelo Discord, só para membros do servidor da equipe.</li><li>Funções serverless em TypeScript que enviam, leem e conferem mensagens.</li><li>Fila no PostgreSQL lida pelo Power Automate, que grava cada envio na aba certa do Excel.</li><li>Rotinas agendadas (pg_cron) que avisam, lembram e publicam relatórios sozinhas.</li></ul></div>
+    <div><h3>Resultado</h3><ul><li><b>2.822</b> atividades já registradas pelo hub, em uso real.</li><li>Erros por minuto caíram de <b>8 para 0</b> após a leitura em lote.</li><li><b>209</b> eventos no calendário compartilhado e <b>301</b> avisos disparados pelo bot.</li></ul><p class="src">Números do banco de produção em 07/12/2026.</p></div>
+  </div>
+  <div class="vw-gal" data-gal="hub"></div>
+  <ul class="tags"><li>Power Automate</li><li>Supabase</li><li>PostgreSQL</li><li>TypeScript</li><li>API</li><li>Excel</li></ul>
+  <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
+</template>
+
+<template id="tpl-bi">
+  <div class="vw-bi"><iframe src="about:blank" data-src="demos/bi/" title="BI de uso do AVA pelos professores (dados fictícios)"></iframe></div>
+  <p class="vw-cap">Painel que desenhei no Figma, recriado em código. Troque o período, filtre a unidade, passe o mouse nos gráficos e exporte o ranking em CSV. Dados, escolas e rede são fictícios.</p>
+  <div class="vw-actions"><a class="btn btn-ghost btn-xs" href="demos/bi/" target="_blank" rel="noopener">Abrir em tela cheia <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
+</template>
+
+<template id="tpl-poiesis">
+  <div class="vw-video"><video controls playsinline preload="metadata" poster="assets/img/poster-poiesis.webp"><source src="assets/video/poiesis-tour.mp4" type="video/mp4; codecs=avc1.640028"><source src="assets/video/poiesis-tour.webm" type="video/webm"></video></div>
+  <p class="vw-cap">Tour pelas telas: nova venda sem internet, sincronização, agenda e capital de giro. Telas redesenhadas com loja e valores de exemplo.</p>
+  <div class="psr">
+    <div><h3>Problema</h3><ul><li>Vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta.</li><li>Sem saber quanto dinheiro estava parado no estoque nem quanto era preciso para girar o mês.</li><li>Era preciso vender mesmo sem sinal de internet.</li></ul></div>
+    <div><h3>Solução</h3><ul><li>App Flutter que grava no aparelho e sincroniza com o Supabase quando há rede.</li><li>Agenda de encomendas e serviços ligada ao Google Agenda, com aviso antes do horário.</li><li>Fluxo de caixa e capital de giro calculados pela planilha do Sebrae.</li><li>Permissões por pessoa: o dono vê tudo; cada funcionário, só o que foi liberado.</li></ul></div>
+    <div><h3>Resultado</h3><ul><li><b>163</b> arquivos Dart no app e <b>58</b> arquivos de teste.</li><li>Regras de acesso testadas no PostgreSQL antes de cada APK.</li><li>APK publicado na release sem passo manual (GitHub Actions).</li></ul></div>
+  </div>
+  <div class="vw-gal phones" data-gal="poiesis"></div>
+  <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
+  <p class="vw-foot">Repositório privado: mostro o app e o código em entrevista.</p>
+</template>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

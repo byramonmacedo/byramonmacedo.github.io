@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI · Uso do AVA pelos professores (demonstração com dados fictícios)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bi.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Menu dos painéis">
+    <div class="brand">
+      <span class="brand-ico"><svg viewBox="0 0 24 24"><path d="M7 17V11M12 17V7M17 17v-4"/></svg></span>
+      <span class="brand-txt">Painéis</span>
+    </div>
+    <button class="side-group" type="button" aria-expanded="true">
+      <span class="lbl">Painéis</span>
+      <svg viewBox="0 0 24 24" class="chev"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+    <nav class="side-nav">
+      <a href="#" class="side-item is-active" data-soon="0" aria-current="page"><i class="dot"></i><span>Uso do AVA</span></a>
+      <a href="#" class="side-item" data-soon="1"><i class="dot"></i><span>BI Acadêmico</span></a>
+      <a href="#" class="side-item" data-soon="1"><i class="dot"></i><span>BI RH</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="level">
+        <b>Nível 08</b>
+        <div class="level-bar"><i style="width:68%"></i></div>
+        <small>550 XP para o nível 09</small>
+      </div>
+      <a href="#" class="help" data-soon="1">Ajuda e suporte</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="collapse" type="button" aria-label="Recolher menu" title="Recolher menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+      </button>
+      <form class="search" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
+        <input type="search" placeholder="Buscar indicador ou unidade escolar" aria-label="Buscar indicador ou unidade escolar">
+        <kbd>Enter</kbd>
+      </form>
+      <div class="top-right">
+        <span class="xp">Nível 08 · 2.450 XP</span>
+        <button type="button" class="btn-ghost" data-soon="1">Módulos</button>
+        <span class="avatar" aria-label="Usuário de demonstração">RM</span>
+      </div>
+    </header>
+
+    <main class="content" id="content" tabindex="-1">
+      <nav class="crumbs" aria-label="Trilha">
+        <a href="#" data-soon="1">Início</a><span>/</span><a href="#" data-top="1">Painéis</a><span>/</span><b>Uso do AVA pelos professores</b>
+      </nav>
+
+      <div class="head">
+        <span class="head-ico"><svg viewBox="0 0 24 24"><path d="M7 17V11M12 17V7M17 17v-4"/></svg></span>
+        <div class="head-txt">
+          <h1>Uso do AVA pelos professores</h1>
+          <p class="meta">
+            <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Rede municipal (exemplo)</span>
+            <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/></svg>Acesso: Secretaria de Educação</span>
+            <span class="upd">Atualizado hoje às 08:12</span>
+          </p>
+        </div>
+        <button class="btn-export" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>Exportar
+        </button>
+      </div>
+
+      <section class="card filters" aria-label="Filtros">
+        <div class="f-col">
+          <span class="f-lbl">Período</span>
+          <div class="seg" role="tablist" aria-label="Período">
+            <button type="button" role="tab" class="is-on" aria-selected="true" data-period="anual">Anual</button>
+            <button type="button" role="tab" aria-selected="false" data-period="mensal">Mensal</button>
+            <button type="button" role="tab" aria-selected="false" data-period="personalizado">Personalizado</button>
+          </div>
+        </div>
+        <div class="f-col f-dyn" data-show="anual">
+          <span class="f-lbl">Ano letivo</span>
+          <label class="select"><select data-soon-select="2026" aria-label="Ano letivo"><option>2026</option><option>2025</option><option>2024</option></select></label>
+        </div>
+        <div class="f-col f-dyn f-pair" data-show="mensal" hidden>
+          <div><span class="f-lbl">Ano</span><label class="select sm"><select data-soon-select="2026" aria-label="Ano"><option>2026</option><option>2025</option></select></label></div>
+          <div><span class="f-lbl">Mês</span><label class="select sm"><select data-soon-select="Setembro" aria-label="Mês"><option>Setembro</option><option>Agosto</option><option>Julho</option><option>Junho</option></select></label></div>
+        </div>
+        <div class="f-col f-dyn f-pair" data-show="personalizado" hidden>
+          <div><span class="f-lbl">Data inicial</span><button type="button" class="field" data-soon="1">01/08/2026<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button></div>
+          <div><span class="f-lbl">Data final</span><button type="button" class="field" data-soon="1">24/09/2026<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button></div>
+        </div>
+        <div class="f-col f-unit">
+          <span class="f-lbl">Unidade escolar</span>
+          <label class="select wide"><select id="unit" aria-label="Unidade escolar">
+            <option>Todas as unidades (53)</option>
+            <option>EMEF Jardim Aurora</option><option>EM Vale do Sol</option><option>EMEI Pequenos Passos</option><option>CEI Arco-Íris</option>
+            <option>EM Bosque Azul</option><option>EMEF Novo Horizonte</option><option>Escola Estadual Monte Claro</option><option>Colégio Ponte Nova</option>
+          </select></label>
+          <small class="f-hint">Lista conforme os vínculos do seu perfil</small>
+        </div>
+        <div class="f-note">
+          <span class="warn"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>Quadro com regra própria de atualização</span>
+          <small>Os demais quadros seguem período e unidade selecionados</small>
+        </div>
+      </section>
+
+      <section class="mission" aria-label="Missão da rede">
+        <span class="star"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/></svg></span>
+        <div class="m-txt">
+          <span class="eyebrow">Missão da rede · Adesão ao AVA</span>
+          <strong>Leve a adesão a 80% para acender a constelação “Rede conectada”</strong>
+          <small>180 de 250 professores ativos no Diário de Classe · faltam 20 professores · +500 XP para a rede</small>
+        </div>
+        <div class="m-prog">
+          <div><b data-count="72" data-suffix="%">0%</b> <span>de adesão</span></div>
+          <div class="bar"><i class="grow-x" style="--w:90%"></i></div>
+        </div>
+      </section>
+
+      <section class="kpis" aria-label="Indicadores">
+        <article class="kpi kpi-main">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" class="ring-bg"/>
+            <circle cx="60" cy="60" r="48" class="ring-fg" id="ring" pathLength="100" style="stroke-dasharray:0 100"/>
+          </svg>
+          <b class="ring-val" data-k="adesao" data-suffix="%">0%</b>
+          <div class="kpi-main-txt">
+            <span class="eyebrow">Adesão ao AVA</span>
+            <strong><span data-k="ativos">0</span> de 250 professores</strong>
+            <small>Adesão = ativos ÷ totais × 100</small>
+            <small class="goal"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/></svg><span>Meta da rede: 80% · faltam <span data-k="faltam">0</span> professores</span></small>
+          </div>
+        </article>
+        <article class="kpi" data-soon="1" tabindex="0">
+          <span class="k-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.4 0 4 1.5 4.5 4"/></svg></span>
+          <span class="k-lbl">Professores cadastrados</span>
+          <div class="k-num"><b data-count="250">0</b><small>Base do cálculo de adesão</small></div>
+        </article>
+        <article class="kpi" data-soon="1" tabindex="0">
+          <span class="k-ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="k-lbl">Usuários ativos</span>
+          <div class="k-num"><b data-k="ativos">0</b><small>Com lançamento no diário</small></div>
+        </article>
+        <article class="kpi" data-soon="1" tabindex="0">
+          <span class="k-ico"><svg viewBox="0 0 24 24"><path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 16.8v.2"/></svg></span>
+          <span class="k-lbl">Usuários inativos</span>
+          <div class="k-num"><b data-k="inativos">0</b><small>Nenhum lançamento no período</small></div>
+        </article>
+      </section>
+
+      <section class="row-2">
+        <article class="card chart-card" data-title="Adesão ao AVA mês a mês">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><path d="M7 17V11M12 17V7M17 17v-4"/></svg></span>
+            <div><h2 id="lineTitle">Adesão ao AVA mês a mês</h2><p id="lineSub">% de professores com ao menos um lançamento no diário · 2026</p></div>
+          </header>
+          <div class="line-wrap" id="lineWrap">
+            <svg id="line" viewBox="0 0 760 290" preserveAspectRatio="none" role="img" aria-label="Gráfico de linha da adesão ao AVA"></svg>
+            <div class="tip" id="lineTip" hidden><b></b><span></span></div>
+          </div>
+          <div class="legend"><span><i class="lg-line"></i>Adesão (%)</span><span><i class="lg-goal"></i>Meta da rede</span></div>
+        </article>
+
+        <article class="card donut-card" data-title="Professores por segmento">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span>
+            <div><h2>Professores por segmento</h2><p>Mesma lógica do BI de RH · funcionários por cargo</p></div>
+          </header>
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Rosca de professores por segmento"></svg>
+              <div class="donut-center"><b id="donutNum">250</b><span id="donutLbl">professores</span></div>
+              <div class="tip" id="donutTip" hidden><b></b><span></span></div>
+            </div>
+            <ul class="d-legend" id="dLegend"></ul>
+          </div>
+        </article>
+      </section>
+
+      <div class="sec-title">
+        <span class="eyebrow o">Lançamentos no Diário de Classe</span>
+        <h2>Quem está usando o AVA</h2>
+        <p>Usuários únicos por tipo de lançamento, contados uma vez por unidade escolar · registros considerados: faltas, conceitos, planos de aula e matérias lecionadas</p>
+      </div>
+
+      <section class="lanc">
+        <article class="kpi lite" data-title="Planos de aula registrados"><span class="k-ico"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20H7z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg></span><span class="k-lbl">Planos de aula registrados</span><div class="k-num"><b data-k="planos">0</b><small><span data-k="planosPct">0</span>% dos usuários ativos</small></div></article>
+        <article class="kpi lite" data-title="Matérias lecionadas registradas"><span class="k-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M9 20h6M12 15.5V20"/></svg></span><span class="k-lbl">Matérias lecionadas registradas</span><div class="k-num"><b data-k="materias">0</b><small><span data-k="materiasPct">0</span>% dos usuários ativos</small></div></article>
+        <article class="kpi lite" data-title="Conceitos registrados"><span class="k-ico"><svg viewBox="0 0 24 24"><path d="m14.5 5.5 4 4L9 19H5v-4l9.5-9.5Z"/></svg></span><span class="k-lbl">Conceitos registrados</span><div class="k-num"><b data-k="conceitos">0</b><small><span data-k="conceitosPct">0</span>% dos usuários ativos</small></div></article>
+        <article class="kpi lite" data-title="Frequências registradas"><span class="k-ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="k-lbl">Frequências registradas</span><div class="k-num"><b data-k="freq">0</b><small>Mesmo critério de usuários ativos</small></div></article>
+      </section>
+
+      <section class="row-2 even">
+        <article class="card" data-title="Usuários por tipo de lançamento">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.4 0 4 1.5 4.5 4"/></svg></span>
+            <div><h2>Usuários por tipo de lançamento</h2><p>Usuários únicos por tipo · cada professor conta uma vez por unidade</p></div>
+          </header>
+          <div class="vbars-wrap">
+            <svg id="vbars" viewBox="0 0 620 270" role="img" aria-label="Barras de usuários por tipo de lançamento"></svg>
+            <div class="tip" id="vTip" hidden><b></b><span></span></div>
+          </div>
+          <p class="foot-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></svg>Base: 250 professores com vínculo na rede · escala de 0 a 250</p>
+        </article>
+
+        <article class="card" data-title="Professores afastados por motivo">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+            <div><h2>Professores afastados por motivo</h2><p>Todos os afastamentos do ano letivo · só motivos com registro</p></div>
+            <span class="pill-soft"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/></svg>Ano letivo 2026</span>
+          </header>
+          <div class="hbars" id="hbars"></div>
+          <div class="hbars-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+        </article>
+      </section>
+
+      <div class="sec-title">
+        <span class="eyebrow o">Alunos e desempenho</span>
+        <h2>Diversidade e conceitos da rede</h2>
+      </div>
+
+      <section class="row-2 wide-left">
+        <article class="card" data-title="Alunos por raça/cor">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><path d="m3 9 9-4.5L21 9l-9 4.5L3 9Z"/><path d="M7 11v4.5c1.3 1.3 3 2 5 2s3.7-.7 5-2V11"/></svg></span>
+            <div><h2>Alunos por raça/cor</h2><p>3.588 alunos · por unidade conforme o filtro</p></div>
+            <span class="warn sm"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>Dados até hoje · não segue o período</span>
+          </header>
+          <div class="stack" id="stack"></div>
+          <ul class="s-legend" id="sLegend"></ul>
+          <div class="tip" id="sTip" hidden><b></b><span></span></div>
+        </article>
+
+        <article class="card" data-title="Média geral de conceitos">
+          <header class="c-head">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><path d="M7 17V11M12 17V7M17 17v-4"/></svg></span>
+            <div><h2>Média geral de conceitos</h2><p>Toda a rede · lançamentos bimestrais</p></div>
+          </header>
+          <span class="warn sm block"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>Consolidado da rede · não segue o filtro de unidade</span>
+          <div class="avg">
+            <b data-count="3.12" data-dec="2">0,00</b><span>de 4,00</span>
+            <em><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>+0,03 vs 2025</em>
+          </div>
+          <div class="years" id="years"></div>
+        </article>
+      </section>
+
+      <article class="card rank" data-title="Ranking das escolas">
+        <header class="c-head">
+          <span class="c-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.7 3.4M16 6h2.5a2.5 2.5 0 0 1-2.7 3.4M12 13v4M9 20h6"/></svg></span>
+          <div><h2>Ranking das escolas</h2><p>Média de conceitos (BI Acadêmico) e adesão ao AVA · <span id="rankPeriod">ano letivo 2026</span></p></div>
+        </header>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>#</th><th>Escola</th><th>Média de conceitos</th><th>Adesão ao AVA</th><th>Ativos</th></tr></thead>
+            <tbody id="rankBody"></tbody>
+          </table>
+        </div>
+        <p class="foot-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></svg>Escala de conceitos de 1 a 4 · 8 primeiras de 53 unidades · adesão = ativos ÷ professores da escola</p>
+      </article>
+
+      <p class="demo-note">Demonstração com dados e nomes fictícios.</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="t-ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <div><b id="toastTitle"></b><small id="toastSub"></small></div>
+  </div>
+</div>
+<script src="bi.js"></script>
+</body>
+</html>
