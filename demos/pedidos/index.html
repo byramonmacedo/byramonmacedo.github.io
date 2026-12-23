@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de pedidos (demonstração com loja e valores fictícios)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pedidos.css?v=20261223b">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" id="logo"></span><div><b>Sua Loja</b><small>Cardápio digital</small></div></div>
+  <label class="search"><span class="sr">Buscar no cardápio</span><span id="icSearch"></span><input id="q" type="search" placeholder="Buscar no cardápio" autocomplete="off"></label>
+  <span class="sync"><i></i>Preços lidos do app da loja</span>
+</header>
+<main class="page">
+  <section class="menu" aria-label="Cardápio">
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <div id="list"></div>
+  </section>
+  <aside class="order" id="order" aria-label="Seu pedido">
+    <h2>Seu pedido <span id="count">0 itens</span></h2>
+    <ul id="cart"></ul>
+    <form id="form" novalidate>
+      <label>Seu nome<input id="name" autocomplete="off" placeholder="Como podemos te chamar?"></label>
+      <div class="seg" role="group" aria-label="Como receber"><button type="button" class="on" data-m="retirar" aria-pressed="true">Vou retirar</button><button type="button" data-m="entrega" aria-pressed="false">Entrega</button></div>
+      <div id="addr" hidden>
+        <label>CEP<input id="cep" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="00000-000"></label>
+        <p class="hint" id="addrOut">Exemplos: 10000-001, 10000-002 ou outro para "a combinar".</p>
+      </div>
+      <div class="seg pay" role="group" aria-label="Pagamento"><button type="button" class="on" data-p="Pix" aria-pressed="true">Pix</button><button type="button" data-p="Cartão" aria-pressed="false">Cartão</button><button type="button" data-p="Dinheiro" aria-pressed="false">Dinheiro</button></div>
+      <dl><div><dt>Itens</dt><dd id="sub"></dd></div><div><dt>Entrega</dt><dd id="fee"></dd></div><div class="tot"><dt>Total</dt><dd id="tot"></dd></div></dl>
+      <p class="err" id="err" role="alert"></p>
+      <button class="wa" type="submit" id="send"></button>
+    </form>
+  </aside>
+</main>
+<button type="button" class="fab" id="fab" hidden></button>
+<dialog id="msg" aria-labelledby="msgT">
+  <div class="mbox">
+    <h2 id="msgT">Mensagem pronta para o WhatsApp</h2>
+    <p class="hint">No site real, este botão abre a conversa com a loja já preenchida. Aqui nada é enviado.</p>
+    <pre id="txt"></pre>
+    <div class="macts"><button type="button" class="wa" id="toApp">Ver a comanda no app</button><button type="button" class="ghost" id="close">Voltar</button></div>
+    <div id="com" hidden></div>
+  </div>
+</dialog>
+<script src="pedidos.js?v=20261223b"></script>
+</body>
+</html>

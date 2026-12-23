@@ -31,7 +31,7 @@
   let navHover = false;
   const spyMap = [
     ['inicio', 'inicio'], ['servicos', 'servicos'], ['sobre', 'sobre'], ['porque', 'sobre'],
-    ['projetos', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['automacoes', 'projetos'],
+    ['projetos', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['pedidos', 'projetos'], ['automacoes', 'projetos'],
     ['contato', 'contato'], ['formacao', 'contato'], ['rodape', 'contato'],
   ].map(([id, key]) => [document.getElementById(id), spyLinks.find(a => a.dataset.spy === key)]).filter(x => x[0] && x[1]);
   let curLink = spyLinks[0];
@@ -168,6 +168,11 @@
       desc: '<b>Problema:</b> vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta. <b>Solução:</b> app que funciona sem internet, sincroniza com o Supabase e calcula fluxo de caixa e capital de giro pela planilha do Sebrae. <b>Resultado:</b> regras de acesso testadas antes de cada APK, publicado sem passo manual.',
       note: 'Vídeo: telas redesenhadas com loja e valores de exemplo.',
     },
+    {
+      key: 'pedidos', name: 'Site de pedidos · ligado ao Poiesis', tags: ['JavaScript', 'Supabase', 'PostgreSQL', 'API'],
+      desc: '<b>Problema:</b> trocar o preço no app de gestão e de novo no site. <b>Solução:</b> cardápio digital que lê preços e itens ativos do Poiesis e monta o pedido para o WhatsApp. <b>Resultado:</b> o preço muda em um lugar só, e o pedido vira comanda ao ser colado no app.',
+      note: 'Clique e use. Loja, produtos e valores fictícios.',
+    },
   ];
   const pjCards = $$('.pj-card'), pjDots = $$('#pjDots button'), pjSwap = $('#pjSwap');
   const pjTags = $('#pjTags'), pjName = $('#pjName'), pjDesc = $('#pjDesc'), pjNote = $('#pjNote'), pjGo = $('#pjGo');
@@ -221,7 +226,7 @@
   cardVideos.forEach(v => vidIO.observe(v));
 
   // demonstrações ao vivo nos cartões: carregam perto da tela e tocam só quando aparecem
-  const LIVE = [['.pj-bi', 'bi']].map(([sel, key]) => {
+  const LIVE = [['.pj-bi', 'bi'], ['.pj-ped', 'demo']].map(([sel, key]) => {
     const card = $(sel), frame = $('iframe', card);
     const o = { visible: false };
     o.scale = () => card.style.setProperty('--s', (card.clientWidth / 636 * .48).toFixed(4));
@@ -304,6 +309,7 @@
     hub: { kicker: 'Projeto 1 · em uso real', title: 'Hub interno de suporte' },
     bi: { kicker: 'Projeto 2 · painel desenhado no Figma', title: 'BI · uso do AVA pelos professores' },
     poiesis: { kicker: 'Projeto 3 · produto próprio', title: 'Poiesis · gestão de pequenos negócios' },
+    pedidos: { kicker: 'Projeto 4 · ligado ao Poiesis', title: 'Site de pedidos' },
   };
   let vwOpener = null;
   function openViewer(key, opener) {
@@ -431,53 +437,6 @@
     });
   }
 
-  /* ---------- hub: partículas sem gravidade ----------
-     sobem devagar, ligam-se às vizinhas, fogem do cursor e reagem à rolagem */
-  const sky = $('#h3Sky'), skyCtx = sky.getContext('2d');
-  const SKY = { w: 0, h: 0, pts: [], mx: -1e4, my: -1e4, y: scrollY };
-  function skySize() {
-    const w = sky.clientWidth, h = sky.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
-    if (!w || (w === SKY.w && h === SKY.h)) return;
-    SKY.w = w; SKY.h = h;
-    sky.width = w * dpr; sky.height = h * dpr;
-    skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    SKY.pts = Array.from({ length: Math.round(clamp(w * h / 11000, 36, 120)) }, () => ({
-      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, z: .35 + Math.random() * .65, a: Math.random() * 6.28, c: Math.random(),
-    }));
-  }
-  if (FINE) {
-    hub.addEventListener('pointermove', e => { const r = sky.getBoundingClientRect(); SKY.mx = e.clientX - r.left; SKY.my = e.clientY - r.top; }, { passive: true });
-    hub.addEventListener('pointerleave', () => { SKY.mx = SKY.my = -1e4; });
-  }
-  function skyFrame(t, dt) {
-    skySize();
-    const { w, h, pts } = SKY, g = skyCtx, f = Math.min(dt / 16.7, 3), R = 150, LINK = 118;
-    const dy = clamp(scrollY - SKY.y, -80, 80); SKY.y = scrollY;
-    g.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      const ex = p.x - SKY.mx, ey = p.y - SKY.my, dist = Math.hypot(ex, ey) || 1;
-      if (dist < R) { const q = (1 - dist / R) * 1.5 * p.z; p.vx += ex / dist * q * f; p.vy += ey / dist * q * f; }
-      p.vx = (p.vx + Math.cos(t / 2600 + p.a) * .012 * f) * .94;
-      p.vy = (p.vy - .014 * p.z * f - dy * .012 * p.z) * .94;
-      p.x += p.vx * f; p.y += p.vy * f;
-      if (p.y < -20) p.y = h + 18; else if (p.y > h + 20) p.y = -18;
-      if (p.x < -20) p.x = w + 18; else if (p.x > w + 20) p.x = -18;
-    }
-    g.lineWidth = 1;
-    for (let i = 0; i < pts.length; i++) for (let k = i + 1; k < pts.length; k++) {
-      const a = pts[i], b = pts[k], x = a.x - b.x, y = a.y - b.y, q = x * x + y * y;
-      if (q > LINK * LINK) continue;
-      g.strokeStyle = `rgba(254,178,115,${((1 - Math.sqrt(q) / LINK) * .34).toFixed(3)})`;
-      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-    }
-    for (const p of pts) {
-      g.fillStyle = p.c > .55 ? '#FD853A' : p.c > .25 ? '#FEB273' : 'rgba(255,255,255,.85)';
-      g.globalAlpha = .35 + p.z * .6;
-      g.beginPath(); g.arc(p.x, p.y, 1 + p.z * 1.9, 0, 6.29); g.fill();
-    }
-    g.globalAlpha = 1;
-  }
-  if (RM) requestAnimationFrame(() => skyFrame(0, 0));
   h3Steps.forEach((li, i) => $('button', li).addEventListener('click', () => {
     const total = hub.offsetHeight - vh();
     window.scrollTo({ top: hub.offsetTop + HOLD[i] * total, behavior: RM ? 'auto' : 'smooth' });
@@ -524,6 +483,67 @@
   const PO_IDX = [1, 0, 2];
   phones.forEach((ph, i) => ph.addEventListener('click', () => openLB(GAL.poiesis, PO_IDX[i], ph)));
 
+  /* ---------- app → site: demonstração do preço ---------- */
+  const lk = $('#lk'), lkMsg = $('#lkMsg'), lkNodes = $$('#lkPath li'), lkNet = $('#lkNet');
+  const lkApp = $$('.lk-list li'), lkSite = $$('.lk-menu li');
+  const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const LK = { app: [[750, true], [1000, true], [1200, true]], site: [[750, true], [1000, true], [1200, true]], run: 0, queued: false, touched: false };
+  const lkPause = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+  function lkRender() {
+    lkApp.forEach((li, i) => {
+      const [c, on] = LK.app[i];
+      $('output', li).textContent = brl(c);
+      $('input', li).checked = on;
+      $('.sw span', li).textContent = on ? 'Ativo' : 'Inativo';
+      li.classList.toggle('dirty', c !== LK.site[i][0] || on !== LK.site[i][1]);
+    });
+    lkSite.forEach((li, i) => { $('output', li).textContent = brl(LK.site[i][0]); li.classList.toggle('off', !LK.site[i][1]); });
+  }
+  function lkStep(n, msg) {
+    lkNodes.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n); });
+    lkMsg.textContent = msg;
+  }
+  async function lkSync() {
+    const id = ++LK.run, snap = LK.app.map(x => [...x]);
+    const ok = () => id === LK.run;
+    lkStep(0, 'Gravado no aparelho.');
+    await lkPause(750); if (!ok()) return;
+    if (!lkNet.checked) { LK.queued = true; lkStep(0, 'Sem internet: a alteração está na fila. Ligue a internet para enviar.'); return; }
+    LK.queued = false;
+    lkStep(1, 'Sincronizado com o Supabase.');
+    await lkPause(850); if (!ok()) return;
+    lkStep(2, 'A função devolve só o cardápio: nome, preço e se está ativo.');
+    await lkPause(850); if (!ok()) return;
+    lkStep(3, 'O cliente abre ou volta ao site: os preços são conferidos.');
+    await lkPause(850); if (!ok()) return;
+    lkSite.forEach((li, i) => {
+      if (snap[i][0] !== LK.site[i][0] || snap[i][1] !== LK.site[i][1]) { li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); }
+    });
+    LK.site = snap;
+    lkRender();
+    lkStep(4, 'Pronto: o site mostra o mesmo preço do app.');
+  }
+  function lkChanged() { LK.touched = true; LK.run++; lkStep(-1, 'Alteração feita. Toque em salvar.'); lkRender(); }
+  lkApp.forEach((li, i) => {
+    $$('button', li).forEach(b => b.addEventListener('click', () => { LK.app[i][0] = clamp(LK.app[i][0] + +b.dataset.d, 50, 9950); lkChanged(); }));
+    $('input', li).addEventListener('change', e => { LK.app[i][1] = e.target.checked; lkChanged(); });
+  });
+  $('#lkSave').addEventListener('click', () => { LK.touched = true; lkSync(); });
+  lkNet.addEventListener('change', () => { LK.touched = true; if (lkNet.checked && LK.queued) lkSync(); });
+  lkRender();
+  // mostra uma troca de preço sozinha na primeira vez que aparece
+  const lkIO = new IntersectionObserver(es => es.forEach(async e => {
+    if (!e.isIntersecting) return;
+    lkIO.disconnect();
+    if (RM) return;
+    await lkPause(900);
+    if (LK.touched) return;
+    LK.app[0][0] = 800; lkRender();
+    await lkPause(700);
+    if (!LK.touched) lkSync();
+  }), { threshold: .6 });
+  lkIO.observe(lk);
+
   /* ---------- automações ---------- */
   const AUTO = [
     ['zo', 'Chamado direto no canal certo', 'Site com login pelo Discord envia o chamado ao canal da equipe técnica pelo servidor, sem expor webhooks no navegador.', 'A cada envio'],
@@ -544,6 +564,8 @@
     ['zo', 'Conferência de chamados manuais', 'Compara chamados postados à mão no Discord com a planilha e a fila para achar o que faltou.', 'Sob demanda'],
     ['zo', 'Otimização em produção', 'Leituras em lote acabaram com os erros de chave duplicada (de 8 por minuto para zero) e cortaram 75% das requisições no pico.', 'Correção única'],
     ['po', 'Sincronização entre aparelho e nuvem', 'Envio e baixa automáticos, com detecção de conflito e fila de pendências quando falta rede.', 'A cada 2 min e em tempo real'],
+    ['po', 'Preço do app no site de pedidos', 'O site lê do Poiesis os preços e os itens ativos por uma função de leitura; trocou no app, muda no cardápio e no carrinho.', 'Ao abrir ou voltar ao site'],
+    ['po', 'Pedido do site vira comanda', 'O app lê a mensagem do WhatsApp, reconhece os produtos do catálogo e monta a comanda, com aviso se algo não bate.', 'A cada pedido'],
     ['po', 'Agenda no calendário do celular', 'Encomendas e serviços vão para o Google Agenda, com aviso antes do horário.', 'A cada agendamento'],
     ['po', 'Testes e build a cada mudança', 'Testes de acesso em PostgreSQL, análise, testes Dart e geração dos APKs e do AAB no GitHub Actions.', 'A cada push'],
     ['po', 'Publicação do APK', 'A versão nova vai para a release "APK mais recente" sem passo manual.', 'A cada merge'],
@@ -693,7 +715,6 @@
       H3.target = h3Progress();
       H3.cur = Math.abs(H3.target - H3.cur) < .0004 ? H3.target : lerp(H3.cur, H3.target, .14);
       h3Render(H3.cur, t);
-      skyFrame(t, dt);
     }
     requestAnimationFrame(loop);
   }
