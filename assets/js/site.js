@@ -31,7 +31,7 @@
   let navHover = false;
   const spyMap = [
     ['inicio', 'inicio'], ['servicos', 'servicos'], ['sobre', 'sobre'], ['porque', 'sobre'],
-    ['projetos', 'projetos'], ['hub', 'projetos'], ['poiesis', 'projetos'], ['automacoes', 'projetos'],
+    ['projetos', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['automacoes', 'projetos'],
     ['contato', 'contato'], ['formacao', 'contato'], ['rodape', 'contato'],
   ].map(([id, key]) => [document.getElementById(id), spyLinks.find(a => a.dataset.spy === key)]).filter(x => x[0] && x[1]);
   let curLink = spyLinks[0];
@@ -155,7 +155,7 @@
   const PJ = [
     {
       key: 'hub', name: 'Hub interno de suporte', tags: ['Power Automate', 'Supabase', 'API', 'Excel', 'TypeScript'],
-      desc: '<b>Problema:</b> chamados abertos à mão no Discord e copiados um a um para planilhas. <b>Solução:</b> site interno com login pelo Discord, fila no PostgreSQL e Power Automate gravando no Excel. <b>Resultado:</b> 2.822 atividades já registradas pelo hub, em uso real.',
+      desc: '<b>Problema:</b> chamados abertos à mão no Discord e copiados um a um para planilhas. <b>Solução:</b> site interno que reúne chamados, planejador em kanban, calendário, treinamentos, painéis e auditoria, com bot, PostgreSQL e Power Automate por trás. <b>Resultado:</b> 3.019 atividades reunidas no hub, em uso real.',
       note: 'Vídeo: tour pelas telas com dados e nomes fictícios.',
     },
     {
@@ -220,28 +220,36 @@
   }), { threshold: .35 });
   cardVideos.forEach(v => vidIO.observe(v));
 
-  // BI ao vivo no cartão
-  const biCard = $('.pj-bi'), biWin = $('.pj-bi-win'), biFrame = $('.pj-bi-win iframe');
-  let biVisible = false;
-  function scaleBI() { biCard.style.setProperty('--s', (biCard.clientWidth / 636 * .48).toFixed(4)); }
-  scaleBI();
-  new ResizeObserver(scaleBI).observe(biCard);
-  function biPost(msg) { try { biFrame.contentWindow && biFrame.contentWindow.postMessage({ bi: msg }, location.origin); } catch (_) { /* sem acesso */ } }
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && !biFrame.src) biFrame.src = biFrame.dataset.src;
-  }), { rootMargin: '700px 0px' }).observe(biCard);
-  new IntersectionObserver(es => es.forEach(e => {
-    biVisible = e.isIntersecting;
-    biPost(biVisible && !viewer.open ? 'play' : 'pause');
-  }), { threshold: .2 }).observe(biCard);
-  biFrame.addEventListener('load', () => biPost(biVisible && !viewer.open ? 'play' : 'pause'));
+  // demonstrações ao vivo nos cartões: carregam perto da tela e tocam só quando aparecem
+  const LIVE = [['.pj-bi', 'bi']].map(([sel, key]) => {
+    const card = $(sel), frame = $('iframe', card);
+    const o = { visible: false };
+    o.scale = () => card.style.setProperty('--s', (card.clientWidth / 636 * .48).toFixed(4));
+    o.sync = () => { try { frame.contentWindow.postMessage({ [key]: o.visible && !viewer.open ? 'play' : 'pause' }, location.origin); } catch (_) { /* ainda sem página */ } };
+    o.scale();
+    new ResizeObserver(o.scale).observe(card);
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !frame.src) frame.src = frame.dataset.src;
+    }), { rootMargin: '700px 0px' }).observe(card);
+    new IntersectionObserver(es => es.forEach(e => { o.visible = e.isIntersecting; o.sync(); }), { threshold: .2 }).observe(card);
+    frame.addEventListener('load', o.sync);
+    return o;
+  });
+  const syncLive = () => LIVE.forEach(o => o.sync());
 
   /* ---------- galerias e ampliação ---------- */
   const GAL = {
     hub: [
-      { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel do hub: chamados, demandas e atividades, com filtro por município. Dados fictícios.' },
-      { src: 'assets/img/hub-chamado@2x.webp', thumb: 'assets/img/hub-chamado.webp', label: 'Chamado', cap: 'Abertura de chamado com prévia da mensagem que vai ao canal da equipe. Dados fictícios.' },
-      { src: 'assets/img/hub-calendario@2x.webp', thumb: 'assets/img/hub-calendario.webp', label: 'Calendário', cap: 'Calendário da equipe com avisos automáticos por evento. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel de chamados: quanto foi resolvido, prazo, módulos, meses e mapa de calor, lidos das próprias planilhas e filtrados por município. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-chamado@2x.webp', thumb: 'assets/img/hub-chamado.webp', label: 'Chamado', cap: 'Chamado sem copiar e colar: sai daqui para o canal da equipe técnica com o responsável já marcado e entra na fila que o Power Automate grava no Excel. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-atividade@2x.webp', thumb: 'assets/img/hub-atividade.webp', label: 'Atividade', cap: 'Atividades com missões e níveis: registro do que foi feito, com prazo e prioridade. Missões do dia, pontos e conquistas mantêm o hábito. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-kanban@2x.webp', thumb: 'assets/img/hub-kanban.webp', label: 'Kanban', cap: 'Planejador em kanban: cada ação vira um tópico no canal da equipe. O bot atualiza a barra de progresso e avisa quando ela termina. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-cronograma@2x.webp', thumb: 'assets/img/hub-cronograma.webp', label: 'Cronograma', cap: 'O mesmo planejador em cronograma: início, fim e andamento de cada ação na linha do tempo. O bot lembra, nos dias úteis às 8h, o que começa e o que vence. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-calendario@2x.webp', thumb: 'assets/img/hub-calendario.webp', label: 'Calendário', cap: 'Calendário com avisos do bot: eventos por categoria, com aviso 1 semana antes, 3 dias antes e no dia. O que cairia no fim de semana sai na sexta. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-treinamentos@2x.webp', thumb: 'assets/img/hub-treinamentos.webp', label: 'Treinamentos', cap: 'Trilhas de treinamento: vídeos em etapas, quiz por etapa, prova final com nota mínima e certificado. A gestão vê quem concluiu. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-executivo@2x.webp', thumb: 'assets/img/hub-executivo.webp', label: 'Executivo', cap: 'Painel executivo: atividades e planejador da equipe em uma tela, por pessoa, com relatório mensal em Excel. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-checklist@2x.webp', thumb: 'assets/img/hub-checklist.webp', label: 'Checklist', cap: 'Checklist de implantação: cada etapa com responsável, prazo, documentos recebidos e quem pode ver. Dados e nomes fictícios.' },
+      { src: 'assets/img/hub-auditoria@2x.webp', thumb: 'assets/img/hub-auditoria.webp', label: 'Auditoria', cap: 'Log e auditoria: quem entrou, o que mudou e o que foi enviado, com acesso definido por pessoa. Dados e nomes fictícios.' },
     ],
     poiesis: [
       { src: 'assets/img/poiesis-inicio.webp', label: 'Início', cap: 'Início: vendas, lucro e fiado do dia, e o que está marcado para hoje.', phone: true },
@@ -314,8 +322,8 @@
     const fr = $('iframe[data-src]', vwBody);
     if (fr) fr.src = fr.dataset.src;
     cardVideos.forEach(v => v.pause());
-    biPost('pause');
     viewer.showModal();
+    syncLive();
     document.body.classList.add('lock');
     const v = $('video', vwBody);
     if (v) { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => {}); }
@@ -327,25 +335,32 @@
     vwBody.replaceChildren();
     document.body.classList.remove('lock');
     cardVideos.forEach(v => { if (v._vis && !RM) { const pr = v.play(); if (pr) pr.catch(() => {}); } });
-    biPost(biVisible ? 'play' : 'pause');
+    syncLive();
     if (vwOpener && vwOpener.focus) vwOpener.focus({ preventScroll: true });
   });
   $$('[data-open]').forEach(b => { if (!b.classList.contains('pj-card')) b.addEventListener('click', () => openViewer(b.dataset.open, b)); });
 
   /* ---------- hub em 3D, preso ao rolar ---------- */
   const hub = $('#hub'), h3Stage = $('#h3Stage'), h3Scene = $('#h3Scene'), h3Head = $('.h3-head');
-  const h3Cards = $$('.h3-card'), h3Steps = $$('#h3Steps li'), h3StepsBox = $('#h3Steps');
-  const H3 = { target: 0, cur: 0, on: false, sized: false };
-  const HOLD = [0.30, 0.62, 0.92];
+  const h3Cards = $$('.h3-card'), h3Steps = $$('#h3Steps li'), h3Foot = $('#h3Foot'), h3Cap = $('#h3Cap');
+  const H3 = { target: 0, cur: 0, on: false, sized: false, cap: null };
+  const N = h3Cards.length;
+  // roteiro: pilha → uma tela por vez → mural com todas
+  const DECK = [.12, .9], STEP = (DECK[1] - DECK[0]) / N, MOVE = .38;
+  const HOLD = h3Cards.map((_, i) => DECK[0] + STEP * (i + .68));
   function h3Size() {
-    hub.style.setProperty('--sb', h3StepsBox.offsetHeight + 'px');
+    hub.style.setProperty('--sb', h3Foot.offsetHeight + 'px');
     const sw = h3Stage.clientWidth, sh = h3Stage.clientHeight;
     // no celular o cartão fica mais alto e mostra a parte esquerda da tela, maior e legível
     const ar = sw < 560 ? 1.12 : 1440 / 820;
-    const cw = Math.min(sw * (sw < 760 ? .92 : .88), (sh - 28) * ar, 1320);
+    const cw = Math.min(sw * (sw < 760 ? .92 : .88), (sh - 28) * ar, 1320), ch = cw / ar;
     h3Scene.style.setProperty('--cw', cw.toFixed(1) + 'px');
-    h3Scene.style.setProperty('--ch', (cw / ar).toFixed(1) + 'px');
-    H3.ch = cw / ar;
+    h3Scene.style.setProperty('--ch', ch.toFixed(1) + 'px');
+    H3.ch = ch;
+    const cols = sw < 760 ? 2 : 4, rows = Math.ceil(N / cols);
+    const cell = Math.min(sw * .92 / cols, (sh * .92 / rows) * ar);
+    H3.wall = { cols, rows, w: cell, h: cell / ar, s: cell * .93 / cw };
+    h3Scene.style.setProperty('--inv', (1 / H3.wall.s).toFixed(3));
     H3.sized = true;
   }
   function h3Progress() {
@@ -354,61 +369,121 @@
     return clamp(-r.top / total, 0, 1);
   }
   new IntersectionObserver(es => es.forEach(e => { H3.on = e.isIntersecting; }), { rootMargin: '200px 0px' }).observe(hub);
-  // deck: 0 → 1 → 2
   function deckPos(p) {
-    if (p < .40) return 0;
-    if (p < .50) return easeIO(seg(p, .40, .50));
-    if (p < .72) return 1;
-    if (p < .82) return 1 + easeIO(seg(p, .72, .82));
-    return 2;
+    const x = clamp((p - DECK[0]) / STEP, 0, N - .001), i = Math.floor(x);
+    return i === 0 ? 0 : i - 1 + easeIO(clamp((x - i) / MOVE, 0, 1));
+  }
+  function setCap(key, title, text) {
+    if (H3.cap === key) return;
+    H3.cap = key;
+    $('b', h3Cap).textContent = title;
+    $('span', h3Cap).textContent = text;
+    if (!RM) h3Cap.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.75,.25,1)' });
   }
   function h3Render(p, t) {
     if (!H3.sized) h3Size();
-    const k = easeIO(seg(p, .02, .2));          // pilha → plano
+    const k = easeIO(seg(p, .015, .11));        // pilha → plano
+    const w = easeIO(seg(p, .905, .975));       // telas → mural
     const d = deckPos(p);
-    const ch = H3.ch, s = t / 1000;
-    const hk = seg(p, .04, .11);                // título sai antes de as telas crescerem
+    const ch = H3.ch, W = H3.wall, s = t / 1000;
+    const hk = seg(p, .02, .06);                // título sai antes de as telas crescerem
     const ks = easeIO(seg(k, .45, 1));          // escala só cresce depois de a pilha girar
     h3Head.style.opacity = (1 - hk).toFixed(3);
     h3Head.style.transform = `translateY(${(-24 * hk).toFixed(1)}px)`;
+    h3Cap.style.opacity = seg(k, .7, 1).toFixed(3); // a legenda entra quando a pilha termina de abrir
     h3Cards.forEach((c, i) => {
       // pose em pilha (intro)
-      const sZ = (2 - i) * 80 + Math.sin(s * 1.3 + i * 1.7) * 9 * (1 - k);
+      const sZ = ((N - 1) / 2 - i) * 44 + Math.sin(s * 1.3 + i * 1.1) * 8 * (1 - k);
       const sY = ch * .1;
-      // pose plana (deck)
+      // pose plana (uma por vez)
       const rel = i - d;
       let fY, fZ, fRX, fS, fOp;
       if (rel >= 0) {
         fY = rel * ch * .055; fZ = -rel * 190; fRX = 0; fS = 1;
         fOp = rel > 1.5 ? clamp(1 - (rel - 1.5) * 2, 0, 1) : 1;
       } else {
-        const q = -rel;
+        const q = Math.min(-rel, 1.4);
         fY = -q * ch * 1.2; fZ = -q * 160; fRX = q * 28; fS = 1 - q * .06; fOp = 1 - smooth(clamp(q * 1.7, 0, 1));
       }
-      const y = lerp(sY, fY, k), z = lerp(sZ, fZ, k);
-      const rx = lerp(57, fRX, k), rz = lerp(-33, 0, k), sc = lerp(.66, fS, ks);
-      const op = lerp(1, fOp, k);
-      c.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) translateZ(${z.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+      // pose no mural (todas juntas, flutuando de leve)
+      const gx = (i % W.cols - (W.cols - 1) / 2) * W.w;
+      const gy = (Math.floor(i / W.cols) - (W.rows - 1) / 2) * W.h + Math.sin(s * .9 + i * 1.4) * 4;
+      const x = lerp(0, gx, w), y = lerp(lerp(sY, fY, k), gy, w), z = lerp(lerp(sZ, fZ, k), 0, w);
+      const rx = lerp(lerp(57, fRX, k), 0, w), rz = lerp(-33, 0, k), sc = lerp(lerp(.62, fS, ks), W.s, w);
+      const op = lerp(lerp(1, fOp, k), 1, w);
+      c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) translateZ(${z.toFixed(1)}px) scale(${sc.toFixed(4)})`;
       c.style.opacity = op.toFixed(3);
-      c.style.zIndex = String(10 - i);
+      c.style.visibility = op < .01 ? 'hidden' : 'visible';
+      c.style.zIndex = String(N + 2 - i);
       c.style.setProperty('--gl', (.9 * (1 - k)).toFixed(3));
-      c.style.filter = rel > 0 && k > .5 ? `brightness(${(1 - Math.min(rel, 1.5) * .28).toFixed(3)})` : 'none';
-      c.classList.toggle('front', k > .97 && Math.abs(rel) < .12);
-      c.setAttribute('aria-hidden', Math.abs(rel) > .5 ? 'true' : 'false');
+      c.style.setProperty('--lb', seg(w, .7, 1).toFixed(3));
+      c.style.filter = rel > 0 && k > .5 && w < 1 ? `brightness(${(1 - Math.min(rel, 1.5) * .28 * (1 - w)).toFixed(3)})` : 'none';
+      c.classList.toggle('front', k > .97 && w < .02 && Math.abs(rel) < .12);
+      c.classList.toggle('wall', w > .98);
+      c.setAttribute('aria-hidden', Math.abs(rel) > .5 && w < .98 ? 'true' : 'false');
     });
-    const act = p < .16 ? -1 : Math.round(d);
-    const bars = [seg(p, .16, .45), seg(p, .45, .77), seg(p, .77, .99)];
+    const wall = w > .5, act = Math.round(d);
+    if (wall) setCap('mural', 'Tudo no mesmo hub', 'Clique em uma tela para ampliar.');
+    else { const f = $('figcaption', h3Cards[act]); setCap(act, f.children[0].textContent, f.children[1].textContent); }
     h3Steps.forEach((li, i) => {
-      li.classList.toggle('on', i === act || (act === -1 && i === 0));
-      li.style.setProperty('--p', bars[i].toFixed(3));
+      li.classList.toggle('on', wall || i === act);
+      li.style.setProperty('--p', seg(p, DECK[0] + STEP * i, DECK[0] + STEP * (i + 1)).toFixed(3));
     });
   }
+
+  /* ---------- hub: partículas sem gravidade ----------
+     sobem devagar, ligam-se às vizinhas, fogem do cursor e reagem à rolagem */
+  const sky = $('#h3Sky'), skyCtx = sky.getContext('2d');
+  const SKY = { w: 0, h: 0, pts: [], mx: -1e4, my: -1e4, y: scrollY };
+  function skySize() {
+    const w = sky.clientWidth, h = sky.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    if (!w || (w === SKY.w && h === SKY.h)) return;
+    SKY.w = w; SKY.h = h;
+    sky.width = w * dpr; sky.height = h * dpr;
+    skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    SKY.pts = Array.from({ length: Math.round(clamp(w * h / 11000, 36, 120)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, z: .35 + Math.random() * .65, a: Math.random() * 6.28, c: Math.random(),
+    }));
+  }
+  if (FINE) {
+    hub.addEventListener('pointermove', e => { const r = sky.getBoundingClientRect(); SKY.mx = e.clientX - r.left; SKY.my = e.clientY - r.top; }, { passive: true });
+    hub.addEventListener('pointerleave', () => { SKY.mx = SKY.my = -1e4; });
+  }
+  function skyFrame(t, dt) {
+    skySize();
+    const { w, h, pts } = SKY, g = skyCtx, f = Math.min(dt / 16.7, 3), R = 150, LINK = 118;
+    const dy = clamp(scrollY - SKY.y, -80, 80); SKY.y = scrollY;
+    g.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      const ex = p.x - SKY.mx, ey = p.y - SKY.my, dist = Math.hypot(ex, ey) || 1;
+      if (dist < R) { const q = (1 - dist / R) * 1.5 * p.z; p.vx += ex / dist * q * f; p.vy += ey / dist * q * f; }
+      p.vx = (p.vx + Math.cos(t / 2600 + p.a) * .012 * f) * .94;
+      p.vy = (p.vy - .014 * p.z * f - dy * .012 * p.z) * .94;
+      p.x += p.vx * f; p.y += p.vy * f;
+      if (p.y < -20) p.y = h + 18; else if (p.y > h + 20) p.y = -18;
+      if (p.x < -20) p.x = w + 18; else if (p.x > w + 20) p.x = -18;
+    }
+    g.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) for (let k = i + 1; k < pts.length; k++) {
+      const a = pts[i], b = pts[k], x = a.x - b.x, y = a.y - b.y, q = x * x + y * y;
+      if (q > LINK * LINK) continue;
+      g.strokeStyle = `rgba(254,178,115,${((1 - Math.sqrt(q) / LINK) * .34).toFixed(3)})`;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+    for (const p of pts) {
+      g.fillStyle = p.c > .55 ? '#FD853A' : p.c > .25 ? '#FEB273' : 'rgba(255,255,255,.85)';
+      g.globalAlpha = .35 + p.z * .6;
+      g.beginPath(); g.arc(p.x, p.y, 1 + p.z * 1.9, 0, 6.29); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  if (RM) requestAnimationFrame(() => skyFrame(0, 0));
   h3Steps.forEach((li, i) => $('button', li).addEventListener('click', () => {
     const total = hub.offsetHeight - vh();
     window.scrollTo({ top: hub.offsetTop + HOLD[i] * total, behavior: RM ? 'auto' : 'smooth' });
   }));
   $$('.h3-zoom').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openLB(GAL.hub, +b.dataset.zoom, b); }));
-  h3Cards.forEach((c, i) => c.addEventListener('click', e => { if (c.classList.contains('front') && !e.target.closest('.h3-zoom')) openLB(GAL.hub, i, $('.h3-zoom', c)); }));
+  h3Cards.forEach((c, i) => c.addEventListener('click', e => { if ((c.classList.contains('front') || c.classList.contains('wall')) && !e.target.closest('.h3-zoom')) openLB(GAL.hub, i, $('.h3-zoom', c)); }));
 
   /* ---------- Poiesis: celulares em 3D ---------- */
   const poStage = $('#poStage'), phones = $$('.ph', poStage);
@@ -460,6 +535,8 @@
     ['zo', 'Confirmação por reação', 'Reações de confirmação nos canais de suporte confirmam demandas e atualizam o controle.', 'A cada 2 min'],
     ['zo', 'Lembretes de registro de atividade', 'Mensagem para a equipe registrar o que fez no dia.', 'Dias úteis, 8h, 11h, 14h e 17h'],
     ['zo', 'Lembretes do calendário', 'Avisos 1 semana, 3 dias e no dia de cada evento; o que cairia no fim de semana vai na sexta.', 'Dias úteis, 8h'],
+    ['zo', 'Ação do planejador vira tópico', 'Cada ação criada no kanban ganha um tópico no canal da equipe; o bot atualiza o progresso e avisa quando ela termina.', 'A cada mudança'],
+    ['zo', 'Lembretes do planejador', 'O bot avisa o que começa, termina ou vence hoje e amanhã; o que cairia no fim de semana sai na sexta.', 'Dias úteis, 8h'],
     ['zo', 'Ranking mensal em imagem', 'O servidor calcula o top 3, gera a imagem e posta marcando o pódio, sem risco de postar duas vezes.', 'Dia 1, 9h'],
     ['zo', 'Painel que se atualiza sozinho', 'Indicadores de Zendesk, consolidado de chamados e atividades lidos das próprias planilhas, com filtros por município.', 'Sempre que abre'],
     ['zo', 'Registro de atividades com relatório', 'Atividades registradas no site vão para o Excel e geram relatório semanal e mensal em PDF ou PNG.', 'A cada registro'],
@@ -616,11 +693,12 @@
       H3.target = h3Progress();
       H3.cur = Math.abs(H3.target - H3.cur) < .0004 ? H3.target : lerp(H3.cur, H3.target, .14);
       h3Render(H3.cur, t);
+      skyFrame(t, dt);
     }
     requestAnimationFrame(loop);
   }
   addEventListener('scroll', onScrollUI, { passive: true });
-  addEventListener('resize', () => { moveInd(curLink); h3Size(); mqMeasure(); scaleBI(); }, { passive: true });
+  addEventListener('resize', () => { moveInd(curLink); h3Size(); mqMeasure(); LIVE.forEach(o => o.scale()); }, { passive: true });
   const start = () => { moveInd(curLink); h3Size(); mqMeasure(); measureHalf(); onScrollUI(); };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
   start();
