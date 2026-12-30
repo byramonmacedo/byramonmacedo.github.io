@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261230l">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230n">
 <script>
 /* Menos movimento: vale o pedido do sistema. No Android a economia de bateria liga esse pedido sozinha, então lá só vale a escolha feita no rodapé. */
 (function (d) {
   var e; try { e = localStorage.getItem('calmo'); } catch (_) {}
   d.classList.add('js');
   if (e === '1' || (e !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent))) {
-    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261230l">');
+    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261230n">');
   }
 })(document.documentElement);
 </script>
@@ -469,9 +469,9 @@
     </div>
     <div class="bi-live" id="biLive">
       <iframe data-src="demos/bi/" title="BI de uso do AVA pelos professores (dados fictícios)" tabindex="-1"></iframe>
-      <button type="button" class="bi-lock" id="biLock" aria-label="Usar o painel"><span class="btn btn-or btn-sm"><span class="so-dedo">Abrir o painel</span><span class="so-mouse">Clique para usar</span></span></button>
+      <button type="button" class="bi-lock" id="biLock" aria-label="Usar o painel"><span class="btn btn-or btn-sm"><span class="so-dedo">Abrir o painel</span><span class="so-mouse">Passe o mouse para usar</span></span></button>
     </div>
-    <div class="bi-bar"><span>Troque o período, filtre a escola e <span class="so-mouse">passe o mouse</span><span class="so-dedo">toque</span> nos gráficos.</span><button type="button" class="btn btn-ghost btn-xs" id="biSair" hidden>Voltar a rolar a página</button><button type="button" class="btn btn-ghost btn-xs" data-open="bi">Abrir em tela cheia</button></div>
+    <div class="bi-bar"><span>Troque o período, filtre a escola e <span class="so-mouse">passe o mouse</span><span class="so-dedo">toque</span> nos gráficos.</span><button type="button" class="btn btn-ghost btn-xs" data-open="bi">Abrir em tela cheia</button></div>
     <h3 class="pe-sub rv">Ferramentas usadas</h3>
     <div class="pf-tools pf-3">
       <article class="pf-g rv" style="--d:0.00s"><h4>Painel</h4><ul><li><b>HTML</b><span>estrutura da página</span></li><li><b>CSS</b><span>visual, colunas e versão para celular</span></li><li><b>JavaScript</b><span>filtros, períodos e animações</span></li><li><b>SVG</b><span>gráficos desenhados pelo próprio código</span></li><li><b>CSV</b><span>exportação do ranking</span></li></ul></article>
@@ -782,8 +782,8 @@
   <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
 </template>
 
-<script src="assets/js/deck.js?v=20261230l" defer></script>
-<script src="assets/js/site.js?v=20261230l" defer></script>
-<script src="assets/js/toque.js?v=20261230l" defer></script>
+<script src="assets/js/deck.js?v=20261230n" defer></script>
+<script src="assets/js/site.js?v=20261230n" defer></script>
+<script src="assets/js/toque.js?v=20261230n" defer></script>
 </body>
 </html>

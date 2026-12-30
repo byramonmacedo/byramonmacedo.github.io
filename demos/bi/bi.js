@@ -4,6 +4,24 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const app = $('#app');
   const content = $('#content');
+  // a roda do mouse rola o painel também sobre o menu lateral e o topo; no fim, a página segue
+  let rAlvo = 0, rId = 0;
+  const rolaPainel = window.rolaPainel = e => {
+    if (e.ctrlKey || !e.deltaY || getComputedStyle(content).overflowY === 'visible') return false;
+    const max = content.scrollHeight - content.clientHeight, de = rId ? rAlvo : content.scrollTop;
+    const para = Math.max(0, Math.min(max, de + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? content.clientHeight : 1)));
+    if (Math.abs(para - de) < 1) return !!rId;
+    rAlvo = para;
+    const passo = () => {
+      const f = rAlvo - content.scrollTop;
+      if (Math.abs(f) < 1.5) { content.scrollTop = rAlvo; rId = 0; return; }
+      const antes = content.scrollTop; content.scrollTop = antes + (Math.abs(f * .24) < 1 ? Math.sign(f) : f * .24);
+      rId = content.scrollTop === antes ? 0 : requestAnimationFrame(passo);
+    };
+    if (!rId) rId = requestAnimationFrame(passo);
+    return true;
+  };
+  app.addEventListener('wheel', e => { if (!content.contains(e.target) && rolaPainel(e)) e.preventDefault(); }, { passive: false });
   const DEMO = new URLSearchParams(location.search).has('demo');
   const REDUCE = (matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent));
   const NS = 'http://www.w3.org/2000/svg';

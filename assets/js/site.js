@@ -254,14 +254,29 @@
   });
   const syncLive = () => LIVE.forEach(o => o.sync());
 
-  // BI dentro da página: fica só para ver até a pessoa escolher usar, para não prender a rolagem
+  // BI dentro da página: basta levar o mouse até ele. Rolar a página com o mouse parado passa direto
   {
-    const box = $('#biLive'), fr = $('iframe', box), lock = $('#biLock'), sair = $('#biSair');
-    const usar = on => { box.classList.toggle('on', on); lock.hidden = on; sair.hidden = !on; fr.tabIndex = on ? 0 : -1; };
-    fr.addEventListener('load', () => { try { const w = fr.contentWindow, m = w.document.querySelector('.mission'); if (m && fr.clientWidth < 700) w.scrollTo(0, m.getBoundingClientRect().top + w.scrollY - 12); } catch (_) { /* mostra do início */ } });
+    const box = $('#biLive'), fr = $('iframe', box), lock = $('#biLock');
+    let some = 0;
+    const usar = (on, suave) => {
+      clearTimeout(some); box.classList.toggle('on', on); fr.tabIndex = on ? 0 : -1;
+      // ao passar o mouse, o aviso some aos poucos e segura um clique dado nele, para não acertar o cartão de trás
+      lock.classList.toggle('sai', !!suave); lock.hidden = on && !suave;
+      if (suave) some = setTimeout(() => { lock.hidden = true; }, 900);
+    };
+    fr.addEventListener('load', () => { try { const w = fr.contentWindow; w.document.documentElement.classList.add('na-pagina'); const m = w.document.querySelector('.mission'); if (m && fr.clientWidth < 700) w.scrollTo(0, m.getBoundingClientRect().top + w.scrollY - 12); } catch (_) { /* mostra do início */ } });
     // na tela pequena um painel dentro da página prenderia a rolagem: abre em tela cheia, com botão de voltar
     lock.addEventListener('click', () => { if (innerWidth <= 900) { openViewer('bi', lock); return; } usar(true); fr.focus({ preventScroll: true }); });
-    sair.addEventListener('click', () => usar(false));
+    let rolou = 0, andou = 0;
+    addEventListener('wheel', () => { rolou = performance.now(); andou = 0; }, { passive: true, capture: true });
+    lock.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || innerWidth <= 900 || performance.now() - rolou < 250) return;
+      andou += Math.abs(e.movementX) + Math.abs(e.movementY);
+      if (andou > 5 && !box.classList.contains('on')) usar(true, true);
+    });
+    box.addEventListener('pointerleave', e => { andou = 0; if (e.pointerType === 'mouse') usar(false); });
+    // logo após o clique o navegador ainda pode mandar a roda para a página: repassa ao painel
+    box.addEventListener('wheel', e => { if (box.classList.contains('on') && !e.ctrlKey && fr.contentWindow.rolaPainel?.(e)) e.preventDefault(); }, { passive: false });
     new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fr.src = fr.dataset.src; } }, { rootMargin: '900px 0px' }).observe(box);
     new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) usar(false); }).observe(box);
   }

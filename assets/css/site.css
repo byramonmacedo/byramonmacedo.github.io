@@ -284,6 +284,8 @@ b,strong{font-weight:700}
 .bi-live iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
 .bi-live.on iframe{pointer-events:auto}
 .bi-lock{position:absolute;inset:0;width:100%;display:grid;place-items:end center;padding-bottom:26px;cursor:pointer;background:linear-gradient(180deg,rgba(15,28,54,0) 68%,rgba(15,28,54,.45))}
+.bi-lock.sai{pointer-events:none;background:none}
+.bi-lock.sai .btn{pointer-events:auto;opacity:0;transition:opacity .5s .2s}
 .bi-lock[hidden],.bi-bar [hidden],.so-dedo,.pj-cap,.h3-ctl{display:none}
 @media (hover:none){.so-dedo{display:inline}.so-mouse{display:none}}
 .bi-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;margin-top:18px}
