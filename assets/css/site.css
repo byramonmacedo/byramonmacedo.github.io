@@ -376,6 +376,18 @@ b,strong{font-weight:700}
 .pe-back svg{width:30px;height:30px;color:var(--peach)}
 .pe-back p{margin-top:12px;font-size:16.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.86)}
 .pe-back p b{color:#fff}
+.pe-lead{max-width:62ch;margin:14px auto 0;text-align:center;font-size:18px;font-weight:500;line-height:1.5}
+.pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.pa-card{display:block;padding:14px 14px 24px;border-radius:26px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .3s}
+.pa-card:hover{box-shadow:0 26px 50px -30px rgba(29,41,57,.45)}
+.pa-card img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.pa-card b{display:block;margin:18px 10px 0;font-size:21px;font-weight:700;color:var(--ink)}
+.pa-card span{display:block;margin:7px 10px 0;font-size:16.5px;font-weight:500;line-height:1.5}
+.pa-try{margin-top:22px;text-align:center;font-size:17px;font-weight:500}.pa-try b{color:var(--ink)}
+.pa-tools{margin-top:20px;border-radius:32px;background:var(--ink);color:#fff;padding:36px}
+.pa-tools h3{font-size:26px;font-weight:700}
+.pa-tools dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 30px;margin-top:22px}
+.pa-tools dt{font-size:18px;font-weight:700;color:var(--peach)}.pa-tools dd{margin:5px 0 0;font-size:16.5px;font-weight:500;line-height:1.45;color:rgba(255,255,255,.86)}
 .pe-act{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 22px;margin-top:38px}
 .pe-act span{font-size:14px;font-weight:600;color:var(--gray2)}
 
@@ -508,6 +520,10 @@ dialog{color:inherit}
 .vw-body .tags li{font-size:15px;padding:9px 16px}
 .vw-foot{margin-top:18px;font-size:14px;font-weight:600;color:var(--gray)}
 .vw-bi iframe{width:100%;height:min(74vh,820px);border:0;border-radius:16px;background:#f3f6fc;box-shadow:0 0 0 1px var(--line)}
+.vw-sw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.vw-sw button{height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.vw-sw .on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vw-sw span{margin-left:10px;font-size:15px;font-weight:600;color:var(--ink2)}.vw-sw span b{color:var(--ink)}
 .vw-actions{margin-top:14px}
 .vw-actions .btn svg{width:18px;height:18px}
 
@@ -619,6 +635,8 @@ dialog{color:inherit}
   .hx-stats{grid-template-columns:1fr 1fr;gap:26px 20px}
   .pedidos{padding:88px 0}
   .pe-back ol{grid-template-columns:1fr;gap:22px}
+  .pa-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .pa-tools dl{grid-template-columns:1fr 1fr}
   .au-rail{padding-bottom:70px}
 }
 @media (max-width:640px){
@@ -712,7 +730,9 @@ dialog{color:inherit}
   .lk-st output{min-width:66px;font-size:16px}
   .pe-steps{grid-template-columns:1fr}
   .pe-steps li,.pe-steps li:nth-child(n+4),.pe-steps li:last-child{grid-column:1}
-  .pe-back{padding:26px 22px}
+  .pe-back,.pa-tools{padding:26px 22px}
+  .pa-tools dl{grid-template-columns:1fr}
+  .vw-sw span{margin-left:0;flex-basis:100%}
 }
 @media (max-height:760px) and (min-width:901px){
   .h3-cap{min-height:56px}

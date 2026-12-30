@@ -170,8 +170,8 @@
     },
     {
       key: 'pedidos', name: 'Site de pedidos · ligado ao Poiesis', tags: ['JavaScript', 'Supabase', 'PostgreSQL', 'API'],
-      desc: '<b>Problema:</b> trocar o preço no app de gestão e de novo no site. <b>Solução:</b> cardápio digital que lê preços e itens ativos do Poiesis e monta o pedido para o WhatsApp. <b>Resultado:</b> o preço muda em um lugar só, e o pedido vira comanda ao ser colado no app.',
-      note: 'Clique e use. Loja, produtos e valores fictícios.',
+      desc: '<b>Problema:</b> trocar o preço no app de gestão e de novo no site. <b>Solução:</b> cardápio digital que lê preços e itens ativos do Poiesis e monta o pedido para o WhatsApp, com painel para agenda, disponibilidade e frete. <b>Resultado:</b> o preço muda em um lugar só, e o dono cuida da rotina sem pedir ajuda.',
+      note: 'Clique e use. Painel: usuário teste, senha teste. Loja e valores fictícios.',
     },
   ];
   const pjCards = $$('.pj-card'), pjDots = $$('#pjDots button'), pjSwap = $('#pjSwap');
@@ -312,7 +312,8 @@
     pedidos: { kicker: 'Projeto 4 · ligado ao Poiesis', title: 'Site de pedidos' },
   };
   let vwOpener = null;
-  function openViewer(key, opener) {
+  function openViewer(alvo, opener) {
+    const painel = alvo === 'painel', key = painel ? 'pedidos' : alvo; // o painel abre dentro do projeto do site de pedidos
     const tpl = document.getElementById('tpl-' + key);
     if (!tpl) return;
     vwOpener = opener || document.activeElement;
@@ -326,7 +327,15 @@
       g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLB(list, +b.dataset.i, b); });
     });
     const fr = $('iframe[data-src]', vwBody);
-    if (fr) fr.src = fr.dataset.src;
+    const sw = $$('[data-vw]', vwBody);
+    const troca = b => {
+      sw.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      fr.src = b.dataset.vw;
+      const cheia = $('.vw-actions a', vwBody);
+      if (cheia) cheia.href = b.dataset.vw;
+    };
+    sw.forEach(b => b.addEventListener('click', () => troca(b)));
+    if (sw.length) troca(sw[painel ? 1 : 0]); else if (fr) fr.src = fr.dataset.src;
     cardVideos.forEach(v => v.pause());
     viewer.showModal();
     syncLive();

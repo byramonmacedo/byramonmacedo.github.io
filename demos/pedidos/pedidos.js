@@ -26,9 +26,12 @@
     ['Combos', 'Combo lanche', 'Sanduíche, refrigerante e cookie', 3400, 'box', '#e4f3dc', '#3d7a24'],
   ].map(([cat, name, desc, price, ic, bg, fg], id) => ({ id, cat, name, desc, price, ic, bg, fg }));
   const CATS = ['Todos', ...new Set(MENU.map(p => p.cat))];
-  const FEES = { '10000001': ['Rua das Acácias, Centro', 500], '10000002': ['Avenida do Lago, Jardim Norte', 800] };
+  const RUAS = { '10000001': 'Rua das Acácias, Centro', '10000002': 'Avenida do Lago, Jardim Norte' };
+  // O que o dono define no painel. No cartão automático, tudo segue normal.
+  const NORMAL = { dias: {}, disp: {}, frete: { pix: 500, volta: 800 } };
+  let loja = DEMO ? NORMAL : Loja.ler();
 
-  const S = { cat: 'Todos', q: '', cart: new Map(), mode: 'retirar', pay: 'Pix', fee: 0, addr: '' };
+  const S = { cat: 'Todos', q: '', cart: new Map(), mode: 'retirar', pay: 'Pix', fee: 0, addr: '', dia: '' };
   $('#logo').innerHTML = icon('store');
   $('#icSearch').innerHTML = icon('search');
   $('#send').innerHTML = icon('send') + 'Enviar pedido no WhatsApp';
@@ -38,24 +41,51 @@
   const subtotal = () => items().reduce((t, i) => t + i.n * i.price, 0);
   const stepper = p => `<div class="qt"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Tirar um ${p.name}">−</button><span>${qty(p.id)}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Mais um ${p.name}">+</button></div>`;
 
+  const frete = () => S.pay === 'Pix' ? loja.frete.pix : loja.frete.volta;
+  const taxa = () => S.fee === null ? null : S.addr ? frete() : 0;
+  const nomeDia = d => d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  function renderDias() {
+    const h = Loja.hoje(), l = Array.from({ length: 10 }, (_, i) => Loja.addDays(h, i));
+    const aberto = k => !loja.dias[k] || loja.dias[k].s !== 'fechado';
+    if (!S.dia || S.dia < Loja.iso(h) || !aberto(S.dia)) S.dia = Loja.iso(l.find(d => aberto(Loja.iso(d))) || h);
+    $('#dia').replaceChildren(...l.map((d, i) => {
+      const k = Loja.iso(d), e = loja.dias[k], o = document.createElement('option');
+      o.value = k; o.disabled = !aberto(k);
+      o.textContent = (i === 0 ? 'Hoje' : nomeDia(d)) + (e ? e.s === 'fechado' ? ' · fechado' : ' · só retirada' : '');
+      return o;
+    }));
+    $('#dia').value = S.dia;
+    const semEntrega = !!loja.dias[S.dia] && loja.dias[S.dia].s === 'sem_entrega', bt = $('[data-m=entrega]');
+    bt.disabled = semEntrega;
+    if (semEntrega && S.mode === 'entrega') setMode('retirar');
+    const prox = l.map(d => [d, loja.dias[Loja.iso(d)]]).find(x => x[1]);
+    $('#aviso').hidden = !prox;
+    if (prox) $('#aviso').textContent = `${prox[0] <= h ? 'Hoje' : nomeDia(prox[0]).replace(/^./, c => c.toUpperCase())}: ${prox[1].s === 'fechado' ? 'loja fechada' : 'sem entrega, só retirada'}${prox[1].m ? ' (' + prox[1].m + ')' : ''}.`;
+  }
   function renderMenu() {
     $('#chips').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" class="${c === S.cat ? 'on' : ''}" aria-pressed="${c === S.cat}">${c}</button>`).join('');
     const list = MENU.filter(p => (S.cat === 'Todos' || p.cat === S.cat) && norm(p.name + ' ' + p.desc).includes(norm(S.q)));
     const cats = [...new Set(list.map(p => p.cat))];
-    $('#list').innerHTML = cats.map(c => `<h2>${c}</h2><div class="grid">${list.filter(p => p.cat === c).map(p => `<article class="p ${qty(p.id) ? 'in' : ''}"><div class="pic" style="background:${p.bg};color:${p.fg}">${icon(p.ic)}</div><div class="pb"><h3>${p.name}</h3><p>${p.desc}</p><div class="pf"><b>${brl(p.price)}</b>${qty(p.id) ? stepper(p) : `<button type="button" class="add" data-d="1" data-id="${p.id}" aria-label="Adicionar ${p.name}">Adicionar</button>`}</div></div></article>`).join('')}</div>`).join('') || '<p class="none">Nenhum item encontrado.</p>';
+    $('#list').innerHTML = cats.map(c => `<h2>${c}</h2><div class="grid">${list.filter(p => p.cat === c).map(p => `<article class="p ${qty(p.id) ? 'in' : ''} ${loja.disp[p.id] === 'indisponivel' ? 'out' : ''}"><div class="pic" style="background:${p.bg};color:${p.fg}">${icon(p.ic)}</div><div class="pb"><h3>${p.name}</h3><p>${p.desc}</p>${loja.disp[p.id] === 'sob_encomenda' ? '<span class="sob">Sob encomenda</span>' : ''}<div class="pf"><b>${brl(p.price)}</b>${loja.disp[p.id] === 'indisponivel' ? '<span class="off">Indisponível</span>' : qty(p.id) ? stepper(p) : `<button type="button" class="add" data-d="1" data-id="${p.id}" aria-label="Adicionar ${p.name}">Adicionar</button>`}</div></div></article>`).join('')}</div>`).join('') || '<p class="none">Nenhum item encontrado.</p>';
   }
   function renderCart() {
     const l = items(), n = l.reduce((t, i) => t + i.n, 0);
     $('#count').textContent = n === 1 ? '1 item' : n + ' itens';
     $('#cart').innerHTML = l.map(i => `<li><div>${i.name}<small>${brl(i.price * i.n)}</small></div>${stepper(i)}</li>`).join('') || '<li class="empty">Escolha os itens do cardápio para montar o pedido.</li>';
     $('#sub').textContent = brl(subtotal());
-    $('#fee').textContent = S.mode === 'retirar' ? 'Retirada' : S.fee === null ? 'A combinar' : S.fee ? brl(S.fee) : 'Informe o CEP';
-    $('#tot').textContent = brl(subtotal() + (S.mode === 'entrega' ? S.fee || 0 : 0));
+    $('#fee').textContent = S.mode === 'retirar' ? 'Retirada' : taxa() === null ? 'A combinar' : S.addr ? brl(taxa()) : 'Informe o CEP';
+    $('#tot').textContent = brl(subtotal() + (S.mode === 'entrega' ? taxa() || 0 : 0));
     const fab = $('#fab');
     fab.hidden = DEMO || !n || innerWidth > 820;
     fab.textContent = `Ver pedido · ${$('#tot').textContent}`;
   }
-  const render = () => { renderMenu(); renderCart(); };
+  const render = () => { renderDias(); renderMenu(); renderCart(); };
+  function atualizar() { // o painel mudou: item indisponível sai do carrinho
+    if (DEMO) return;
+    loja = Loja.ler();
+    [...S.cart.keys()].forEach(id => { if (loja.disp[id] === 'indisponivel') S.cart.delete(id); });
+    render();
+  }
   function change(id, d) {
     const n = qty(id) + d;
     if (n > 0) S.cart.set(id, n); else S.cart.delete(id);
@@ -71,22 +101,23 @@
   function setPay(p) {
     S.pay = p;
     $$('[data-p]').forEach(b => { b.classList.toggle('on', b.dataset.p === p); b.setAttribute('aria-pressed', b.dataset.p === p); });
+    if (S.addr) setCep(); else renderCart();
   }
   function setCep() {
     const v = $('#cep').value.replace(/\D/g, '').slice(0, 8);
     $('#cep').value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
     if (v.length < 8) { S.fee = 0; S.addr = ''; } else {
-      const f = FEES[v];
-      S.fee = f ? f[1] : null;
-      S.addr = f ? f[0] : 'CEP ' + $('#cep').value;
-      $('#addrOut').textContent = f ? `${f[0]} · frete ${brl(f[1])}` : 'Fora da área de entrega: frete a combinar com a loja.';
+      const f = RUAS[v];
+      S.fee = f ? 0 : null;
+      S.addr = f ? f : 'CEP ' + $('#cep').value;
+      $('#addrOut').textContent = f ? `${f} · frete ${brl(frete())}` : 'Fora da área de entrega: frete a combinar com a loja.';
     }
     renderCart();
   }
   const message = () => {
-    const l = items(), fee = S.mode === 'entrega' ? S.fee : 0;
-    return ['Pedido pelo site · Cód. A7K2', `Cliente: ${$('#name').value.trim()}`, '', ...l.map(i => `${i.n}x ${i.name} · ${brl(i.price * i.n)}`), '',
-      S.mode === 'retirar' ? 'Retirada na loja' : `Entrega: ${S.addr} (${fee === null ? 'frete a combinar' : 'frete ' + brl(fee)})`, `Pagamento: ${S.pay}`, `Total: ${brl(subtotal() + (fee || 0))}`].join('\n');
+    const l = items(), fee = S.mode === 'entrega' ? taxa() : 0;
+    return ['Pedido pelo site · Cód. A7K2', `Cliente: ${$('#name').value.trim()}`, '', ...l.map(i => `${i.n}x ${i.name} · ${brl(i.price * i.n)}${loja.disp[i.id] === 'sob_encomenda' ? ' (sob encomenda)' : ''}`), '',
+      S.mode === 'retirar' ? 'Retirada na loja' : `Entrega: ${S.addr} (${fee === null ? 'frete a combinar' : 'frete ' + brl(fee)})`, `Para: ${S.dia === Loja.iso(Loja.hoje()) ? 'hoje' : nomeDia(Loja.addDays(new Date(S.dia + 'T00:00'), 0))}`, `Pagamento: ${S.pay}`, `Total: ${brl(subtotal() + (fee || 0))}`].join('\n');
   };
   function comanda() {
     $('#com').innerHTML = `<b><span>Comanda #128</span><span>${brl(subtotal())}</span></b>${items().map(i => `<div><span>${i.n}x ${i.name}</span><span>${brl(i.price * i.n)}</span></div>`).join('')}<p>Itens reconhecidos no catálogo. O código A7K2 evita importar duas vezes.</p>`;
@@ -111,6 +142,9 @@
   });
   $('#q').addEventListener('input', e => { S.q = e.target.value; renderMenu(); });
   $('#cep').addEventListener('input', setCep);
+  $('#dia').addEventListener('change', e => { S.dia = e.target.value; renderDias(); renderCart(); });
+  addEventListener('storage', e => { if (e.key === Loja.KEY) atualizar(); });
+  addEventListener('pageshow', atualizar);
   $('#form').addEventListener('submit', e => { e.preventDefault(); submit(); });
   $('#toApp').addEventListener('click', comanda);
   $('#close').addEventListener('click', () => $('#msg').close());

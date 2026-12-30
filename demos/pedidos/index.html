@@ -9,14 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pedidos.css?v=20261223b">
+<link rel="stylesheet" href="pedidos.css?v=20261230">
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="logo" id="logo"></span><div><b>Sua Loja</b><small>Cardápio digital</small></div></div>
   <label class="search"><span class="sr">Buscar no cardápio</span><span id="icSearch"></span><input id="q" type="search" placeholder="Buscar no cardápio" autocomplete="off"></label>
   <span class="sync"><i></i>Preços lidos do app da loja</span>
+  <a class="toadm" href="painel.html">Painel da loja</a>
 </header>
+<p class="aviso" id="aviso" role="status" hidden></p>
 <main class="page">
   <section class="menu" aria-label="Cardápio">
     <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
@@ -27,6 +29,7 @@
     <ul id="cart"></ul>
     <form id="form" novalidate>
       <label>Seu nome<input id="name" autocomplete="off" placeholder="Como podemos te chamar?"></label>
+      <label id="quando">Para quando?<select id="dia"></select></label>
       <div class="seg" role="group" aria-label="Como receber"><button type="button" class="on" data-m="retirar" aria-pressed="true">Vou retirar</button><button type="button" data-m="entrega" aria-pressed="false">Entrega</button></div>
       <div id="addr" hidden>
         <label>CEP<input id="cep" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="00000-000"></label>
@@ -49,6 +52,7 @@
     <div id="com" hidden></div>
   </div>
 </dialog>
-<script src="pedidos.js?v=20261223b"></script>
+<script src="estado.js?v=20261230"></script>
+<script src="pedidos.js?v=20261230"></script>
 </body>
 </html>

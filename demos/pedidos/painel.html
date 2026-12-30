@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel administrativo (demonstração com loja e dados fictícios)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pedidos.css?v=20261230">
+<link rel="stylesheet" href="painel.css?v=20261230">
+</head>
+<body class="adm">
+<section class="login" id="login">
+  <form id="fLogin" novalidate>
+    <span class="logo" data-ic="store"></span>
+    <h1>Painel da loja</h1>
+    <p>Acesso só do dono. Nesta demonstração, entre com <b>teste</b> e <b>teste</b>.</p>
+    <label>Usuário<input id="u" autocomplete="off" autocapitalize="none" value="teste"></label>
+    <label>Senha<input id="s" type="password" autocomplete="off" value="teste"></label>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="add big" type="submit">Entrar</button>
+    <a href="./">Voltar para o site</a>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="logo" data-ic="store"></span><div><b>Sua Loja</b><small>Painel administrativo</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Módulos">
+      <button type="button" role="tab" id="t-agenda" aria-controls="p-agenda" data-t="agenda"><span data-ic="cal"></span>Agenda</button>
+      <button type="button" role="tab" id="t-disp" aria-controls="p-disp" data-t="disp"><span data-ic="tag"></span>Disponibilidade</button>
+      <button type="button" role="tab" id="t-frete" aria-controls="p-frete" data-t="frete"><span data-ic="truck"></span>Frete</button>
+    </nav>
+    <div class="tacts"><a class="mini" href="./">Ver o site</a><button type="button" class="mini" id="sair">Sair</button></div>
+  </header>
+  <main>
+    <section role="tabpanel" id="p-agenda" aria-labelledby="t-agenda">
+      <div class="ph"><h1>Agenda</h1><p>Marque um ou mais dias e diga como a loja vai funcionar. O site avisa o cliente.</p></div>
+      <div class="ag">
+        <div class="box">
+          <div class="mh"><button type="button" id="mPrev" aria-label="Mês anterior"><span data-ic="left"></span></button><h2 id="mTit" aria-live="polite"></h2><button type="button" id="mNext" aria-label="Próximo mês"><span data-ic="right"></span></button></div>
+          <div class="wk" aria-hidden="true"><i>Dom</i><i>Seg</i><i>Ter</i><i>Qua</i><i>Qui</i><i>Sex</i><i>Sáb</i></div>
+          <div class="cal" id="cal"></div>
+          <ul class="leg"><li class="n">Normal</li><li class="e">Sem entrega</li><li class="f">Fechado</li></ul>
+        </div>
+        <div class="side">
+          <form class="box" id="fDia">
+            <h2 id="selTit">Nenhum dia marcado</h2>
+            <div class="st3" role="group" aria-label="Situação"><button type="button" data-s="normal">Normal</button><button type="button" data-s="sem_entrega">Sem entrega</button><button type="button" data-s="fechado">Fechado</button></div>
+            <label>Motivo que o cliente vê (opcional)<input id="mot" maxlength="140" autocomplete="off" placeholder="Ex.: folga da equipe"></label>
+            <button class="add big" type="submit" id="salvaDia">Salvar</button>
+          </form>
+          <div class="box"><h2>Próximos dias marcados</h2><ul id="prox"></ul></div>
+        </div>
+      </div>
+    </section>
+    <section role="tabpanel" id="p-disp" aria-labelledby="t-disp" hidden>
+      <div class="ph"><h1>Disponibilidade</h1><p>O preço vem do app. Aqui o dono diz se o item está à pronta entrega, sob encomenda ou indisponível.</p></div>
+      <div id="disp" class="dl"></div>
+    </section>
+    <section role="tabpanel" id="p-frete" aria-labelledby="t-frete" hidden>
+      <div class="ph"><h1>Frete</h1><p>O valor muda conforme o pagamento. O site passa a usar o valor novo no próximo pedido.</p></div>
+      <form class="box fr" id="fFrete" novalidate>
+        <label>Pagamento por Pix<span class="mon"><i>R$</i><input id="fPix" inputmode="decimal" autocomplete="off"></span></label>
+        <label>Cartão ou dinheiro na entrega<span class="mon"><i>R$</i><input id="fVolta" inputmode="decimal" autocomplete="off"></span></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="add big" type="submit">Salvar frete</button>
+      </form>
+    </section>
+    <p class="foot">Versão recriada para o portfólio. Loja, itens, datas e valores são fictícios e ficam só neste navegador. <button type="button" id="zera">Voltar ao exemplo inicial</button></p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="estado.js?v=20261230"></script>
+<script src="painel.js?v=20261230"></script>
+</body>
+</html>

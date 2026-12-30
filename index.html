@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261223b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -404,7 +404,31 @@
       <h3>E o pedido faz o caminho de volta</h3>
       <ol><li><svg aria-hidden="true"><use href="#m-msg"/></svg><p><b>Pedido no WhatsApp.</b> O site monta a mensagem com itens, entrega, pagamento e um código.</p></li><li><svg aria-hidden="true"><use href="#m-copy"/></svg><p><b>Copiar e colar no app.</b> O Poiesis lê a mensagem e reconhece os produtos do catálogo.</p></li><li><svg aria-hidden="true"><use href="#m-com"/></svg><p><b>Comanda pronta.</b> Mantém o preço que o cliente viu, avisa se algo não bate e não importa o mesmo código sem perguntar.</p></li></ol>
     </div>
-    <div class="pe-act rv"><button type="button" class="btn btn-or btn-sm" data-open="pedidos">Usar o site de pedidos</button><span>Loja, produtos e valores fictícios.</span></div>
+    <h3 class="pe-sub rv" id="painel">O painel do dono</h3>
+    <p class="pe-lead rv">Preço vem do app. O que muda no dia a dia da loja, como folga, falta de item e frete, o dono resolve sozinho em um painel com senha, e o site acompanha.</p>
+    <div class="pa-grid">
+      <button type="button" class="pa-card rv" data-open="painel"><img src="assets/img/painel-agenda.webp" alt="Tela da agenda do painel: calendário do mês e formulário para marcar dias" width="1200" height="750" loading="lazy"><b>Agenda</b><span>Marca dias como normal, sem entrega ou fechado, com o motivo que o cliente vê.</span></button>
+      <button type="button" class="pa-card rv" style="--d:.06s" data-open="painel"><img src="assets/img/painel-disponibilidade.webp" alt="Tela de disponibilidade: cada item como pronta entrega, sob encomenda ou indisponível" width="1200" height="750" loading="lazy"><b>Disponibilidade</b><span>Cada item fica à pronta entrega, sob encomenda ou indisponível.</span></button>
+      <button type="button" class="pa-card rv" style="--d:.12s" data-open="painel"><img src="assets/img/painel-frete.webp" alt="Tela de frete com dois valores conforme o pagamento" width="1200" height="750" loading="lazy"><b>Frete</b><span>Dois valores, que o dono troca sem mexer no código.</span></button>
+    </div>
+    <p class="pa-try rv">Para testar, entre com usuário <b>teste</b> e senha <b>teste</b>. Mude algo e volte ao site para ver o efeito.</p>
+    <h3 class="pe-sub rv">Como o site e o painel foram feitos</h3>
+    <ol class="pe-steps">
+      <li class="rv"><span class="n">1</span><h4>Cardápio ligado ao app</h4><p>Primeiro o site ganhou uma função de leitura no banco do Poiesis, para mostrar os preços que o dono já mantinha no app.</p><small>PostgreSQL · Supabase</small></li>
+      <li class="rv" style="--d:.06s"><span class="n">2</span><h4>Área fechada no banco</h4><p>Agenda, sessões e configurações ficaram em um esquema privado, que a API não expõe. Site e painel só conversam com funções.</p><small>Esquema privado · RLS</small></li>
+      <li class="rv" style="--d:.12s"><span class="n">3</span><h4>Login próprio</h4><p>A senha é guardada só como hash. Cada entrada gera uma sessão com prazo, e erros seguidos bloqueiam novas tentativas.</p><small>PL/pgSQL · pgcrypto · bcrypt</small></li>
+      <li class="rv" style="--d:.18s"><span class="n">4</span><h4>Revisão de segurança</h4><p>Cada ação confere a sessão e valida o que recebeu. Na revisão, limpei os textos digitados e retirei permissões que sobravam.</p><small>Validação no servidor</small></li>
+      <li class="rv" style="--d:.24s"><span class="n">5</span><h4>Módulos novos</h4><p>Com a base pronta, entraram disponibilidade e frete. O site recebe agenda, itens e frete em uma chamada só.</p><small>JavaScript · REST (RPC)</small></li>
+    </ol>
+    <div class="pa-tools rv"><h3>Ferramentas</h3><dl>
+      <div><dt>HTML, CSS e JavaScript</dt><dd>as telas do site</dd></div>
+      <div><dt>Supabase</dt><dd>o banco e a API que ligam app, site e painel</dd></div>
+      <div><dt>PostgreSQL e PL/pgSQL</dt><dd>regras, validação e permissões</dd></div>
+      <div><dt>pgcrypto</dt><dd>hash da senha e das sessões</dd></div>
+      <div><dt>Cloudflare Pages</dt><dd>hospedagem do site</dd></div>
+      <div><dt>Poiesis</dt><dd>origem dos produtos e dos preços</dd></div>
+    </dl></div>
+    <div class="pe-act rv"><button type="button" class="btn btn-or btn-sm" data-open="pedidos">Usar o site de pedidos</button><button type="button" class="btn btn-ghost btn-sm" data-open="painel">Abrir o painel</button><span>Loja, produtos e valores fictícios.</span></div>
   </div>
 </section>
 
@@ -572,18 +596,19 @@
 </template>
 
 <template id="tpl-pedidos">
-  <div class="vw-bi"><iframe src="about:blank" data-src="demos/pedidos/" title="Site de pedidos (loja e valores fictícios)"></iframe></div>
-  <p class="vw-cap">Versão navegável recriada para o portfólio: monte um pedido e veja a mensagem e a comanda. Loja, produtos, preços e endereços são fictícios; nada é enviado.</p>
+  <div class="vw-sw" role="group" aria-label="O que abrir"><button type="button" class="on" aria-pressed="true" data-vw="demos/pedidos/">Site do cliente</button><button type="button" aria-pressed="false" data-vw="demos/pedidos/painel.html">Painel do dono</button><span>Login do painel: <b>teste</b> · senha: <b>teste</b></span></div>
+  <div class="vw-bi"><iframe src="about:blank" data-src="demos/pedidos/" title="Site de pedidos e painel (loja e valores fictícios)"></iframe></div>
+  <p class="vw-cap">Versão navegável recriada para o portfólio: monte um pedido, entre no painel, feche um dia ou tire um item e veja o site mudar. Loja, produtos, preços, datas e endereços são fictícios; nada é enviado.</p>
   <div class="vw-actions"><a class="btn btn-ghost btn-xs" href="demos/pedidos/" target="_blank" rel="noopener">Abrir em tela cheia <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
   <div class="psr">
-    <div><h3>Problema</h3><ul><li>O preço mudava no app de gestão e precisava mudar também no site.</li><li>Pedido solto no WhatsApp precisa ser digitado de novo na comanda.</li></ul></div>
-    <div><h3>Solução</h3><ul><li>Site leve, com busca, categorias, combos, retirada ou entrega, frete por região e forma de pagamento.</li><li>Preços e itens ativos lidos do Poiesis por uma função de leitura no PostgreSQL.</li><li>Mensagem do pedido em formato que o app reconhece.</li></ul></div>
-    <div><h3>Resultado</h3><ul><li>O preço é trocado em um lugar só.</li><li>Item desativado no app sai do cardápio e do carrinho.</li><li>O pedido vira comanda ao colar a mensagem no app.</li></ul></div>
+    <div><h3>Problema</h3><ul><li>O preço mudava no app de gestão e precisava mudar também no site.</li><li>Folga, falta de item e frete mudam no dia a dia e não podem depender de mexer no código.</li><li>Pedido solto no WhatsApp precisa ser digitado de novo na comanda.</li></ul></div>
+    <div><h3>Solução</h3><ul><li>Site leve, com busca, categorias, combos, retirada ou entrega, frete e forma de pagamento.</li><li>Preços e itens ativos lidos do Poiesis por uma função de leitura no PostgreSQL.</li><li>Painel com senha para agenda, disponibilidade e frete, com as regras no banco.</li><li>Mensagem do pedido em formato que o app reconhece.</li></ul></div>
+    <div><h3>Resultado</h3><ul><li>O preço é trocado em um lugar só.</li><li>O dono fecha um dia, muda o frete ou marca um item sem pedir ajuda.</li><li>O pedido vira comanda ao colar a mensagem no app.</li></ul></div>
   </div>
-  <ul class="tags"><li>JavaScript</li><li>HTML e CSS</li><li>Supabase</li><li>PostgreSQL</li><li>API</li></ul>
+  <ul class="tags"><li>JavaScript</li><li>HTML e CSS</li><li>Supabase</li><li>PostgreSQL</li><li>PL/pgSQL</li><li>Cloudflare Pages</li></ul>
   <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
 </template>
 
-<script src="assets/js/site.js?v=20261223b" defer></script>
+<script src="assets/js/site.js?v=20261230" defer></script>
 </body>
 </html>
