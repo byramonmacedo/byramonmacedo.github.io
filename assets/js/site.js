@@ -355,103 +355,9 @@
   });
   $$('[data-open]').forEach(b => { if (!b.classList.contains('pj-card')) b.addEventListener('click', () => openViewer(b.dataset.open, b)); });
 
-  /* ---------- hub em 3D, preso ao rolar ---------- */
-  const hub = $('#hub'), h3Stage = $('#h3Stage'), h3Scene = $('#h3Scene'), h3Head = $('.h3-head');
-  const h3Cards = $$('.h3-card'), h3Steps = $$('#h3Steps li'), h3Foot = $('#h3Foot'), h3Cap = $('#h3Cap');
-  const H3 = { target: 0, cur: 0, on: false, sized: false, cap: null };
-  const N = h3Cards.length;
-  // roteiro: pilha → uma tela por vez → mural com todas
-  const DECK = [.12, .9], STEP = (DECK[1] - DECK[0]) / N, MOVE = .38;
-  const HOLD = h3Cards.map((_, i) => DECK[0] + STEP * (i + .68));
-  function h3Size() {
-    hub.style.setProperty('--sb', h3Foot.offsetHeight + 'px');
-    const sw = h3Stage.clientWidth, sh = h3Stage.clientHeight;
-    // no celular o cartão fica mais alto e mostra a parte esquerda da tela, maior e legível
-    const ar = sw < 560 ? 1.12 : 1440 / 820;
-    const cw = Math.min(sw * (sw < 760 ? .92 : .88), (sh - 28) * ar, 1320), ch = cw / ar;
-    h3Scene.style.setProperty('--cw', cw.toFixed(1) + 'px');
-    h3Scene.style.setProperty('--ch', ch.toFixed(1) + 'px');
-    H3.ch = ch;
-    const cols = sw < 760 ? 2 : 4, rows = Math.ceil(N / cols);
-    const cell = Math.min(sw * .92 / cols, (sh * .92 / rows) * ar);
-    H3.wall = { cols, rows, w: cell, h: cell / ar, s: cell * .93 / cw };
-    h3Scene.style.setProperty('--inv', (1 / H3.wall.s).toFixed(3));
-    H3.sized = true;
-  }
-  function h3Progress() {
-    const r = hub.getBoundingClientRect();
-    const total = hub.offsetHeight - vh();
-    return clamp(-r.top / total, 0, 1);
-  }
-  new IntersectionObserver(es => es.forEach(e => { H3.on = e.isIntersecting; }), { rootMargin: '200px 0px' }).observe(hub);
-  function deckPos(p) {
-    const x = clamp((p - DECK[0]) / STEP, 0, N - .001), i = Math.floor(x);
-    return i === 0 ? 0 : i - 1 + easeIO(clamp((x - i) / MOVE, 0, 1));
-  }
-  function setCap(key, title, text) {
-    if (H3.cap === key) return;
-    H3.cap = key;
-    $('b', h3Cap).textContent = title;
-    $('span', h3Cap).textContent = text;
-    if (!RM) h3Cap.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.75,.25,1)' });
-  }
-  function h3Render(p, t) {
-    if (!H3.sized) h3Size();
-    const k = easeIO(seg(p, .015, .11));        // pilha → plano
-    const w = easeIO(seg(p, .905, .975));       // telas → mural
-    const d = deckPos(p);
-    const ch = H3.ch, W = H3.wall, s = t / 1000;
-    const hk = seg(p, .02, .06);                // título sai antes de as telas crescerem
-    const ks = easeIO(seg(k, .45, 1));          // escala só cresce depois de a pilha girar
-    h3Head.style.opacity = (1 - hk).toFixed(3);
-    h3Head.style.transform = `translateY(${(-24 * hk).toFixed(1)}px)`;
-    h3Cap.style.opacity = seg(k, .7, 1).toFixed(3); // a legenda entra quando a pilha termina de abrir
-    h3Cards.forEach((c, i) => {
-      // pose em pilha (intro)
-      const sZ = ((N - 1) / 2 - i) * 44 + Math.sin(s * 1.3 + i * 1.1) * 8 * (1 - k);
-      const sY = ch * .1;
-      // pose plana (uma por vez)
-      const rel = i - d;
-      let fY, fZ, fRX, fS, fOp;
-      if (rel >= 0) {
-        fY = rel * ch * .055; fZ = -rel * 190; fRX = 0; fS = 1;
-        fOp = rel > 1.5 ? clamp(1 - (rel - 1.5) * 2, 0, 1) : 1;
-      } else {
-        const q = Math.min(-rel, 1.4);
-        fY = -q * ch * 1.2; fZ = -q * 160; fRX = q * 28; fS = 1 - q * .06; fOp = 1 - smooth(clamp(q * 1.7, 0, 1));
-      }
-      // pose no mural (todas juntas, flutuando de leve)
-      const gx = (i % W.cols - (W.cols - 1) / 2) * W.w;
-      const gy = (Math.floor(i / W.cols) - (W.rows - 1) / 2) * W.h + Math.sin(s * .9 + i * 1.4) * 4;
-      const x = lerp(0, gx, w), y = lerp(lerp(sY, fY, k), gy, w), z = lerp(lerp(sZ, fZ, k), 0, w);
-      const rx = lerp(lerp(57, fRX, k), 0, w), rz = lerp(-33, 0, k), sc = lerp(lerp(.62, fS, ks), W.s, w);
-      const op = lerp(lerp(1, fOp, k), 1, w);
-      c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) translateZ(${z.toFixed(1)}px) scale(${sc.toFixed(4)})`;
-      c.style.opacity = op.toFixed(3);
-      c.style.visibility = op < .01 ? 'hidden' : 'visible';
-      c.style.zIndex = String(N + 2 - i);
-      c.style.setProperty('--gl', (.9 * (1 - k)).toFixed(3));
-      c.style.setProperty('--lb', seg(w, .7, 1).toFixed(3));
-      c.style.filter = rel > 0 && k > .5 && w < 1 ? `brightness(${(1 - Math.min(rel, 1.5) * .28 * (1 - w)).toFixed(3)})` : 'none';
-      c.classList.toggle('front', k > .97 && w < .02 && Math.abs(rel) < .12);
-      c.classList.toggle('wall', w > .98);
-      c.setAttribute('aria-hidden', Math.abs(rel) > .5 && w < .98 ? 'true' : 'false');
-    });
-    const wall = w > .5, act = Math.round(d);
-    if (wall) setCap('mural', 'Tudo no mesmo hub', 'Clique em uma tela para ampliar.');
-    else { const f = $('figcaption', h3Cards[act]); setCap(act, f.children[0].textContent, f.children[1].textContent); }
-    h3Steps.forEach((li, i) => {
-      li.classList.toggle('on', wall || i === act);
-      li.style.setProperty('--p', seg(p, DECK[0] + STEP * i, DECK[0] + STEP * (i + 1)).toFixed(3));
-    });
-  }
-
-  h3Steps.forEach((li, i) => $('button', li).addEventListener('click', () => {
-    const total = hub.offsetHeight - vh();
-    window.scrollTo({ top: hub.offsetTop + HOLD[i] * total, behavior: RM ? 'auto' : 'smooth' });
-  }));
-  $$('.h3-zoom').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openLB(GAL.hub, +b.dataset.zoom, b); }));
-  h3Cards.forEach((c, i) => c.addEventListener('click', e => { if ((c.classList.contains('front') || c.classList.contains('wall')) && !e.target.closest('.h3-zoom')) openLB(GAL.hub, i, $('.h3-zoom', c)); }));
+  /* ---------- telas em 3D (deck.js) ---------- */
+  const pins = $$('[data-deck]');
+  document.addEventListener('ampliar', e => openLB(GAL[e.detail.gal], e.detail.i, e.detail.el));
 
   /* ---------- Poiesis: celulares em 3D ---------- */
   const poStage = $('#poStage'), phones = $$('.ph', poStage);
@@ -699,8 +605,7 @@
   function onScrollUI() {
     const y = scrollY;
     // menu: some ao descer, volta ao subir; fica escondido no 3D
-    const r = hub.getBoundingClientRect();
-    const inPin = r.top <= 1 && r.bottom >= vh() - 1;
+    const inPin = !RM && pins.some(s => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= vh() - 1; });
     const hide = !menu.hidden ? false : inPin || (y > 320 && y > lastY + 2);
     const show = !inPin && (y < lastY - 2 || y < 320);
     if (hide && !navHidden) { navWrap.classList.add('hide'); navHidden = true; }
@@ -720,18 +625,12 @@
     poFrame(t);
     autoFrame(t, dt);
     mqFrame(dt);
-    if (H3.on && !RM) {
-      H3.target = h3Progress();
-      H3.cur = Math.abs(H3.target - H3.cur) < .0004 ? H3.target : lerp(H3.cur, H3.target, .14);
-      h3Render(H3.cur, t);
-    }
     requestAnimationFrame(loop);
   }
   addEventListener('scroll', onScrollUI, { passive: true });
-  addEventListener('resize', () => { moveInd(curLink); h3Size(); mqMeasure(); LIVE.forEach(o => o.scale()); }, { passive: true });
-  const start = () => { moveInd(curLink); h3Size(); mqMeasure(); measureHalf(); onScrollUI(); };
+  addEventListener('resize', () => { moveInd(curLink); mqMeasure(); LIVE.forEach(o => o.scale()); }, { passive: true });
+  const start = () => { moveInd(curLink); mqMeasure(); measureHalf(); onScrollUI(); };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
   start();
-  if (!RM) { H3.cur = H3.target = h3Progress(); }
   requestAnimationFrame(loop);
 })();
