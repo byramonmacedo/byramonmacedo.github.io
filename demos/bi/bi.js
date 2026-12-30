@@ -100,6 +100,8 @@
       els.forEach(el => { el.textContent = fmt(v) + (el.dataset.suffix || ''); });
     });
   }
+  // número certo já escrito antes da animação: nunca fica zerado enquanto o bloco não aparece
+  const poe = ks => ks.forEach(k => $$('[data-k="' + k + '"]').forEach(el => { el.textContent = fmt(cur()[k]) + (el.dataset.suffix || ''); }));
   function countOnce(el, dur = 1100) {
     const to = parseFloat(el.dataset.count);
     const dec = parseInt(el.dataset.dec || '0', 10);
@@ -416,14 +418,14 @@
     if (started.has('top')) {
       ['adesao', 'ativos', 'inativos', 'faltam', 'total'].forEach(k => setNum(k, D[k], 800));
       $('#ring').style.strokeDasharray = `${D.adesao} 100`;
-    }
+    } else poe(['adesao', 'ativos', 'inativos', 'faltam', 'total']);
     const n = reparte(SEGMENTS.map(x => x[1]), D.total);
     segs = SEGMENTS.map((x, i) => [x[0], n[i], u < 0 ? x[2] : Math.round(n[i] / D.total * 100), x[3]]);
     $$('li', legend).forEach((li, i) => { li.querySelector('b').textContent = segs[i][1]; li.querySelector('em').textContent = segs[i][2] + '%'; });
     if (started.has('donut')) drawDonut(1);
     hotSeg(-1);
     if (started.has('line')) morphLine(D.values); else line.labels = D.labels;
-    if (started.has('lanc')) NUMS.forEach(k => setNum(k, D[k], 800));
+    if (started.has('lanc')) NUMS.forEach(k => setNum(k, D[k], 800)); else poe(NUMS);
     if (started.has('bars')) morphBars(800);
     $$('.hb', hb).forEach((r, i) => {
       const v = u < 0 ? AFAST[i][1] : Math.round(AFAST[i][1] * D.total / 250), f = r.querySelector('.hb-fill'), t = r.querySelector('.hb-val');
@@ -436,6 +438,8 @@
     if (started.has('rank')) updateRank(true); else $('#rankPeriod').textContent = D.rankLabel;
     $$('tr', body).forEach((tr, i) => tr.classList.toggle('is-sel', i === u));
   }
+  if (!started.has('top')) poe(['adesao', 'ativos', 'inativos', 'faltam', 'total']);
+  if (!started.has('lanc')) poe(NUMS);
   function setPeriod(p) {
     if (p === period) return;
     period = p;
