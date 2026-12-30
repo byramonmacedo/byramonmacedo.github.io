@@ -284,31 +284,31 @@
   /* ---------- galerias e ampliação ---------- */
   const GAL = {
     paideia: [
-      { src: 'assets/img/paideia-login@2x.webp', thumb: 'assets/img/paideia-login.webp', label: 'Entrada', cap: 'Tela de entrada: um só login: equipe, família e aluno entram pela mesma porta e cada um vê o que é seu. Dados fictícios.' },
-      { src: 'assets/img/paideia-inicio@2x.webp?v=2', thumb: 'assets/img/paideia-inicio.webp?v=2', label: 'Início', cap: 'O dia de cada pessoa: pendências, metas e atalhos mudam conforme o perfil de quem entra. Dados fictícios.' },
-      { src: 'assets/img/paideia-executivo@2x.webp?v=2', thumb: 'assets/img/paideia-executivo.webp?v=2', label: 'Rede', cap: 'A rede inteira em uma tela: frequência, médias, equipe e atendimentos, com filtro por escola e período. Dados fictícios.' },
-      { src: 'assets/img/paideia-ver@2x.webp?v=2', thumb: 'assets/img/paideia-ver.webp?v=2', label: 'Quadro', cap: 'Quadro de horários automático: as aulas são distribuídas respeitando jornada, disponibilidade e acúmulo entre escolas. Dados fictícios.' },
-      { src: 'assets/img/paideia-d1@2x.webp', thumb: 'assets/img/paideia-d1.webp', label: 'Diário', cap: 'Diário de classe: a chamada parte de todos presentes e o professor marca só as faltas. Dados fictícios.' },
-      { src: 'assets/img/paideia-cobertura@2x.webp?v=2', thumb: 'assets/img/paideia-cobertura.webp?v=2', label: 'BNCC', cap: 'Cobertura da BNCC: mostra o quanto cada turma já trabalhou, pelo que foi registrado no diário. Dados fictícios.' },
-      { src: 'assets/img/paideia-boletim@2x.webp?v=2', thumb: 'assets/img/paideia-boletim.webp?v=2', label: 'Boletim', cap: 'Boletim com QR Code: notas, faltas e observações, com código para conferir se o documento é verdadeiro. Dados fictícios.' },
-      { src: 'assets/img/paideia-pessoas@2x.webp', thumb: 'assets/img/paideia-pessoas.webp', label: 'Pessoas', cap: 'Gestão de pessoas: afastamentos, contratos a vencer e decisões do RH reunidos no mesmo painel. Dados fictícios.' },
-      { src: 'assets/img/paideia-manutencao@2x.webp', thumb: 'assets/img/paideia-manutencao.webp', label: 'Serviços', cap: 'Pedidos de manutenção: a escola abre o pedido e a Secretaria acompanha coluna a coluna até concluir. Dados fictícios.' },
-      { src: 'assets/img/paideia-paineis@2x.webp?v=2', thumb: 'assets/img/paideia-paineis.webp?v=2', label: 'Uso', cap: 'Uso da plataforma: quem entrou, o que foi lançado e onde a equipe precisa de apoio. Dados fictícios.' },
-      { src: 'assets/img/paideia-jornada@2x.webp', thumb: 'assets/img/paideia-jornada.webp', label: 'Jornada', cap: 'A jornada do aluno: XP, níveis e conquistas pelo que ele faz na escola. Dados fictícios.' },
-      { src: 'assets/img/paideia-loja@2x.webp', thumb: 'assets/img/paideia-loja.webp', label: 'Loja', cap: 'Loja da Ágora: as dracmas ganhas viram avatares, molduras e placas de nome. Dados fictícios.' },
-      { src: 'assets/img/paideia-fecha@2x.webp?v=2', thumb: 'assets/img/paideia-fecha.webp?v=2', label: 'Fechamento', cap: 'Fechamento do rendimento: seis passos, das notas lançadas à situação final publicada. Dados fictícios.' },
-      { src: 'assets/img/paideia-arcade@2x.webp', thumb: 'assets/img/paideia-arcade.webp', label: 'Jogos', cap: 'Jogos do dia: desafios rápidos de raciocínio e vocabulário. Dados fictícios.' },
-      { src: 'assets/img/paideia-modulos@2x.webp?v=2', thumb: 'assets/img/paideia-modulos.webp?v=2', label: 'Módulos', cap: 'Mapa dos módulos: todo o sistema em uma página, com o que cada perfil pode abrir. Dados fictícios.' },
-      { src: 'assets/img/paideia-escolas@2x.webp', thumb: 'assets/img/paideia-escolas.webp', label: 'Escolas', cap: 'Escolas da rede: cadastro, contatos e situação de cada unidade. Dados fictícios.' },
-      { src: 'assets/img/paideia-turmas@2x.webp', thumb: 'assets/img/paideia-turmas.webp', label: 'Turmas', cap: 'Turmas: lotação, professores, diário e horário a um toque. Dados fictícios.' },
-      { src: 'assets/img/paideia-vagas@2x.webp', thumb: 'assets/img/paideia-vagas.webp', label: 'Vagas', cap: 'Vagas escolares: a capacidade e a fila de cada turma. Dados fictícios.' },
-      { src: 'assets/img/paideia-rematriculas@2x.webp', thumb: 'assets/img/paideia-rematriculas.webp', label: 'Rematrículas', cap: 'Rematrículas: quem respondeu e quem falta, por escola. Dados fictícios.' },
-      { src: 'assets/img/paideia-ponto@2x.webp', thumb: 'assets/img/paideia-ponto.webp', label: 'Ponto', cap: 'Ponto do servidor: a folha do mês com jornada, faltas e abonos. Dados fictícios.' },
-      { src: 'assets/img/paideia-protocolo@2x.webp', thumb: 'assets/img/paideia-protocolo.webp', label: 'Protocolo', cap: 'Protocolo da Secretaria: ofícios e requerimentos com situação e prazo. Dados fictícios.' },
-      { src: 'assets/img/paideia-planejador@2x.webp', thumb: 'assets/img/paideia-planejador.webp', label: 'Planejador', cap: 'Planejador da rede: cada ação com responsável, prazo e andamento. Dados fictícios.' },
-      { src: 'assets/img/paideia-mensagens@2x.webp', thumb: 'assets/img/paideia-mensagens.webp', label: 'Mensagens', cap: 'Mensagens: conversas entre equipe, alunos e famílias. Dados fictícios.' },
-      { src: 'assets/img/paideia-cardapios@2x.webp', thumb: 'assets/img/paideia-cardapios.webp', label: 'Cardápios', cap: 'Cardápios: a semana da alimentação escolar em colunas. Dados fictícios.' },
-      { src: 'assets/img/paideia-transporte@2x.webp', thumb: 'assets/img/paideia-transporte.webp', label: 'Transporte', cap: 'Transporte escolar: rotas, veículos, motoristas e alunos por rota. Dados fictícios.' },
+      { src: 'assets/img/paideia-login@2x.webp?v=5', thumb: 'assets/img/paideia-login.webp?v=5', label: 'Entrada', cap: 'Tela de entrada: um só login: equipe, família e aluno entram pela mesma porta e cada um vê o que é seu. Dados fictícios.' },
+      { src: 'assets/img/paideia-inicio@2x.webp?v=5', thumb: 'assets/img/paideia-inicio.webp?v=5', label: 'Início', cap: 'O dia de cada pessoa: pendências, metas e atalhos mudam conforme o perfil de quem entra. Dados fictícios.' },
+      { src: 'assets/img/paideia-executivo@2x.webp?v=5', thumb: 'assets/img/paideia-executivo.webp?v=5', label: 'Rede', cap: 'A rede inteira em uma tela: frequência, médias, equipe e atendimentos, com filtro por escola e período. Dados fictícios.' },
+      { src: 'assets/img/paideia-ver@2x.webp?v=5', thumb: 'assets/img/paideia-ver.webp?v=5', label: 'Quadro', cap: 'Quadro de horários automático: as aulas são distribuídas respeitando jornada, disponibilidade e acúmulo entre escolas. Dados fictícios.' },
+      { src: 'assets/img/paideia-d1@2x.webp?v=5', thumb: 'assets/img/paideia-d1.webp?v=5', label: 'Diário', cap: 'Diário de classe: a chamada parte de todos presentes e o professor marca só as faltas. Dados fictícios.' },
+      { src: 'assets/img/paideia-cobertura@2x.webp?v=5', thumb: 'assets/img/paideia-cobertura.webp?v=5', label: 'BNCC', cap: 'Cobertura da BNCC: mostra o quanto cada turma já trabalhou, pelo que foi registrado no diário. Dados fictícios.' },
+      { src: 'assets/img/paideia-boletim@2x.webp?v=5', thumb: 'assets/img/paideia-boletim.webp?v=5', label: 'Boletim', cap: 'Boletim com QR Code: notas, faltas e observações, com código para conferir se o documento é verdadeiro. Dados fictícios.' },
+      { src: 'assets/img/paideia-pessoas@2x.webp?v=5', thumb: 'assets/img/paideia-pessoas.webp?v=5', label: 'Pessoas', cap: 'Gestão de pessoas: afastamentos, contratos a vencer e decisões do RH reunidos no mesmo painel. Dados fictícios.' },
+      { src: 'assets/img/paideia-manutencao@2x.webp?v=5', thumb: 'assets/img/paideia-manutencao.webp?v=5', label: 'Serviços', cap: 'Pedidos de manutenção: a escola abre o pedido e a Secretaria acompanha coluna a coluna até concluir. Dados fictícios.' },
+      { src: 'assets/img/paideia-paineis@2x.webp?v=5', thumb: 'assets/img/paideia-paineis.webp?v=5', label: 'Uso', cap: 'Uso da plataforma: quem entrou, o que foi lançado e onde a equipe precisa de apoio. Dados fictícios.' },
+      { src: 'assets/img/paideia-jornada@2x.webp?v=5', thumb: 'assets/img/paideia-jornada.webp?v=5', label: 'Jornada', cap: 'A jornada do aluno: XP, níveis e conquistas pelo que ele faz na escola. Dados fictícios.' },
+      { src: 'assets/img/paideia-loja@2x.webp?v=5', thumb: 'assets/img/paideia-loja.webp?v=5', label: 'Loja', cap: 'Loja da Ágora: as dracmas ganhas viram avatares, molduras e placas de nome. Dados fictícios.' },
+      { src: 'assets/img/paideia-fecha@2x.webp?v=5', thumb: 'assets/img/paideia-fecha.webp?v=5', label: 'Fechamento', cap: 'Fechamento do rendimento: seis passos, das notas lançadas à situação final publicada. Dados fictícios.' },
+      { src: 'assets/img/paideia-arcade@2x.webp?v=5', thumb: 'assets/img/paideia-arcade.webp?v=5', label: 'Jogos', cap: 'Jogos do dia: desafios rápidos de raciocínio e vocabulário. Dados fictícios.' },
+      { src: 'assets/img/paideia-modulos@2x.webp?v=5', thumb: 'assets/img/paideia-modulos.webp?v=5', label: 'Módulos', cap: 'Mapa dos módulos: todo o sistema em uma página, com o que cada perfil pode abrir. Dados fictícios.' },
+      { src: 'assets/img/paideia-escolas@2x.webp?v=5', thumb: 'assets/img/paideia-escolas.webp?v=5', label: 'Escolas', cap: 'Escolas da rede: cadastro, contatos e situação de cada unidade. Dados fictícios.' },
+      { src: 'assets/img/paideia-turmas@2x.webp?v=5', thumb: 'assets/img/paideia-turmas.webp?v=5', label: 'Turmas', cap: 'Turmas: lotação, professores, diário e horário a um toque. Dados fictícios.' },
+      { src: 'assets/img/paideia-vagas@2x.webp?v=5', thumb: 'assets/img/paideia-vagas.webp?v=5', label: 'Vagas', cap: 'Vagas escolares: a capacidade e a fila de cada turma. Dados fictícios.' },
+      { src: 'assets/img/paideia-rematriculas@2x.webp?v=5', thumb: 'assets/img/paideia-rematriculas.webp?v=5', label: 'Rematrículas', cap: 'Rematrículas: quem respondeu e quem falta, por escola. Dados fictícios.' },
+      { src: 'assets/img/paideia-ponto@2x.webp?v=5', thumb: 'assets/img/paideia-ponto.webp?v=5', label: 'Ponto', cap: 'Ponto do servidor: a folha do mês com jornada, faltas e abonos. Dados fictícios.' },
+      { src: 'assets/img/paideia-protocolo@2x.webp?v=5', thumb: 'assets/img/paideia-protocolo.webp?v=5', label: 'Protocolo', cap: 'Protocolo da Secretaria: ofícios e requerimentos com situação e prazo. Dados fictícios.' },
+      { src: 'assets/img/paideia-planejador@2x.webp?v=5', thumb: 'assets/img/paideia-planejador.webp?v=5', label: 'Planejador', cap: 'Planejador da rede: cada ação com responsável, prazo e andamento. Dados fictícios.' },
+      { src: 'assets/img/paideia-mensagens@2x.webp?v=5', thumb: 'assets/img/paideia-mensagens.webp?v=5', label: 'Mensagens', cap: 'Mensagens: conversas entre equipe, alunos e famílias. Dados fictícios.' },
+      { src: 'assets/img/paideia-cardapios@2x.webp?v=5', thumb: 'assets/img/paideia-cardapios.webp?v=5', label: 'Cardápios', cap: 'Cardápios: a semana da alimentação escolar em colunas. Dados fictícios.' },
+      { src: 'assets/img/paideia-transporte@2x.webp?v=5', thumb: 'assets/img/paideia-transporte.webp?v=5', label: 'Transporte', cap: 'Transporte escolar: rotas, veículos, motoristas e alunos por rota. Dados fictícios.' },
     ],
     hub: [
       { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel de chamados: quanto foi resolvido, prazo, módulos, meses e mapa de calor, lidos das próprias planilhas e filtrados por município. Dados e nomes fictícios.' },
@@ -429,8 +429,8 @@
   const pvToca = () => { const pr = pvV.play(); if (pr) pr.catch(() => {}); };
   function pvTroca(b, tocar) {
     pvB.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); $('.pv-p', x).style.transform = 'scaleX(0)'; });
-    pvV.poster = `assets/img/poster-paideia-${b.dataset.v}.webp?v=3`;
-    pvV.src = `assets/video/paideia-${b.dataset.v}.mp4?v=4`;
+    pvV.poster = `assets/img/poster-paideia-${b.dataset.v}.webp?v=5`;
+    pvV.src = `assets/video/paideia-${b.dataset.v}.mp4?v=5`;
     $('#pvLeg').innerHTML = $('.pv-t', b).innerHTML;
     const ul = b.closest('ul');
     if (ul.scrollWidth > ul.clientWidth + 4) ul.scrollTo({ left: b.parentElement.offsetLeft - ul.offsetLeft - 16, behavior: RM ? 'auto' : 'smooth' });
