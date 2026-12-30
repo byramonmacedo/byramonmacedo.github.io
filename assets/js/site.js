@@ -155,8 +155,8 @@
   const PJ = [
     {
       key: 'paideia', name: 'Paideia · plataforma de gestão escolar', tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Figma'],
-      desc: '<b>Problema:</b> matrícula, diário, notas e horários em planilhas e sistemas separados. <b>Solução:</b> uma plataforma com 16 módulos, quadro de horários automático, diário ligado à BNCC, painéis da rede e um espaço gamificado para o aluno. <b>Resultado:</b> do diário ao painel sem digitar duas vezes, em homologação e aberta para você navegar.',
-      note: 'Para navegar: login teste e senha teste. Escolas, pessoas e números fictícios.',
+      desc: '<b>Problema:</b> matrícula, diário, notas e horários em planilhas e sistemas separados. <b>Solução:</b> uma plataforma com 16 módulos, quadro de horários automático, diário ligado à BNCC, painéis da rede e um espaço gamificado para o aluno. <b>Resultado:</b> do diário ao painel sem digitar duas vezes, em homologação.',
+      note: 'Vídeos do sistema com escolas, pessoas e números fictícios.',
     },
     {
       key: 'hub', name: 'Hub interno de suporte', tags: ['Power Automate', 'Supabase', 'API', 'Excel', 'TypeScript'],
@@ -250,18 +250,18 @@
   /* ---------- galerias e ampliação ---------- */
   const GAL = {
     paideia: [
-      { src: 'assets/img/paideia-inicio@2x.webp', thumb: 'assets/img/paideia-inicio.webp', label: 'Início', cap: 'O dia de cada pessoa: pendências, metas e atalhos mudam conforme o perfil de quem entra. Dados fictícios.' },
-      { src: 'assets/img/paideia-executivo@2x.webp', thumb: 'assets/img/paideia-executivo.webp', label: 'Rede', cap: 'A rede inteira em uma tela: frequência, médias, equipe e atendimentos, com filtro por escola e período. Dados fictícios.' },
-      { src: 'assets/img/paideia-ver@2x.webp', thumb: 'assets/img/paideia-ver.webp', label: 'Quadro', cap: 'Quadro de horários automático: as aulas são distribuídas respeitando jornada, disponibilidade e acúmulo entre escolas. Dados fictícios.' },
+      { src: 'assets/img/paideia-inicio@2x.webp?v=2', thumb: 'assets/img/paideia-inicio.webp?v=2', label: 'Início', cap: 'O dia de cada pessoa: pendências, metas e atalhos mudam conforme o perfil de quem entra. Dados fictícios.' },
+      { src: 'assets/img/paideia-executivo@2x.webp?v=2', thumb: 'assets/img/paideia-executivo.webp?v=2', label: 'Rede', cap: 'A rede inteira em uma tela: frequência, médias, equipe e atendimentos, com filtro por escola e período. Dados fictícios.' },
+      { src: 'assets/img/paideia-ver@2x.webp?v=2', thumb: 'assets/img/paideia-ver.webp?v=2', label: 'Quadro', cap: 'Quadro de horários automático: as aulas são distribuídas respeitando jornada, disponibilidade e acúmulo entre escolas. Dados fictícios.' },
       { src: 'assets/img/paideia-d1@2x.webp', thumb: 'assets/img/paideia-d1.webp', label: 'Diário', cap: 'Diário de classe: a chamada parte de todos presentes e o professor marca só as faltas. Dados fictícios.' },
-      { src: 'assets/img/paideia-cobertura@2x.webp', thumb: 'assets/img/paideia-cobertura.webp', label: 'BNCC', cap: 'Cobertura da BNCC: mostra o quanto cada turma já trabalhou, pelo que foi registrado no diário. Dados fictícios.' },
-      { src: 'assets/img/paideia-boletim@2x.webp', thumb: 'assets/img/paideia-boletim.webp', label: 'Boletim', cap: 'Boletim com QR Code: notas, faltas e observações, com código para conferir se o documento é verdadeiro. Dados fictícios.' },
-      { src: 'assets/img/paideia-paineis@2x.webp', thumb: 'assets/img/paideia-paineis.webp', label: 'Uso', cap: 'Uso da plataforma: quem entrou, o que foi lançado e onde a equipe precisa de apoio. Dados fictícios.' },
+      { src: 'assets/img/paideia-cobertura@2x.webp?v=2', thumb: 'assets/img/paideia-cobertura.webp?v=2', label: 'BNCC', cap: 'Cobertura da BNCC: mostra o quanto cada turma já trabalhou, pelo que foi registrado no diário. Dados fictícios.' },
+      { src: 'assets/img/paideia-boletim@2x.webp?v=2', thumb: 'assets/img/paideia-boletim.webp?v=2', label: 'Boletim', cap: 'Boletim com QR Code: notas, faltas e observações, com código para conferir se o documento é verdadeiro. Dados fictícios.' },
+      { src: 'assets/img/paideia-paineis@2x.webp?v=2', thumb: 'assets/img/paideia-paineis.webp?v=2', label: 'Uso', cap: 'Uso da plataforma: quem entrou, o que foi lançado e onde a equipe precisa de apoio. Dados fictícios.' },
       { src: 'assets/img/paideia-jornada@2x.webp', thumb: 'assets/img/paideia-jornada.webp', label: 'Jornada', cap: 'A jornada do aluno: XP, níveis e conquistas pelo que ele faz na escola. Dados fictícios.' },
       { src: 'assets/img/paideia-loja@2x.webp', thumb: 'assets/img/paideia-loja.webp', label: 'Loja', cap: 'Loja da Ágora: as dracmas ganhas viram avatares, molduras e placas de nome. Dados fictícios.' },
-      { src: 'assets/img/paideia-fecha@2x.webp', thumb: 'assets/img/paideia-fecha.webp', label: 'Fechamento', cap: 'Fechamento do rendimento: seis passos, das notas lançadas à situação final publicada. Dados fictícios.' },
+      { src: 'assets/img/paideia-fecha@2x.webp?v=2', thumb: 'assets/img/paideia-fecha.webp?v=2', label: 'Fechamento', cap: 'Fechamento do rendimento: seis passos, das notas lançadas à situação final publicada. Dados fictícios.' },
       { src: 'assets/img/paideia-arcade@2x.webp', thumb: 'assets/img/paideia-arcade.webp', label: 'Jogos', cap: 'Jogos do dia: desafios rápidos de raciocínio e vocabulário. Dados fictícios.' },
-      { src: 'assets/img/paideia-modulos@2x.webp', thumb: 'assets/img/paideia-modulos.webp', label: 'Módulos', cap: 'Mapa dos módulos: todo o sistema em uma página, com o que cada perfil pode abrir. Dados fictícios.' },
+      { src: 'assets/img/paideia-modulos@2x.webp?v=2', thumb: 'assets/img/paideia-modulos.webp?v=2', label: 'Módulos', cap: 'Mapa dos módulos: todo o sistema em uma página, com o que cada perfil pode abrir. Dados fictícios.' },
     ],
     hub: [
       { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel de chamados: quanto foi resolvido, prazo, módulos, meses e mapa de calor, lidos das próprias planilhas e filtrados por município. Dados e nomes fictícios.' },
@@ -382,8 +382,8 @@
   const pvToca = () => { const pr = pvV.play(); if (pr) pr.catch(() => {}); };
   function pvTroca(b, tocar) {
     pvB.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); $('.pv-p', x).style.transform = 'scaleX(0)'; });
-    pvV.poster = `assets/img/poster-paideia-${b.dataset.v}.webp`;
-    pvV.src = `assets/video/paideia-${b.dataset.v}.mp4`;
+    pvV.poster = `assets/img/poster-paideia-${b.dataset.v}.webp?v=2`;
+    pvV.src = `assets/video/paideia-${b.dataset.v}.mp4?v=3`;
     const ul = b.closest('ul');
     if (ul.scrollWidth > ul.clientWidth + 4) ul.scrollTo({ left: b.parentElement.offsetLeft - ul.offsetLeft - 16, behavior: RM ? 'auto' : 'smooth' });
     if (tocar) pvToca();
@@ -394,8 +394,6 @@
   pvV.addEventListener('pause', () => { if (pvVis && !pvV.ended && !viewer.open) pvMao = true; });
   pvV.addEventListener('play', () => { pvMao = false; });
   new IntersectionObserver(es => { pvVis = es[es.length - 1].isIntersecting; if (pvVis && !RM && !pvMao && !viewer.open) pvToca(); else if (!pvVis) pvV.pause(); }, { threshold: .45 }).observe(pvV);
-  // acorda a versão navegável quando a pessoa chega perto, para o login abrir sem espera
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fetch('https://paideia-demo.vercel.app/api/saude', { mode: 'no-cors', credentials: 'omit' }).catch(() => {}); } }).observe($('#paideia'));
 
   /* ---------- telas em 3D (deck.js) ---------- */
   const pins = $$('[data-deck]');
