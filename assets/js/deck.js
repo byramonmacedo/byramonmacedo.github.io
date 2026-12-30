@@ -12,7 +12,7 @@
   const flow = u => u - Math.sin(u * 2 * Math.PI) * .13;        // desacelera em cada tela, mas nunca para
   const ABRE = .1, FECHA = [.9, .972];
   // onde cada tela flutua antes de se juntar (fração do palco, profundidade, giros)
-  const SOLTAS = [[-.42, -.3, -260, 14, -7], [.41, -.34, -420, -18, 6], [-.45, .33, -120, 20, 5], [.43, .27, -200, -16, -6], [-.15, -.56, -700, 8, 4], [.2, .52, -520, -10, -4], [-.02, .7, -900, 4, 7], [-.3, .66, -760, 12, -5], [.24, -.6, -860, -8, 5]];
+  const SOLTAS = [[-.42, -.3, -260, 14, -7], [.41, -.34, -420, -18, 6], [-.45, .33, -120, 20, 5], [.43, .27, -200, -16, -6], [-.15, -.56, -700, 8, 4], [.2, .52, -520, -10, -4], [-.02, .7, -900, 4, 7], [-.3, .66, -760, 12, -5], [.24, -.6, -860, -8, 5], [-.47, .04, -640, 16, -4], [.47, -.03, -780, -14, 4], [.05, -.72, -980, 6, -6]];
 
   const decks = [...document.querySelectorAll('[data-deck]')].map(sec => {
     const q = s => sec.querySelector(s), qa = s => [...sec.querySelectorAll(s)];
@@ -34,7 +34,7 @@
       const sw = o.sw = stage.clientWidth, sh = o.sh = stage.clientHeight, ar = sw < 560 ? 1.12 : 1440 / 820;
       const cw = o.cw = Math.round(Math.min(sw * (sw < 760 ? .9 : arco ? .74 : .88), (sh - (arco ? 90 : 28)) * ar, 1320)), ch = o.ch = Math.round(cw / ar);
       scene.style.setProperty('--cw', cw + 'px'); scene.style.setProperty('--ch', ch + 'px');
-      const cols = sw < 760 ? 2 : N === 9 ? 3 : 4, rows = Math.ceil(N / cols), cell = Math.min(sw * .92 / cols, sh * .92 / rows * ar);
+      const cols = sw < 760 ? (N > 9 ? 3 : 2) : N === 9 ? 3 : 4, rows = Math.ceil(N / cols), cell = Math.min(sw * .92 / cols, sh * .92 / rows * ar);
       o.wall = { cols, rows, w: cell, h: cell / ar, s: cell * .93 / cw };
       scene.style.setProperty('--inv', (1 / o.wall.s).toFixed(3));
       o.pinH = pin.offsetHeight; o.total = sec.offsetHeight - o.pinH;
@@ -53,7 +53,7 @@
       P[3] = mix(57 + o.sy * 5, rx, k); P[4] = 0; P[5] = mix(-33 + o.sx * 6, 0, k); P[6] = mix(.57, 1, k); P[7] = mix(1, op, k);
     };
     const orbita = (i, d, k, s) => {              // Paideia: telas soltas no ar → arco contínuo
-      const rel = i - d, a = Math.sqrt(rel * rel + .12) - .3464, S = SOLTAS[i % 9], fl = 1 - k, narrow = o.sw < 760;
+      const rel = i - d, a = Math.sqrt(rel * rel + .12) - .3464, S = SOLTAS[i % 12], fl = 1 - k, narrow = o.sw < 760;
       const par = 1 + S[2] / 1000;
       P[0] = mix(S[0] * o.sw * (narrow ? .8 : 1) + Math.sin(s * .5 + i * 1.9) * 16 + o.sx * 70 * par, rel * o.cw * (narrow ? .98 : .8) / (1 + a * .16), k);
       P[1] = mix(S[1] * o.sh * (narrow ? 1.22 : 1) + Math.cos(s * .62 + i * 1.3) * 18 + o.sy * 46 * par, -a * 6 + Math.sin(s * .8 + i) * 3, k);
