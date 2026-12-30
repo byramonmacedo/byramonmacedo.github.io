@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = document.documentElement.classList.contains('calmo');
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -165,7 +165,7 @@
     },
     {
       key: 'bi', name: 'BI · uso do AVA pelos professores', tags: ['Figma', 'Design de dashboard', 'Dados educacionais', 'HTML, CSS e JS'],
-      desc: '<b>Problema:</b> acompanhar o uso do ambiente virtual pelos professores, escola por escola. <b>Solução:</b> painel que desenhei no Figma, com meta da rede, uso mês a mês, segmentos e ranking de escolas, filtrável por período e unidade. Aqui ele está recriado em código: clique e navegue.',
+      desc: '<b>Problema:</b> acompanhar o uso do ambiente virtual pelos professores, escola por escola. <b>Solução:</b> painel que desenhei no Figma, com meta da rede, uso mês a mês, segmentos e ranking de escolas, filtrável por período e unidade. Aqui ele está recriado em código: abra e use.',
       note: 'Dados, escolas e rede fictícios.',
     },
     {
@@ -179,6 +179,13 @@
       note: 'Clique e use. Painel: usuário teste, senha teste. Loja e valores fictícios.',
     },
   ];
+  // no celular não há mouse para trocar o texto: cada cartão leva o próprio resumo logo abaixo
+  $$('.pj-card').forEach((c, i) => {
+    const p = PJ[i], m = p.desc.match(/<b>Solução:<\/b> (.*?)(?: <b>|$)/), d = document.createElement('div');
+    d.className = 'pj-cap';
+    d.innerHTML = `<p>${m[1][0].toUpperCase() + m[1].slice(1)}</p><ul class="tags">${p.tags.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    c.after(d);
+  });
   const pjCards = $$('.pj-card'), pjDots = $$('#pjDots button'), pjSwap = $('#pjSwap');
   const pjTags = $('#pjTags'), pjName = $('#pjName'), pjDesc = $('#pjDesc'), pjNote = $('#pjNote'), pjGo = $('#pjGo');
   let pjActive = -1, pjSwapT;
@@ -252,7 +259,8 @@
     const box = $('#biLive'), fr = $('iframe', box), lock = $('#biLock'), sair = $('#biSair');
     const usar = on => { box.classList.toggle('on', on); lock.hidden = on; sair.hidden = !on; fr.tabIndex = on ? 0 : -1; };
     fr.addEventListener('load', () => { try { const w = fr.contentWindow, m = w.document.querySelector('.mission'); if (m && fr.clientWidth < 700) w.scrollTo(0, m.getBoundingClientRect().top + w.scrollY - 12); } catch (_) { /* mostra do início */ } });
-    lock.addEventListener('click', () => { usar(true); fr.focus({ preventScroll: true }); });
+    // na tela pequena um painel dentro da página prenderia a rolagem: abre em tela cheia, com botão de voltar
+    lock.addEventListener('click', () => { if (innerWidth <= 900) { openViewer('bi', lock); return; } usar(true); fr.focus({ preventScroll: true }); });
     sair.addEventListener('click', () => usar(false));
     new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fr.src = fr.dataset.src; } }, { rootMargin: '900px 0px' }).observe(box);
     new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) usar(false); }).observe(box);
@@ -350,6 +358,7 @@
     vwOpener = opener || document.activeElement;
     vwKicker.textContent = META[key].kicker;
     vwTitle.textContent = META[key].title;
+    viewer.classList.toggle('vw-app', key === 'bi' || key === 'pedidos');
     vwBody.replaceChildren(tpl.content.cloneNode(true));
     vwBody.scrollTop = 0;
     $$('[data-gal]', vwBody).forEach(g => {
@@ -361,7 +370,7 @@
     const sw = $$('[data-vw]', vwBody);
     const troca = b => {
       sw.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-      fr.src = b.dataset.vw;
+      try { fr.contentWindow.location.replace(new URL(b.dataset.vw, location.href)); } catch (_) { fr.src = b.dataset.vw; }
       const cheia = $('.vw-actions a', vwBody);
       if (cheia) cheia.href = b.dataset.vw;
     };
@@ -378,7 +387,6 @@
   viewer.addEventListener('click', e => { if (e.target === viewer || e.target.closest('[data-close]')) viewer.close(); });
   viewer.addEventListener('close', () => {
     $$('video', vwBody).forEach(v => { v.pause(); v.removeAttribute('src'); });
-    $$('iframe', vwBody).forEach(f => { f.src = 'about:blank'; });
     vwBody.replaceChildren();
     document.body.classList.remove('lock');
     cardVideos.forEach(v => { if (v._vis && !RM) { const pr = v.play(); if (pr) pr.catch(() => {}); } });
@@ -494,7 +502,10 @@
     $$('button', li).forEach(b => b.addEventListener('click', () => { LK.app[i][0] = clamp(LK.app[i][0] + +b.dataset.d, 50, 9950); lkChanged(); }));
     $('input', li).addEventListener('change', e => { LK.app[i][1] = e.target.checked; lkChanged(); });
   });
-  $('#lkSave').addEventListener('click', () => { LK.touched = true; lkSync(); });
+  $('#lkSave').addEventListener('click', () => {
+    LK.touched = true; lkSync();
+    if (innerWidth <= 900) scrollTo({ top: $('.lk-path').getBoundingClientRect().top + scrollY - 88, behavior: RM ? 'auto' : 'smooth' }); // mostra o preço chegando ao site
+  });
   lkNet.addEventListener('change', () => { LK.touched = true; if (lkNet.checked && LK.queued) lkSync(); });
   lkRender();
   // mostra uma troca de preço sozinha na primeira vez que aparece
@@ -507,7 +518,7 @@
     LK.app[0][0] = 800; lkRender();
     await lkPause(700);
     if (!LK.touched) lkSync();
-  }), { threshold: .6 });
+  }), { threshold: innerWidth <= 900 ? .25 : .6 });
   lkIO.observe(lk);
 
   /* ---------- automações ---------- */
@@ -637,11 +648,12 @@
   mqRun.innerHTML = unit.repeat(8);
   const MQ = { x: 0, w: 0, dir: -1, lastY: scrollY, v: 0 };
   function mqMeasure() {
-    const items = mqRun.children; const n = TOOLS.length * 2;
+    const items = mqRun.querySelectorAll("span"), n = TOOLS.length; // svg não tem offsetLeft
     MQ.w = items[n] ? items[n].offsetLeft - items[0].offsetLeft : 0;
   }
   function mqFrame(dt) {
-    if (RM || !MQ.w) return;
+    if (!MQ.w) return;
+    if (RM) { MQ.x -= dt * .03; if (MQ.x <= -MQ.w) MQ.x += MQ.w; mqRun.style.transform = `translate3d(${MQ.x.toFixed(1)}px,0,0)`; return; } // movimento reduzido: só passa devagar
     const dy = scrollY - MQ.lastY; MQ.lastY = scrollY;
     if (dy) MQ.dir = dy > 0 ? -1 : 1;
     MQ.v = lerp(MQ.v, Math.min(Math.abs(dy), 60), .1);
@@ -656,7 +668,7 @@
   function onScrollUI() {
     const y = scrollY;
     // menu: some ao descer, volta ao subir; fica escondido no 3D
-    const inPin = !RM && pins.some(s => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= vh() - 1; });
+    const inPin = !RM && innerWidth > 900 && pins.some(s => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= vh() - 1; });
     const hide = !menu.hidden ? false : inPin || (y > 320 && y > lastY + 2);
     const show = !inPin && (y < lastY - 2 || y < 320);
     if (hide && !navHidden) { navWrap.classList.add('hide'); navHidden = true; }

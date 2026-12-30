@@ -3,7 +3,7 @@
    refeitas quando a largura muda; as imagens são decodificadas antes de a seção chegar; nada roda fora da tela. */
 (() => {
   'use strict';
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = document.documentElement.classList.contains('calmo');
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const mix = (a, b, t) => a + (b - a) * t;
@@ -20,7 +20,11 @@
     const o = { sec, cards, N, on: false, target: 0, cur: 0, cap: null, px: 0, py: 0, sx: 0, sy: 0 };
     const stage = q('.h3-stage'), scene = q('.h3-scene'), head = q('.h3-head'), foot = q('.h3-foot'), cap = q('.h3-cap'), pin = q('.h3-pin');
     const steps = qa('.h3-steps li'), bars = steps.map(li => li.querySelector('.bar i')), labs = cards.map(c => c.querySelector('.h3-lab'));
-    const wallCap = [cap.dataset.fim, 'Clique em uma tela para ampliar.'];
+    const wallCap = [cap.dataset.fim, (FINE ? 'Clique' : 'Toque') + ' em uma tela para ampliar.'];
+    // controles para o dedo (aparecem só na tela estreita)
+    const ctl = document.createElement('div'); ctl.className = 'h3-ctl';
+    ctl.innerHTML = '<button type="button" class="h3-ant" aria-label="Tela anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button><span class="h3-num" aria-live="off"></span><button type="button" class="h3-prox" aria-label="Próxima tela"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="h3-pula">Pular</button>';
+    foot.append(ctl); const num = ctl.children[1];
     const last = cards.map(() => ({ t: '', o: -1, v: '', f: null, w: null })), lastBar = steps.map(() => -1);
     let lastHead = -1, lastCap = -1, lastAct = -1;
 
@@ -86,7 +90,7 @@
       }
       const act = w > .5 ? N : Math.round(d);
       if (act !== lastAct) {
-        lastAct = act; const fc = act === N ? null : cards[act].querySelector('figcaption');
+        lastAct = act; num.textContent = act === N ? 'Todas' : `${act + 1} de ${N}`; const fc = act === N ? null : cards[act].querySelector('figcaption');
         cap.children[0].textContent = fc ? fc.children[0].textContent : wallCap[0]; cap.children[1].textContent = fc ? fc.children[1].textContent : wallCap[1];
         if (k > .9) cap.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.75,.25,1)' });
         steps.forEach((li, i) => li.classList.toggle('on', act === N || i === act));
@@ -111,6 +115,15 @@
     });
     o.goto = i => { o.size(); scrollTo({ top: o.top + mix(ABRE, FECHA[0] - .02, i / (N - 1)) * o.total + 2, behavior: RM ? 'auto' : 'smooth' }); };
     steps.forEach((li, i) => li.querySelector('button').addEventListener('click', () => o.goto(i)));
+    o.fora = () => { o.size(); scrollTo({ top: o.top + sec.offsetHeight - 40, behavior: 'instant' }); };
+    o.passo = v => {
+      if (o.cur < ABRE * .8) return o.goto(v > 0 ? 0 : 0);
+      const i = (lastAct === N ? N : lastAct) + v;
+      if (i > N) return o.fora();
+      if (i === N) { o.size(); return scrollTo({ top: o.top + mix(FECHA[1], 1, .5) * o.total, behavior: 'smooth' }); }
+      if (i >= 0) o.goto(i);
+    };
+    ctl.children[0].addEventListener('click', () => o.passo(-1)); ctl.children[2].addEventListener('click', () => o.passo(1)); ctl.children[3].addEventListener('click', o.fora);
 
     // baixa e decodifica as telas bem antes, uma de cada vez, para não travar na primeira aparição
     new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); (async () => { for (const c of cards) { const im = c.querySelector('img'); im.loading = 'eager'; try { await im.decode(); } catch { /* segue sem a imagem */ } } })(); }, { rootMargin: '250% 0px' }).observe(sec);

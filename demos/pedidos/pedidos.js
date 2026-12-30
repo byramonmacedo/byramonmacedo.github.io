@@ -72,9 +72,11 @@
     $('#tot').textContent = brl(subtotal() + (S.mode === 'entrega' ? taxa() || 0 : 0));
     $('#porque').textContent = S.mode !== 'entrega' || S.fee === null ? '' : S.pay === 'Pix' ? `No Pix o pagamento é antes, então o entregador só vai: frete de ${brl(frete())}.` : `No ${S.pay.toLowerCase()} o entregador leva o pedido e volta com o pagamento: frete de ${brl(frete())}.`;
     const fab = $('#fab');
-    fab.hidden = DEMO || !n || innerWidth > 820;
+    fab.hidden = DEMO || !n || innerWidth > 820 || pedidoNaTela;
     fab.textContent = `Ver pedido · ${$('#tot').textContent}`;
   }
+  let pedidoNaTela = false; // com o pedido à vista, o botão que leva até ele some para não cobrir o formulário
+  new IntersectionObserver(es => { pedidoNaTela = es[es.length - 1].isIntersecting; renderCart(); }, { rootMargin: '0px 0px -25% 0px' }).observe($('#order'));
   const render = () => { renderDias(); renderMenu(); renderCart(); };
   function atualizar() { // o painel mudou: item indisponível sai do carrinho
     if (DEMO) return;
@@ -162,7 +164,7 @@
   ];
   function run() { if (!playing) return; STEPS[step][0](); timer = setTimeout(run, STEPS[step][1]); step = (step + 1) % STEPS.length; }
   function play(on) { if (on === playing) return; playing = on; clearTimeout(timer); if (on) run(); }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('foto')) {
+  if ((matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent)) || new URLSearchParams(location.search).has('foto')) {
     change(0, 2); change(1, 1); change(8, 2); $('#name').value = 'Marina'; setMode('entrega'); $('#cep').value = '10000001'; setCep();
   } else {
     addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.demo) play(e.data.demo === 'play'); });

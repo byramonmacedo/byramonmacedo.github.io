@@ -1,0 +1,23 @@
+/* Movimento reduzido: carregado só quando a pessoa pede menos animação (ver o script no topo da página). */
+html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+  .hub3d{height:auto!important}
+  .h3-pin{position:relative;height:auto;display:block;padding-bottom:30px}
+  .h3-foot,.h3-ctl{display:none!important}
+  .h3-head,.h3-stage{position:relative;top:auto;bottom:auto}
+  .pai3d{padding-top:70px}
+  .h3-stage{perspective:none}
+  .h3-scene{position:relative;left:auto;top:auto;margin:30px auto 0;width:min(1100px,92vw)!important;height:auto!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 26px}
+  .h3-card,.pai3d .h3-card{position:relative;inset:auto;transform:none!important;opacity:1!important;overflow:visible;background:none!important;box-shadow:none!important}
+  .h3-card img{height:auto;border-radius:14px}
+  .h3-lab{display:none}
+  .h3-card figcaption{display:grid;gap:4px;margin-top:14px;color:rgba(255,255,255,.82);font-size:16px;font-weight:500;line-height:1.45}
+  .h3-card figcaption b{font-size:20px;color:#fff}
+  .h3-card .h3-zoom{bottom:auto;top:14px}
+  .h3-card .h3-zoom,.h3-card{pointer-events:auto}
+  .h3-card .h3-zoom{opacity:1;transform:none}
+  .ph{transform:none}
+
+  .cv-glow{animation:none}
+  .js .cv-name .ln>span,.js .cv-pill,.js .cv-role,.js .cv-areas,.js .cv-contact,.js .cv-cta,.js .cv-card{animation:none;opacity:1;transform:none}

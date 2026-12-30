@@ -20,8 +20,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261230j">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261230k">
+<script>
+/* Menos movimento: vale o pedido do sistema. No Android a economia de bateria liga esse pedido sozinha, então lá só vale a escolha feita no rodapé. */
+(function (d) {
+  var e; try { e = localStorage.getItem('calmo'); } catch (_) {}
+  d.classList.add('js');
+  if (e === '1' || (e !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent))) {
+    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261230k">');
+  }
+})(document.documentElement);
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -91,7 +100,10 @@
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
   </nav>
   <div class="menu" id="menu" hidden>
-    <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="curriculo.html">Currículo</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+    <div class="mn-g"><a href="#inicio">Início</a><a href="#servicos">O que eu faço</a><a href="#sobre">Experiência</a><a href="curriculo.html">Currículo</a><a href="#automacoes">Automações</a><a href="#formacao">Formação</a></div>
+    <p class="mn-t">Projetos</p>
+    <div class="mn-g mn-pj"><a href="#projetos">Todos</a><a href="#paideia">Paideia</a><a href="#hub">Hub de Suporte</a><a href="#bi">BI</a><a href="#poiesis">Poiesis</a><a href="#pedidos">Site de pedidos</a></div>
+    <a class="btn btn-or btn-sm mn-fale" href="#contato">Falar comigo</a>
   </div>
 </header>
 
@@ -253,7 +265,7 @@
         <span class="pj-shade" aria-hidden="true"></span>
         <h3 class="pj-title">BI</h3>
         <span class="pj-open" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></span>
-        <span class="pj-badge"><i class="live" aria-hidden="true"></i>Ao vivo · clique para usar</span>
+        <span class="pj-badge"><i class="live" aria-hidden="true"></i><span>Ao vivo · <span class="so-dedo">toque</span><span class="so-mouse">clique</span> para usar</span></span>
       </article>
       <article class="pj-card pj-poiesis rv" data-p="3" data-open="poiesis" tabindex="0" role="button" aria-label="Abrir o projeto Poiesis: vídeo e detalhes">
         <video class="pj-media" muted loop playsinline preload="metadata" poster="assets/img/poster-poiesis.webp" aria-hidden="true"><source src="assets/video/poiesis-tour.mp4" type="video/mp4; codecs=avc1.640028"><source src="assets/video/poiesis-tour.webm" type="video/webm"></video>
@@ -267,7 +279,7 @@
         <span class="pj-shade" aria-hidden="true"></span>
         <h3 class="pj-title">Site de pedidos</h3>
         <span class="pj-open" aria-hidden="true"><svg><use href="#i-arrow-r"/></svg></span>
-        <span class="pj-badge"><i class="live" aria-hidden="true"></i>Ao vivo · clique para usar</span>
+        <span class="pj-badge"><i class="live" aria-hidden="true"></i><span>Ao vivo · <span class="so-dedo">toque</span><span class="so-mouse">clique</span> para usar</span></span>
       </article>
       <div class="pj-info rv" style="--d:.1s">
         <div class="dots" id="pjDots" role="tablist" aria-label="Projetos">
@@ -446,9 +458,9 @@
     </div>
     <div class="bi-live" id="biLive">
       <iframe data-src="demos/bi/" title="BI de uso do AVA pelos professores (dados fictícios)" tabindex="-1"></iframe>
-      <button type="button" class="bi-lock" id="biLock" aria-label="Usar o painel"><span class="btn btn-or btn-sm"><span class="so-dedo">Toque para usar</span><span class="so-mouse">Clique para usar</span></span></button>
+      <button type="button" class="bi-lock" id="biLock" aria-label="Usar o painel"><span class="btn btn-or btn-sm"><span class="so-dedo">Abrir o painel</span><span class="so-mouse">Clique para usar</span></span></button>
     </div>
-    <div class="bi-bar"><span>Troque o período, filtre a escola e toque nos gráficos.</span><button type="button" class="btn btn-ghost btn-xs" id="biSair" hidden>Voltar a rolar a página</button><button type="button" class="btn btn-ghost btn-xs" data-open="bi">Abrir em janela</button></div>
+    <div class="bi-bar"><span>Troque o período, filtre a escola e <span class="so-mouse">passe o mouse</span><span class="so-dedo">toque</span> nos gráficos.</span><button type="button" class="btn btn-ghost btn-xs" id="biSair" hidden>Voltar a rolar a página</button><button type="button" class="btn btn-ghost btn-xs" data-open="bi">Abrir em tela cheia</button></div>
     <h3 class="pe-sub rv">Ferramentas usadas</h3>
     <div class="pf-tools pf-3">
       <article class="pf-g rv" style="--d:0.00s"><h4>Painel</h4><ul><li><b>HTML</b><span>estrutura da página</span></li><li><b>CSS</b><span>visual, colunas e versão para celular</span></li><li><b>JavaScript</b><span>filtros, períodos e animações</span></li><li><b>SVG</b><span>gráficos desenhados pelo próprio código</span></li><li><b>CSV</b><span>exportação do ranking</span></li></ul></article>
@@ -534,6 +546,14 @@
       <h3>E o pedido faz o caminho de volta</h3>
       <ol><li><svg aria-hidden="true"><use href="#m-msg"/></svg><p><b>Pedido no WhatsApp.</b> O site monta a mensagem com itens, entrega, pagamento e um código.</p></li><li><svg aria-hidden="true"><use href="#m-copy"/></svg><p><b>Copiar e colar no app.</b> O Poiesis lê a mensagem e reconhece os produtos do catálogo.</p></li><li><svg aria-hidden="true"><use href="#m-com"/></svg><p><b>Comanda pronta.</b> Mantém o preço que o cliente viu, avisa se algo não bate e não importa o mesmo código sem perguntar.</p></li></ol>
     </div>
+    <h3 class="pe-sub rv" id="loja">O site que o cliente usa</h3>
+    <p class="pe-lead rv">O cliente abre o cardápio, monta o pedido e envia pelo WhatsApp, sem criar conta e sem instalar nada.</p>
+    <div class="pa-grid">
+      <button type="button" class="pa-card rv" style="--d:0.00s" data-open="pedidos"><img src="assets/img/loja-cardapio.webp" alt="Tela do cardápio: categorias, busca, produtos com preço e o pedido ao lado" width="1200" height="750" loading="lazy"><b>Cardápio</b><span>Categorias, busca e preços que vêm direto do app da loja.</span></button>
+      <button type="button" class="pa-card rv" style="--d:0.06s" data-open="pedidos"><img src="assets/img/loja-pedido.webp" alt="Tela do pedido: itens, entrega por CEP, pagamento, frete e total" width="1200" height="750" loading="lazy"><b>Montagem do pedido</b><span>O cliente escolhe os itens, a entrega e o pagamento. O frete e o total se ajustam na hora.</span></button>
+      <button type="button" class="pa-card rv" style="--d:0.12s" data-open="pedidos"><img src="assets/img/loja-envio.webp" alt="Mensagem do pedido pronta para o WhatsApp, com itens, entrega, pagamento e total" width="1200" height="750" loading="lazy"><b>Envio no WhatsApp</b><span>A mensagem sai pronta, com um código. No app do dono ela vira comanda.</span></button>
+    </div>
+    <p class="pa-try rv"><button type="button" class="btn btn-or btn-sm" data-open="pedidos">Fazer um pedido de teste</button></p>
     <h3 class="pe-sub rv" id="painel">O painel do dono</h3>
     <p class="pe-lead rv">Preço vem do app. O que muda no dia a dia da loja, como folga, falta de item e frete, o dono resolve sozinho em um painel com senha, e o site acompanha.</p>
     <div class="pa-grid">
@@ -676,7 +696,7 @@
   <div class="vw-box">
     <header class="vw-head">
       <div><span class="kicker" id="vwKicker"></span><h2 id="vwTitle"></h2></div>
-      <button type="button" class="vw-x" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button type="button" class="vw-x" data-close aria-label="Fechar"><span>Voltar</span><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </header>
     <div class="vw-body" id="vwBody"></div>
   </div>
@@ -751,7 +771,8 @@
   <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
 </template>
 
-<script src="assets/js/deck.js?v=20261230j" defer></script>
-<script src="assets/js/site.js?v=20261230j" defer></script>
+<script src="assets/js/deck.js?v=20261230k" defer></script>
+<script src="assets/js/site.js?v=20261230k" defer></script>
+<script src="assets/js/toque.js?v=20261230k" defer></script>
 </body>
 </html>

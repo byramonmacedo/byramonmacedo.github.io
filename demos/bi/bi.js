@@ -5,7 +5,7 @@
   const app = $('#app');
   const content = $('#content');
   const DEMO = new URLSearchParams(location.search).has('demo');
-  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCE = (matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent));
   const NS = 'http://www.w3.org/2000/svg';
   const fmt = (n, dec = 0) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -52,6 +52,32 @@
   const YEARS = [['2024', 3.05], ['2025', 3.09], ['2026', 3.12]];
 
   let period = 'anual';
+  /* filtros: tudo o que aparece na tela sai de cur(), que combina período, ano, mês, datas e unidade */
+  const F = { ano: '2026', mes: 'Setembro', de: 0, ate: 7, unidade: -1 };
+  const PESO = { '2026': 1, '2025': .9, '2024': .78 }, MES = { Setembro: [1, '09'], Agosto: [.94, '08'], Julho: [.88, '07'], Junho: [.83, '06'] };
+  const reparte = (lista, total) => { // divide o total na proporção da lista, sem perder ninguém no arredondamento
+    const soma = lista.reduce((a, b) => a + b, 0), q = lista.map(v => v * total / soma), r = q.map(Math.floor);
+    let falta = total - r.reduce((a, b) => a + b, 0);
+    q.map((v, i) => [v - r[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (falta > 0) { r[i]++; falta--; } });
+    return r;
+  };
+  function cur() {
+    const b = DATA[period], ano = period === 'personalizado' ? '2026' : F.ano;
+    let k = PESO[ano]; if (period === 'mensal') k *= MES[F.mes][0];
+    const txt = t => { t = t.replace('2026', ano); return period === 'mensal' ? t.replace('setembro', F.mes.toLowerCase()).replace('/09', '/' + MES[F.mes][1]) : t; };
+    let labels = b.labels.map(txt), values = b.values;
+    if (period === 'personalizado') { labels = labels.slice(F.de, F.ate + 1); values = values.slice(F.de, F.ate + 1); k = values[values.length - 1] / b.adesao; }
+    const rank = b.rank.map(([p, at, tot]) => k === 1 ? [p, at, tot] : [Math.round(p * k), Math.round(at * k), tot]);
+    const u = F.unidade, total = u < 0 ? 250 : rank[u][2];
+    const adesao = u < 0 ? Math.round(b.adesao * k) : rank[u][0];
+    const ativos = u < 0 ? (k === 1 ? b.ativos : Math.round(total * adesao / 100)) : rank[u][1];
+    const base = values[values.length - 1];
+    const D = { adesao, ativos, total, inativos: total - ativos, faltam: Math.max(0, Math.ceil(total * .8) - ativos), title: b.title, sub: txt(b.sub), labels,
+      tipSuffix: txt(b.tipSuffix), values: values.map(v => Math.round(v * adesao / base)), freq: ativos, rank, rankLabel: txt(b.rankLabel) };
+    if (period === 'personalizado') { D.sub = `% acumulado por semana · ${$('#de').value.split('-').reverse().join('/')} a ${$('#ate').value.split('-').reverse().join('/')}`; D.rankLabel = D.sub.split('· ')[1]; }
+    ['planos', 'materias', 'conceitos'].forEach(c => { D[c + 'Pct'] = b[c + 'Pct']; D[c] = ativos === b.ativos ? b[c] : Math.round(ativos * b[c + 'Pct'] / 100); });
+    return D;
+  }
   const shown = {}; // current numbers on screen
 
   /* ------------------------------------------------------------------ helpers */
@@ -109,7 +135,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
   }
-  const soon = () => notify('Disponível na próxima entrega', 'Esta tela ainda não foi desenhada no protótipo.', 'info');
 
   /* ------------------------------------------------------------------ line chart */
   const lineSvg = $('#line'), lineWrap = $('#lineWrap'), lineTip = $('#lineTip');
@@ -138,7 +163,9 @@
       svg('line', { class: 'grid', x1: g.pad.l, x2: w - g.pad.r + 10, y1: g.Y(v), y2: g.Y(v) }, lineSvg);
       const t = svg('text', { x: g.pad.l - 10, y: g.Y(v) + 4, 'text-anchor': 'end' }, lineSvg); t.textContent = v + '%';
     });
+    const pulo = g.pw / line.labels.length < 44 && line.labels[0].length > 4 ? 2 : 1, fim = line.labels.length - 1;
     line.labels.forEach((l, i) => {
+      if ((fim - i) % pulo) return; // rótulo longo em tela estreita: mostra um sim, um não
       const t = svg('text', { x: g.X(i), y: g.h - 8, 'text-anchor': 'middle' }, lineSvg); t.textContent = l;
     });
     // meta 80%
@@ -166,16 +193,16 @@
     }
   }
   function animateLineIn() {
-    line.values = DATA[period].values.slice();
-    line.labels = DATA[period].labels;
+    line.values = cur().values.slice();
+    line.labels = cur().labels;
     tween(1300, p => { line.reveal = p; drawLine(); });
   }
   function morphLine(to) {
     const from = line.values.slice();
-    line.labels = DATA[period].labels;
-    tween(750, p => { line.values = from.map((v, i) => lerp(v, to[i], p)); drawLine(); });
+    line.labels = cur().labels; line.hot = -1; lineTip.hidden = true;
+    tween(750, p => { line.values = to.map((v, i) => lerp(from[i] ?? from[from.length - 1], v, p)); drawLine(); });
   }
-  lineWrap.addEventListener('mousemove', e => {
+  const passaLinha = e => {
     if (line.reveal < 1) return;
     const r = lineWrap.getBoundingClientRect();
     const g = lineGeom(r.width);
@@ -183,14 +210,16 @@
     let best = 0, bd = 1e9;
     line.values.forEach((v, i) => { const dd = Math.abs(g.X(i) - x); if (dd < bd) { bd = dd; best = i; } });
     if (line.hot !== best) { line.hot = best; drawLine(); }
-    const D = DATA[period];
+    const D = cur();
     showTip(lineTip, lineWrap, g.X(best), g.Y(line.values[best]), D.labels[best] + D.tipSuffix, Math.round(D.values[best]) + '% de adesão');
-  });
+  };
+  ['pointermove', 'pointerdown'].forEach(t => lineWrap.addEventListener(t, passaLinha));
   lineWrap.addEventListener('mouseleave', () => { line.hot = -1; lineTip.hidden = true; drawLine(); });
 
   /* ------------------------------------------------------------------ donut */
   const donut = $('#donut'), donutTip = $('#donutTip'), legend = $('#dLegend');
   const R = 72, C = 2 * Math.PI * R, GAP = 2.2;
+  let segs = SEGMENTS.map(x => x.slice());
   const arcs = SEGMENTS.map(([name, n, pct, color], i) => {
     const c = svg('circle', { cx: 100, cy: 100, r: R, stroke: color, 'stroke-dasharray': `0 ${C}` }, donut);
     c.dataset.i = i;
@@ -202,8 +231,8 @@
   });
   function drawDonut(p) {
     let off = 0;
-    const total = SEGMENTS.reduce((a, s) => a + s[1], 0);
-    SEGMENTS.forEach((s, i) => {
+    const total = segs.reduce((a, s) => a + s[1], 0);
+    segs.forEach((s, i) => {
       const len = Math.max(0, (s[1] / total) * C * p - GAP);
       arcs[i].setAttribute('stroke-dasharray', `${len} ${C}`);
       arcs[i].setAttribute('stroke-dashoffset', -off);
@@ -214,7 +243,7 @@
   function hotSeg(i, ev) {
     arcs.forEach((a, j) => { a.classList.toggle('is-hot', j === i); a.classList.toggle('is-dim', i >= 0 && j !== i); });
     $$('li', legend).forEach((li, j) => li.classList.toggle('is-hot', j === i));
-    const s = SEGMENTS[i];
+    const s = segs[i];
     if (i >= 0) {
       $('#donutNum').textContent = s[1];
       $('#donutLbl').textContent = s[0];
@@ -223,17 +252,17 @@
         showTip(donutTip, $('.donut-box'), ev.clientX - box.left, ev.clientY - box.top, s[0], `${s[1]} professores · ${s[2]}%`);
       }
     } else {
-      $('#donutNum').textContent = '250';
+      $('#donutNum').textContent = segs.reduce((a, x) => a + x[1], 0);
       $('#donutLbl').textContent = 'professores';
       donutTip.hidden = true;
     }
   }
   arcs.forEach((a, i) => {
-    a.addEventListener('mousemove', e => hotSeg(i, e));
+    ['pointermove', 'pointerdown'].forEach(t => a.addEventListener(t, e => hotSeg(i, e)));
     a.addEventListener('mouseleave', () => hotSeg(-1));
   });
   $$('li', legend).forEach((li, i) => {
-    li.addEventListener('mouseenter', () => hotSeg(i));
+    li.addEventListener('mouseenter', () => hotSeg(i)); li.addEventListener('click', () => hotSeg(i));
     li.addEventListener('mouseleave', () => hotSeg(-1));
   });
 
@@ -248,8 +277,8 @@
     vSvg.style.height = h + 'px';
     vSvg.textContent = '';
     const ph = h - pad.t - pad.b, pw = w - pad.l - pad.r;
-    const Y = v => pad.t + ph * (1 - v / 250);
-    [0, 50, 100, 150, 200, 250].forEach(v => {
+    const teto = F.unidade < 0 ? 250 : 30, Y = v => pad.t + ph * (1 - v / teto);
+    [0, 1, 2, 3, 4, 5].map(q => q * teto / 5).forEach(v => {
       svg('line', { class: 'grid', x1: pad.l, x2: w - pad.r, y1: Y(v), y2: Y(v) }, vSvg);
       const t = svg('text', { x: pad.l - 12, y: Y(v) + 4, 'text-anchor': 'end' }, vSvg); t.textContent = v;
     });
@@ -257,18 +286,18 @@
     vb.vals.forEach((v, i) => {
       const cx = pad.l + slot * i + slot / 2;
       const r = svg('rect', { class: 'b', x: cx - bw / 2, y: Y(v), width: bw, height: Math.max(0, Y(0) - Y(v)), rx: 3 }, vSvg);
-      r.addEventListener('mousemove', e => {
+      ['pointermove', 'pointerdown'].forEach(t => r.addEventListener(t, e => {
         const box = wrap.getBoundingClientRect();
-        showTip(vTip, wrap, e.clientX - box.left, Y(v) * (box.height / h) - 4, vb.labels[i], `${Math.round(DATA[period][vb.keys[i]])} professores`);
-      });
+        showTip(vTip, wrap, e.clientX - box.left, Y(v) * (box.height / h) - 4, vb.labels[i], `${Math.round(cur()[vb.keys[i]])} professores`);
+      }));
       r.addEventListener('mouseleave', () => { vTip.hidden = true; });
       if (v > 0) { const t = svg('text', { class: 'val', x: cx, y: Y(v) - 8, 'text-anchor': 'middle' }, vSvg); t.textContent = Math.round(v); }
-      const l = svg('text', { class: 'lbl', x: cx, y: h - 8, 'text-anchor': 'middle' }, vSvg); l.textContent = vb.labels[i];
+      const l = svg('text', { class: 'lbl', x: cx, y: h - 8, 'text-anchor': 'middle' }, vSvg); l.textContent = w < 290 ? ['Freq.', 'Matérias', 'Conc.', 'Planos'][i] : w < 420 ? ['Frequência', 'Matérias', 'Conceitos', 'Planos'][i] : vb.labels[i];
     });
   }
   function morphBars(dur = 900) {
     const from = vb.vals.slice();
-    const to = vb.keys.map(k => DATA[period][k]);
+    const to = vb.keys.map(k => cur()[k]);
     tween(dur, p => { vb.vals = from.map((v, i) => lerp(v, to[i], p)); drawBars(); });
   }
 
@@ -285,10 +314,10 @@
     const seg = document.createElement('i');
     seg.style.background = color;
     seg.dataset.w = Math.max(pct, .6);
-    seg.addEventListener('mousemove', e => {
+    ['pointermove', 'pointerdown'].forEach(t => seg.addEventListener(t, e => {
       const card = stack.closest('.card').getBoundingClientRect();
-      showTip(sTip, stack.closest('.card'), e.clientX - card.left, stack.getBoundingClientRect().top - card.top - 2, name, `${fmt(n)} alunos · ${pctTxt}`);
-    });
+      showTip(sTip, stack.closest('.card'), e.clientX - card.left, stack.getBoundingClientRect().top - card.top - 2, name, `${seg.dataset.n || fmt(n)} alunos · ${pctTxt}`);
+    }));
     seg.addEventListener('mouseleave', () => { sTip.hidden = true; });
     stack.appendChild(seg);
     const li = document.createElement('li');
@@ -318,7 +347,7 @@
   });
   const rankShown = SCHOOLS.map(() => [0, 0]);
   function updateRank(animate = true) {
-    const D = DATA[period];
+    const D = cur();
     $('#rankPeriod').textContent = D.rankLabel;
     $$('tr', body).forEach((tr, i) => {
       const [pct, at, tot] = D.rank[i];
@@ -341,13 +370,12 @@
     switch (block) {
       case 'top':
         app.classList.add('is-live');
-        $$('[data-count]').forEach(el => { if (!el.closest('.avg')) countOnce(el); });
-        ['adesao', 'ativos', 'inativos', 'faltam'].forEach(k => setNum(k, DATA[period][k], 1200));
-        setTimeout(() => { $('#ring').style.strokeDasharray = `${DATA[period].adesao} 100`; }, 60);
+        ['adesao', 'ativos', 'inativos', 'faltam', 'total'].forEach(k => setNum(k, cur()[k], 1200));
+        setTimeout(() => { $('#ring').style.strokeDasharray = `${cur().adesao} 100`; }, 60);
         break;
       case 'line': animateLineIn(); break;
       case 'donut': tween(1100, drawDonut); break;
-      case 'lanc': ['planos', 'planosPct', 'materias', 'materiasPct', 'conceitos', 'conceitosPct', 'freq'].forEach(k => setNum(k, DATA[period][k], 1100)); break;
+      case 'lanc': ['planos', 'planosPct', 'materias', 'materiasPct', 'conceitos', 'conceitosPct', 'freq'].forEach(k => setNum(k, cur()[k], 1100)); break;
       case 'bars': morphBars(1100); break;
       case 'afast':
         $$('.hb-fill', hb).forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i * 90));
@@ -365,46 +393,101 @@
     }
   }
   const watch = [
-    ['.kpis', 'top'], ['#lineWrap', 'line'], ['.donut-box', 'donut'], ['.lanc', 'lanc'], ['#vbars', 'bars'],
+    ['.mission', 'top'], ['.kpis', 'top'], ['#lineWrap', 'line'], ['.donut-box', 'donut'], ['.lanc', 'lanc'], ['#vbars', 'bars'],
     ['#hbars', 'afast'], ['#stack', 'raca'], ['.years', 'avg'], ['.rank table', 'rank']
   ];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { start(e.target.dataset.block); io.unobserve(e.target); } });
-    }, { threshold: .25 });
+    }, { threshold: .08 });
     watch.forEach(([sel, name]) => { const el = $(sel); if (el) { el.dataset.block = name; io.observe(el); } });
   } else watch.forEach(([, n]) => start(n));
 
   /* ------------------------------------------------------------------ period switch */
+  const NUMS = ['planos', 'planosPct', 'materias', 'materiasPct', 'conceitos', 'conceitosPct', 'freq'];
+  function aplica() {
+    const D = cur(), u = F.unidade, nome = u < 0 ? '' : SCHOOLS[u];
+    $('#lineTitle').textContent = D.title;
+    $('#lineSub').textContent = D.sub + (nome ? ' · ' + nome : '');
+    $('#mTit').textContent = nome ? `${nome}: chegar a 80% de adesão` : 'Leve a adesão a 80% para acender a constelação “Rede conectada”';
+    $('#mSub').textContent = `${D.ativos} de ${D.total} professores ativos no Diário de Classe · ${D.faltam ? `${D.faltam === 1 ? 'falta 1 professor' : `faltam ${D.faltam} professores`}` : 'meta alcançada'}${nome ? '' : ' · +500 XP para a rede'}`;
+    $('#mBar').style.setProperty('--w', Math.min(100, D.adesao / 80 * 100) + '%');
+    $('#barBase').textContent = `Base: ${D.total} professores ${nome ? 'da unidade' : 'com vínculo na rede'} · escala de 0 a ${u < 0 ? 250 : 30}`;
+    if (started.has('top')) {
+      ['adesao', 'ativos', 'inativos', 'faltam', 'total'].forEach(k => setNum(k, D[k], 800));
+      $('#ring').style.strokeDasharray = `${D.adesao} 100`;
+    }
+    const n = reparte(SEGMENTS.map(x => x[1]), D.total);
+    segs = SEGMENTS.map((x, i) => [x[0], n[i], u < 0 ? x[2] : Math.round(n[i] / D.total * 100), x[3]]);
+    $$('li', legend).forEach((li, i) => { li.querySelector('b').textContent = segs[i][1]; li.querySelector('em').textContent = segs[i][2] + '%'; });
+    if (started.has('donut')) drawDonut(1);
+    hotSeg(-1);
+    if (started.has('line')) morphLine(D.values); else line.labels = D.labels;
+    if (started.has('lanc')) NUMS.forEach(k => setNum(k, D[k], 800));
+    if (started.has('bars')) morphBars(800);
+    $$('.hb', hb).forEach((r, i) => {
+      const v = u < 0 ? AFAST[i][1] : Math.round(AFAST[i][1] * D.total / 250), f = r.querySelector('.hb-fill'), t = r.querySelector('.hb-val');
+      r.hidden = !v; f.dataset.w = t.dataset.l = v / 20 * 100; t.textContent = v;
+      if (started.has('afast')) { f.style.width = f.dataset.w + '%'; t.style.left = t.dataset.l + '%'; }
+    });
+    const al = u < 0 ? RACA.map(x => x[1]) : reparte(RACA.map(x => x[1]), Math.round(3588 * D.total / 250));
+    $('#alunos').textContent = fmt(al.reduce((a, b) => a + b, 0));
+    $$('li', sLeg).forEach((li, i) => { li.querySelector('b').textContent = fmt(al[i]); stack.children[i].dataset.n = fmt(al[i]); });
+    if (started.has('rank')) updateRank(true); else $('#rankPeriod').textContent = D.rankLabel;
+    $$('tr', body).forEach((tr, i) => tr.classList.toggle('is-sel', i === u));
+  }
   function setPeriod(p) {
     if (p === period) return;
     period = p;
-    const D = DATA[p];
     $$('.seg button').forEach(b => { const on = b.dataset.period === p; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
     $$('.f-dyn').forEach(el => { el.hidden = el.dataset.show !== p; });
-    $('#lineTitle').textContent = D.title;
-    $('#lineSub').textContent = D.sub;
-    if (started.has('top')) {
-      ['adesao', 'ativos', 'inativos', 'faltam'].forEach(k => setNum(k, D[k], 800));
-      $('#ring').style.strokeDasharray = `${D.adesao} 100`;
-    }
-    if (started.has('line')) morphLine(D.values); else { line.labels = D.labels; }
-    if (started.has('lanc')) ['planos', 'planosPct', 'materias', 'materiasPct', 'conceitos', 'conceitosPct', 'freq'].forEach(k => setNum(k, D[k], 800));
-    if (started.has('bars')) morphBars(800);
-    if (started.has('rank')) updateRank(true); else $('#rankPeriod').textContent = D.rankLabel;
+    aplica();
   }
   $$('.seg button').forEach(b => b.addEventListener('click', () => setPeriod(b.dataset.period)));
+  const anos = $$('[data-ano]');
+  anos.forEach(x => x.addEventListener('change', () => { F.ano = x.value; anos.forEach(o => { if ([...o.options].some(q => q.value === F.ano)) o.value = F.ano; }); aplica(); }));
+  $('#mes').addEventListener('change', e => { F.mes = e.target.value; aplica(); });
+  $('#unit').addEventListener('change', e => { F.unidade = e.target.selectedIndex - 1; aplica(); });
+  const semana = v => Math.max(0, Math.min(7, Math.floor((new Date(v + 'T12:00') - new Date('2026-08-01T12:00')) / 6048e5)));
+  const datas = () => {
+    const a = $('#de'), b = $('#ate');
+    if (!a.value) a.value = a.min; if (!b.value) b.value = b.max;
+    if (a.value > b.value) { const t = a.value; a.value = b.value; b.value = t; }
+    F.de = semana(a.value); F.ate = semana(b.value);
+    if (F.ate === F.de) { if (F.de) F.de--; else F.ate++; }
+    aplica();
+  };
+  $('#de').addEventListener('change', datas); $('#ate').addEventListener('change', datas);
+  $('#limpa').addEventListener('click', () => {
+    Object.assign(F, { ano: '2026', mes: 'Setembro', de: 0, ate: 7, unidade: -1 });
+    anos.forEach(o => { o.value = '2026'; }); $('#mes').value = 'Setembro'; $('#unit').selectedIndex = 0; $('#de').value = $('#de').min; $('#ate').value = $('#ate').max;
+    if (period === 'anual') aplica(); else setPeriod('anual');
+    notify('Filtros limpos', 'Ano letivo 2026, todas as unidades.');
+  });
 
   /* ------------------------------------------------------------------ actions */
+  // no celular quem rola é a página; no computador, só a área do painel
+  function rola(alvo) {
+    const solto = getComputedStyle(content).overflowY === 'visible', b = REDUCE ? 'auto' : 'smooth', t = alvo ? alvo.getBoundingClientRect().top : 0;
+    if (solto) scrollTo({ top: alvo ? t + scrollY - 80 : 0, behavior: b });
+    else content.scrollTo({ top: alvo ? t - content.getBoundingClientRect().top + content.scrollTop - 16 : 0, behavior: b });
+    if (alvo && alvo.classList.contains('card')) { alvo.classList.remove('flash'); void alvo.offsetWidth; alvo.classList.add('flash'); }
+  }
+  const lado = $$('.side-item');
   document.addEventListener('click', e => {
-    const s = e.target.closest('[data-soon="1"]');
-    if (s) { e.preventDefault(); soon(); }
-    const top = e.target.closest('[data-top]');
-    if (top) { e.preventDefault(); content.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' }); }
+    const a = e.target.closest('[data-go]');
+    if (a) {
+      e.preventDefault();
+      rola(a.dataset.go === 'topo' ? null : $(a.dataset.go));
+      if (a.classList.contains('side-item')) { lado.forEach(l => l.classList.toggle('is-active', l === a)); app.classList.remove('is-open'); }
+    }
+    if (e.target.closest('[data-ajuda]')) { e.preventDefault(); app.classList.remove('is-open'); notify('Como usar', 'Escolha período e unidade nos filtros. Toque nos gráficos para ver os valores.', 'info'); }
+    if (!e.target.closest('.line-wrap')) { line.hot = -1; if (!lineTip.hidden) { lineTip.hidden = true; drawLine(); } }
+    if (!e.target.closest('.donut-wrap')) hotSeg(-1);
+    if (!e.target.closest('.vbars-wrap')) vTip.hidden = true;
+    if (!e.target.closest('.stack')) sTip.hidden = true;
   });
-  $$('.kpi[data-soon]').forEach(k => k.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soon(); } }));
-  $$('select[data-soon-select]').forEach(sel => sel.addEventListener('change', () => { sel.value = sel.dataset.soonSelect; soon(); }));
-  $('#unit').addEventListener('change', e => { e.target.selectedIndex = 0; soon(); });
+  $$('.kpi[data-go]').forEach(k => k.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k.click(); } }));
   $('.side-group').addEventListener('click', e => {
     const btn = e.currentTarget, open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', !open);
@@ -421,7 +504,7 @@
   // Exportar: baixa o ranking do período em CSV (dados fictícios)
   $('.btn-export').addEventListener('click', () => {
     if (DEMO) return;
-    const D = DATA[period];
+    const D = cur();
     const rows = [['Posição', 'Escola', 'Média de conceitos', 'Adesão ao AVA (%)', 'Ativos', 'Professores']];
     SCHOOLS.forEach((n, i) => rows.push([i + 1, n, fmt(MEDIA[i], 2), D.rank[i][0], D.rank[i][1], D.rank[i][2]]));
     const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
@@ -443,8 +526,8 @@
     let target = $$('[data-title]').find(el => norm(el.dataset.title).includes(nq));
     if (!target) target = $$('tr', body).find(tr => norm(tr.querySelector('.school').textContent).includes(nq));
     if (!target) { notify('Nada encontrado', 'Tente: ranking, segmento, afastados, conceitos ou o nome de uma escola.', 'info'); return; }
-    const top = target.getBoundingClientRect().top - content.getBoundingClientRect().top + content.scrollTop - 16;
-    content.scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' });
+    $('.search input').blur();
+    rola(target);
     target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
   });
 
@@ -453,7 +536,7 @@
   let rz;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redraw, 120); });
   drawLine(); drawBars();
-  $('#rankPeriod').textContent = DATA[period].rankLabel;
+  aplica();
 
   /* ------------------------------------------------------------------ demo (prévia no card) */
   if (DEMO) {
