@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261230i">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230j">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -444,13 +444,17 @@
       <h2 class="h2 rv" style="--d:.06s">Do desenho ao <em>painel que responde</em></h2></div>
       <p class="rv" style="--d:.12s">Desenhei o painel no Figma e recriei em código: filtros, gráficos e ranking funcionam no navegador, com dados fictícios.</p>
     </div>
+    <div class="bi-live" id="biLive">
+      <iframe data-src="demos/bi/" title="BI de uso do AVA pelos professores (dados fictícios)" tabindex="-1"></iframe>
+      <button type="button" class="bi-lock" id="biLock" aria-label="Usar o painel"><span class="btn btn-or btn-sm"><span class="so-dedo">Toque para usar</span><span class="so-mouse">Clique para usar</span></span></button>
+    </div>
+    <div class="bi-bar"><span>Troque o período, filtre a escola e toque nos gráficos.</span><button type="button" class="btn btn-ghost btn-xs" id="biSair" hidden>Voltar a rolar a página</button><button type="button" class="btn btn-ghost btn-xs" data-open="bi">Abrir em janela</button></div>
     <h3 class="pe-sub rv">Ferramentas usadas</h3>
     <div class="pf-tools pf-3">
       <article class="pf-g rv" style="--d:0.00s"><h4>Painel</h4><ul><li><b>HTML</b><span>estrutura da página</span></li><li><b>CSS</b><span>visual, colunas e versão para celular</span></li><li><b>JavaScript</b><span>filtros, períodos e animações</span></li><li><b>SVG</b><span>gráficos desenhados pelo próprio código</span></li><li><b>CSV</b><span>exportação do ranking</span></li></ul></article>
       <article class="pf-g rv" style="--d:0.05s"><h4>Projeto</h4><ul><li><b>Figma</b><span>desenho do painel antes do código</span></li></ul></article>
       <article class="pf-g rv" style="--d:0.10s"><h4>Publicação</h4><ul><li><b>GitHub Pages</b><span>hospedagem da versão navegável</span></li></ul></article>
     </div>
-    <div class="hx-act rv"><button type="button" class="btn btn-or btn-sm" data-open="bi">Usar o BI</button></div>
   </div>
 </section>
 
@@ -747,7 +751,7 @@
   <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
 </template>
 
-<script src="assets/js/deck.js?v=20261230i" defer></script>
-<script src="assets/js/site.js?v=20261230i" defer></script>
+<script src="assets/js/deck.js?v=20261230j" defer></script>
+<script src="assets/js/site.js?v=20261230j" defer></script>
 </body>
 </html>

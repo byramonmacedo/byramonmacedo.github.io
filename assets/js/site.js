@@ -247,6 +247,17 @@
   });
   const syncLive = () => LIVE.forEach(o => o.sync());
 
+  // BI dentro da página: fica só para ver até a pessoa escolher usar, para não prender a rolagem
+  {
+    const box = $('#biLive'), fr = $('iframe', box), lock = $('#biLock'), sair = $('#biSair');
+    const usar = on => { box.classList.toggle('on', on); lock.hidden = on; sair.hidden = !on; fr.tabIndex = on ? 0 : -1; };
+    fr.addEventListener('load', () => { try { const w = fr.contentWindow, m = w.document.querySelector('.mission'); if (m && fr.clientWidth < 700) w.scrollTo(0, m.getBoundingClientRect().top + w.scrollY - 12); } catch (_) { /* mostra do início */ } });
+    lock.addEventListener('click', () => { usar(true); fr.focus({ preventScroll: true }); });
+    sair.addEventListener('click', () => usar(false));
+    new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fr.src = fr.dataset.src; } }, { rootMargin: '900px 0px' }).observe(box);
+    new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) usar(false); }).observe(box);
+  }
+
   /* ---------- galerias e ampliação ---------- */
   const GAL = {
     paideia: [
