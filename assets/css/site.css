@@ -1015,4 +1015,5 @@ dialog{color:inherit}
 @media (min-width:1101px) and (max-width:1439px){.hero-stage{height:556px}}
 .job-ic{display:grid;place-items:center;background:#e9f0fb;color:#1f4f96;border-color:#cfdef4}
 .job-ic svg{width:36px;height:36px}
+.job-ic img{width:42px;height:auto}
 .job-pa+.job-po{margin-top:20px}
