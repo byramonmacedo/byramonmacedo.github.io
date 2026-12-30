@@ -76,7 +76,7 @@
         }
         const v = P[7] < .012 ? 'hidden' : 'visible';
         if (v !== L.v) { L.v = v; c.style.visibility = v; }
-        if (v === 'hidden') continue;
+        if (v === 'hidden') { if (L.f) { L.f = false; c.classList.remove('front'); } continue; }
         const tr = `translate3d(${P[0].toFixed(2)}px,${P[1].toFixed(2)}px,0) rotateX(${P[3].toFixed(3)}deg) rotateY(${P[4].toFixed(3)}deg) rotateZ(${P[5].toFixed(3)}deg) translateZ(${P[2].toFixed(2)}px) scale(${P[6].toFixed(4)})`;
         if (tr !== L.t) { L.t = tr; c.style.transform = tr; }
         const op = Math.round(P[7] * 200) / 200; if (op !== L.o) { L.o = op; c.style.opacity = op; }

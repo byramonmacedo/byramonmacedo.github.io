@@ -244,6 +244,8 @@ b,strong{font-weight:700}
 .h3-zoom:hover{background:var(--or)}
 .h3-lab{position:absolute;left:calc(var(--inv,4) * 8px);bottom:calc(var(--inv,4) * 8px);z-index:2;padding:calc(var(--inv,4) * 4px) calc(var(--inv,4) * 10px);border-radius:999px;background:rgba(10,10,10,.8);color:#fff;font-size:calc(var(--inv,4) * 13px);font-weight:700;line-height:1.2;opacity:0;transition:opacity .3s;pointer-events:none}
 .h3-card.wall{cursor:zoom-in}
+.h3-card{pointer-events:none}
+.h3-card.front,.h3-card.wall,[data-deck="arco"] .h3-card{pointer-events:auto}
 .h3-card figcaption{display:none}
 .h3-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;width:min(var(--wrap),100% - 48px);margin:0 auto;padding:0 0 26px}
 .h3-foot::before{content:"";position:absolute;left:-100vw;right:-100vw;top:-24px;bottom:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(15,15,16,0),rgba(15,15,16,.86) 54px)}
@@ -757,7 +759,8 @@ dialog{color:inherit}
   .h3-card figcaption{display:grid;gap:4px;margin-top:14px;color:rgba(255,255,255,.82);font-size:16px;font-weight:500;line-height:1.45}
   .h3-card figcaption b{font-size:20px;color:#fff}
   .h3-card .h3-zoom{bottom:auto;top:14px}
-  .h3-card .h3-zoom{opacity:1;transform:none;pointer-events:auto}
+  .h3-card .h3-zoom,.h3-card{pointer-events:auto}
+  .h3-card .h3-zoom{opacity:1;transform:none}
   .ph{transform:none}
 }
 
