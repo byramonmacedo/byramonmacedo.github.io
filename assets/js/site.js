@@ -31,7 +31,7 @@
   let navHover = false;
   const spyMap = [
     ['inicio', 'inicio'], ['servicos', 'servicos'], ['sobre', 'sobre'], ['porque', 'sobre'],
-    ['projetos', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['pedidos', 'projetos'], ['automacoes', 'projetos'],
+    ['projetos', 'projetos'], ['paideia', 'projetos'], ['paideiatudo', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['pedidos', 'projetos'], ['automacoes', 'projetos'],
     ['contato', 'contato'], ['formacao', 'contato'], ['rodape', 'contato'],
   ].map(([id, key]) => [document.getElementById(id), spyLinks.find(a => a.dataset.spy === key)]).filter(x => x[0] && x[1]);
   let curLink = spyLinks[0];
@@ -154,6 +154,11 @@
   /* ---------- projetos ---------- */
   const PJ = [
     {
+      key: 'paideia', name: 'Paideia · plataforma de gestão escolar', tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Figma'],
+      desc: '<b>Problema:</b> matrícula, diário, notas e horários em planilhas e sistemas separados. <b>Solução:</b> uma plataforma com 16 módulos, quadro de horários automático, diário ligado à BNCC, painéis da rede e um espaço gamificado para o aluno. <b>Resultado:</b> do diário ao painel sem digitar duas vezes, em homologação e aberta para você navegar.',
+      note: 'Para navegar: login teste e senha teste. Escolas, pessoas e números fictícios.',
+    },
+    {
       key: 'hub', name: 'Hub interno de suporte', tags: ['Power Automate', 'Supabase', 'API', 'Excel', 'TypeScript'],
       desc: '<b>Problema:</b> chamados abertos à mão no Discord e copiados um a um para planilhas. <b>Solução:</b> site interno que reúne chamados, planejador em kanban, calendário, treinamentos, painéis e auditoria, com bot, PostgreSQL e Power Automate por trás. <b>Resultado:</b> 3.019 atividades reunidas no hub, em uso real.',
       note: 'Vídeo: tour pelas telas com dados e nomes fictícios.',
@@ -244,6 +249,20 @@
 
   /* ---------- galerias e ampliação ---------- */
   const GAL = {
+    paideia: [
+      { src: 'assets/img/paideia-inicio@2x.webp', thumb: 'assets/img/paideia-inicio.webp', label: 'Início', cap: 'O dia de cada pessoa: pendências, metas e atalhos mudam conforme o perfil de quem entra. Dados fictícios.' },
+      { src: 'assets/img/paideia-executivo@2x.webp', thumb: 'assets/img/paideia-executivo.webp', label: 'Rede', cap: 'A rede inteira em uma tela: frequência, médias, equipe e atendimentos, com filtro por escola e período. Dados fictícios.' },
+      { src: 'assets/img/paideia-ver@2x.webp', thumb: 'assets/img/paideia-ver.webp', label: 'Quadro', cap: 'Quadro de horários automático: as aulas são distribuídas respeitando jornada, disponibilidade e acúmulo entre escolas. Dados fictícios.' },
+      { src: 'assets/img/paideia-d1@2x.webp', thumb: 'assets/img/paideia-d1.webp', label: 'Diário', cap: 'Diário de classe: a chamada parte de todos presentes: o professor marca só as faltas. Dados fictícios.' },
+      { src: 'assets/img/paideia-cobertura@2x.webp', thumb: 'assets/img/paideia-cobertura.webp', label: 'BNCC', cap: 'Cobertura da BNCC: mostra o quanto cada turma já trabalhou, pelo que foi registrado no diário. Dados fictícios.' },
+      { src: 'assets/img/paideia-boletim@2x.webp', thumb: 'assets/img/paideia-boletim.webp', label: 'Boletim', cap: 'Boletim com QR Code: notas, faltas e observações, com código para conferir se o documento é verdadeiro. Dados fictícios.' },
+      { src: 'assets/img/paideia-paineis@2x.webp', thumb: 'assets/img/paideia-paineis.webp', label: 'Uso', cap: 'Uso da plataforma: quem entrou, o que foi lançado e onde a equipe precisa de apoio. Dados fictícios.' },
+      { src: 'assets/img/paideia-jornada@2x.webp', thumb: 'assets/img/paideia-jornada.webp', label: 'Jornada', cap: 'A jornada do aluno: XP, níveis e conquistas pelo que ele faz na escola. Dados fictícios.' },
+      { src: 'assets/img/paideia-loja@2x.webp', thumb: 'assets/img/paideia-loja.webp', label: 'Loja', cap: 'Loja da Ágora: as dracmas ganhas viram avatares, molduras e placas de nome. Dados fictícios.' },
+      { src: 'assets/img/paideia-fecha@2x.webp', thumb: 'assets/img/paideia-fecha.webp', label: 'Fechamento', cap: 'Fechamento do rendimento: seis passos, das notas lançadas à situação final publicada. Dados fictícios.' },
+      { src: 'assets/img/paideia-arcade@2x.webp', thumb: 'assets/img/paideia-arcade.webp', label: 'Jogos', cap: 'Jogos do dia: desafios rápidos de raciocínio e vocabulário. Dados fictícios.' },
+      { src: 'assets/img/paideia-modulos@2x.webp', thumb: 'assets/img/paideia-modulos.webp', label: 'Módulos', cap: 'Mapa dos módulos: todo o sistema em uma página, com o que cada perfil pode abrir. Dados fictícios.' },
+    ],
     hub: [
       { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel de chamados: quanto foi resolvido, prazo, módulos, meses e mapa de calor, lidos das próprias planilhas e filtrados por município. Dados e nomes fictícios.' },
       { src: 'assets/img/hub-chamado@2x.webp', thumb: 'assets/img/hub-chamado.webp', label: 'Chamado', cap: 'Chamado sem copiar e colar: sai daqui para o canal da equipe técnica com o responsável já marcado e entra na fila que o Power Automate grava no Excel. Dados e nomes fictícios.' },
@@ -306,10 +325,11 @@
   /* ---------- visualizador de projeto ---------- */
   const viewer = $('#viewer'), vwBody = $('#vwBody'), vwTitle = $('#vwTitle'), vwKicker = $('#vwKicker');
   const META = {
-    hub: { kicker: 'Projeto 1 · em uso real', title: 'Hub interno de suporte' },
-    bi: { kicker: 'Projeto 2 · painel desenhado no Figma', title: 'BI · uso do AVA pelos professores' },
-    poiesis: { kicker: 'Projeto 3 · produto próprio', title: 'Poiesis · gestão de pequenos negócios' },
-    pedidos: { kicker: 'Projeto 4 · ligado ao Poiesis', title: 'Site de pedidos' },
+    paideia: { kicker: 'Projeto 1 · meu maior projeto', title: 'Paideia · plataforma de gestão escolar' },
+    hub: { kicker: 'Projeto 2 · em uso real', title: 'Hub interno de suporte' },
+    bi: { kicker: 'Projeto 3 · painel desenhado no Figma', title: 'BI · uso do AVA pelos professores' },
+    poiesis: { kicker: 'Projeto 4 · produto próprio', title: 'Poiesis · gestão de pequenos negócios' },
+    pedidos: { kicker: 'Projeto 5 · ligado ao Poiesis', title: 'Site de pedidos' },
   };
   let vwOpener = null;
   function openViewer(alvo, opener) {
@@ -338,6 +358,7 @@
     if (sw.length) troca(sw[painel ? 1 : 0]); else if (fr) fr.src = fr.dataset.src;
     cardVideos.forEach(v => v.pause());
     viewer.showModal();
+    pvV.pause();
     syncLive();
     document.body.classList.add('lock');
     const v = $('video', vwBody);
@@ -354,6 +375,27 @@
     if (vwOpener && vwOpener.focus) vwOpener.focus({ preventScroll: true });
   });
   $$('[data-open]').forEach(b => { if (!b.classList.contains('pj-card')) b.addEventListener('click', () => openViewer(b.dataset.open, b)); });
+
+  /* ---------- Paideia: vídeos por tema ---------- */
+  const pvV = $('#pvVideo'), pvB = $$('#pvList button');
+  let pvVis = false, pvMao = false;   // pvMao: a pessoa pausou, então não volta a tocar sozinho
+  const pvToca = () => { const pr = pvV.play(); if (pr) pr.catch(() => {}); };
+  function pvTroca(b, tocar) {
+    pvB.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); $('.pv-p', x).style.transform = 'scaleX(0)'; });
+    pvV.poster = `assets/img/poster-paideia-${b.dataset.v}.webp`;
+    pvV.src = `assets/video/paideia-${b.dataset.v}.mp4`;
+    const ul = b.closest('ul');
+    if (ul.scrollWidth > ul.clientWidth + 4) ul.scrollTo({ left: b.parentElement.offsetLeft - ul.offsetLeft - 16, behavior: RM ? 'auto' : 'smooth' });
+    if (tocar) pvToca();
+  }
+  pvB.forEach(b => b.addEventListener('click', () => { pvMao = false; pvTroca(b, true); }));
+  pvV.addEventListener('ended', () => { const i = pvB.findIndex(b => b.classList.contains('on')); pvTroca(pvB[(i + 1) % pvB.length], !RM); });
+  pvV.addEventListener('timeupdate', () => { const b = pvB.find(x => x.classList.contains('on')); if (b && pvV.duration) $('.pv-p', b).style.transform = `scaleX(${pvV.currentTime / pvV.duration})`; });
+  pvV.addEventListener('pause', () => { if (pvVis && !pvV.ended && !viewer.open) pvMao = true; });
+  pvV.addEventListener('play', () => { pvMao = false; });
+  new IntersectionObserver(es => { pvVis = es[es.length - 1].isIntersecting; if (pvVis && !RM && !pvMao && !viewer.open) pvToca(); else if (!pvVis) pvV.pause(); }, { threshold: .45 }).observe(pvV);
+  // acorda a versão navegável quando a pessoa chega perto, para o login abrir sem espera
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fetch('https://paideia-demo.vercel.app/api/saude', { mode: 'no-cors', credentials: 'omit' }).catch(() => {}); } }).observe($('#paideia'));
 
   /* ---------- telas em 3D (deck.js) ---------- */
   const pins = $$('[data-deck]');

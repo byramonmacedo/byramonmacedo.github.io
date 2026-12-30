@@ -12,7 +12,7 @@
   const flow = u => u - Math.sin(u * 2 * Math.PI) * .13;        // desacelera em cada tela, mas nunca para
   const ABRE = .1, FECHA = [.9, .972];
   // onde cada tela flutua antes de se juntar (fração do palco, profundidade, giros)
-  const SOLTAS = [[-.4, -.27, -260, 14, -7], [.39, -.31, -420, -18, 6], [-.45, .25, -120, 20, 5], [.43, .21, -200, -16, -6], [-.15, -.43, -700, 8, 4], [.17, .43, -520, -10, -4], [.0, .4, -900, 4, 7], [-.27, .47, -760, 12, -5], [.24, -.45, -860, -8, 5]];
+  const SOLTAS = [[-.42, -.3, -260, 14, -7], [.41, -.34, -420, -18, 6], [-.45, .33, -120, 20, 5], [.43, .27, -200, -16, -6], [-.15, -.56, -700, 8, 4], [.2, .52, -520, -10, -4], [-.02, .7, -900, 4, 7], [-.3, .66, -760, 12, -5], [.24, -.6, -860, -8, 5]];
 
   const decks = [...document.querySelectorAll('[data-deck]')].map(sec => {
     const q = s => sec.querySelector(s), qa = s => [...sec.querySelectorAll(s)];
@@ -52,7 +52,7 @@
       const rel = i - d, a = Math.sqrt(rel * rel + .12) - .3464, S = SOLTAS[i % 9], fl = 1 - k, narrow = o.sw < 760;
       const par = 1 + S[2] / 1000;
       P[0] = mix(S[0] * o.sw * (narrow ? .8 : 1) + Math.sin(s * .5 + i * 1.9) * 16 + o.sx * 70 * par, rel * o.cw * (narrow ? .98 : .8) / (1 + a * .16), k);
-      P[1] = mix(S[1] * o.sh + Math.cos(s * .62 + i * 1.3) * 18 + o.sy * 46 * par, -a * 6 + Math.sin(s * .8 + i) * 3, k);
+      P[1] = mix(S[1] * o.sh * (narrow ? 1.22 : 1) + Math.cos(s * .62 + i * 1.3) * 18 + o.sy * 46 * par, -a * 6 + Math.sin(s * .8 + i) * 3, k);
       P[2] = mix(S[2], -a * 330, k);
       P[3] = mix(-S[4] * .6 + Math.sin(s * .45 + i) * 3, 0, k);
       P[4] = mix(S[3] + Math.cos(s * .4 + i * 2) * 4, -rel / Math.sqrt(rel * rel + .7) * (narrow ? 26 : 42), k) + o.sx * 3 * k;
