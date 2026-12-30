@@ -31,7 +31,7 @@
   const NORMAL = { dias: {}, disp: {}, frete: { pix: 500, volta: 800 } };
   let loja = DEMO ? NORMAL : Loja.ler();
 
-  const S = { cat: 'Todos', q: '', cart: new Map(), mode: 'retirar', pay: 'Pix', fee: 0, addr: '', dia: '' };
+  const S = { cat: 'Todos', q: '', cart: new Map(), mode: 'retirar', pay: 'Pix', fee: 0, addr: '' };
   $('#logo').innerHTML = icon('store');
   $('#icSearch').innerHTML = icon('search');
   $('#send').innerHTML = icon('send') + 'Enviar pedido no WhatsApp';
@@ -44,23 +44,18 @@
   const frete = () => S.pay === 'Pix' ? loja.frete.pix : loja.frete.volta;
   const taxa = () => S.fee === null ? null : S.addr ? frete() : 0;
   const nomeDia = d => d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  const hj = () => loja.dias[Loja.iso(Loja.hoje())]; // o pedido é sempre para hoje
   function renderDias() {
-    const h = Loja.hoje(), l = Array.from({ length: 10 }, (_, i) => Loja.addDays(h, i));
-    const aberto = k => !loja.dias[k] || loja.dias[k].s !== 'fechado';
-    if (!S.dia || S.dia < Loja.iso(h) || !aberto(S.dia)) S.dia = Loja.iso(l.find(d => aberto(Loja.iso(d))) || h);
-    $('#dia').replaceChildren(...l.map((d, i) => {
-      const k = Loja.iso(d), e = loja.dias[k], o = document.createElement('option');
-      o.value = k; o.disabled = !aberto(k);
-      o.textContent = (i === 0 ? 'Hoje' : nomeDia(d)) + (e ? e.s === 'fechado' ? ' · fechado' : ' · só retirada' : '');
-      return o;
-    }));
-    $('#dia').value = S.dia;
-    const semEntrega = !!loja.dias[S.dia] && loja.dias[S.dia].s === 'sem_entrega', bt = $('[data-m=entrega]');
-    bt.disabled = semEntrega;
-    if (semEntrega && S.mode === 'entrega') setMode('retirar');
-    const prox = l.map(d => [d, loja.dias[Loja.iso(d)]]).find(x => x[1]);
-    $('#aviso').hidden = !prox;
-    if (prox) $('#aviso').textContent = `${prox[0] <= h ? 'Hoje' : nomeDia(prox[0]).replace(/^./, c => c.toUpperCase())}: ${prox[1].s === 'fechado' ? 'loja fechada' : 'sem entrega, só retirada'}${prox[1].m ? ' (' + prox[1].m + ')' : ''}.`;
+    const h = Loja.hoje(), e = hj(), bt = $('[data-m=entrega]');
+    bt.disabled = !!e && e.s === 'sem_entrega';
+    if (bt.disabled && S.mode === 'entrega') setMode('retirar');
+    $('#send').disabled = !!e && e.s === 'fechado';
+    const l = Array.from({ length: 14 }, (_, i) => Loja.addDays(h, i + 1)).map(d => [d, loja.dias[Loja.iso(d)]]).filter(x => x[1]);
+    const mot = x => x.m ? ` (${x.m})` : '', t = [];
+    if (e) t.push(e.s === 'fechado' ? `Fechado hoje${mot(e)}. Dá para olhar o cardápio à vontade.` : `Hoje sem entrega, só retirada${mot(e)}.`);
+    const p = l.find(x => !e || x[1].s !== e.s || x[1].m !== e.m);
+    if (p) t.push(`${nomeDia(p[0]).replace(/^./, c => c.toUpperCase())}: ${p[1].s === 'fechado' ? 'fechado' : 'sem entrega'}${mot(p[1])}.`);
+    $('#aviso').hidden = !t.length; $('#aviso').textContent = t.join(' ');
   }
   function renderMenu() {
     $('#chips').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" class="${c === S.cat ? 'on' : ''}" aria-pressed="${c === S.cat}">${c}</button>`).join('');
@@ -75,6 +70,7 @@
     $('#sub').textContent = brl(subtotal());
     $('#fee').textContent = S.mode === 'retirar' ? 'Retirada' : taxa() === null ? 'A combinar' : S.addr ? brl(taxa()) : 'Informe o CEP';
     $('#tot').textContent = brl(subtotal() + (S.mode === 'entrega' ? taxa() || 0 : 0));
+    $('#porque').textContent = S.mode !== 'entrega' || S.fee === null ? '' : S.pay === 'Pix' ? `No Pix o pagamento é antes, então o entregador só vai: frete de ${brl(frete())}.` : `No ${S.pay.toLowerCase()} o entregador leva o pedido e volta com o pagamento: frete de ${brl(frete())}.`;
     const fab = $('#fab');
     fab.hidden = DEMO || !n || innerWidth > 820;
     fab.textContent = `Ver pedido · ${$('#tot').textContent}`;
@@ -117,14 +113,14 @@
   const message = () => {
     const l = items(), fee = S.mode === 'entrega' ? taxa() : 0;
     return ['Pedido pelo site · Cód. A7K2', `Cliente: ${$('#name').value.trim()}`, '', ...l.map(i => `${i.n}x ${i.name} · ${brl(i.price * i.n)}${loja.disp[i.id] === 'sob_encomenda' ? ' (sob encomenda)' : ''}`), '',
-      S.mode === 'retirar' ? 'Retirada na loja' : `Entrega: ${S.addr} (${fee === null ? 'frete a combinar' : 'frete ' + brl(fee)})`, `Para: ${S.dia === Loja.iso(Loja.hoje()) ? 'hoje' : nomeDia(Loja.addDays(new Date(S.dia + 'T00:00'), 0))}`, `Pagamento: ${S.pay}`, `Total: ${brl(subtotal() + (fee || 0))}`].join('\n');
+      S.mode === 'retirar' ? 'Retirada na loja' : `Entrega: ${S.addr} (${fee === null ? 'frete a combinar' : 'frete ' + brl(fee)})`, `Pagamento: ${S.pay}`, `Total: ${brl(subtotal() + (fee || 0))}`].join('\n');
   };
   function comanda() {
     $('#com').innerHTML = `<b><span>Comanda #128</span><span>${brl(subtotal())}</span></b>${items().map(i => `<div><span>${i.n}x ${i.name}</span><span>${brl(i.price * i.n)}</span></div>`).join('')}<p>Itens reconhecidos no catálogo. O código A7K2 evita importar duas vezes.</p>`;
     $('#com').hidden = false;
   }
   function submit() {
-    const err = !S.cart.size ? 'Escolha pelo menos um item.' : !$('#name').value.trim() ? 'Escreva seu nome.' : S.mode === 'entrega' && !S.addr ? 'Informe o CEP da entrega.' : '';
+    const err = !DEMO && hj() && hj().s === 'fechado' ? 'A loja está fechada hoje.' : !S.cart.size ? 'Escolha pelo menos um item.' : !$('#name').value.trim() ? 'Escreva seu nome.' : S.mode === 'entrega' && !S.addr ? 'Informe o CEP da entrega.' : '';
     $('#err').textContent = err;
     if (err) return false;
     $('#txt').textContent = message();
@@ -142,7 +138,6 @@
   });
   $('#q').addEventListener('input', e => { S.q = e.target.value; renderMenu(); });
   $('#cep').addEventListener('input', setCep);
-  $('#dia').addEventListener('change', e => { S.dia = e.target.value; renderDias(); renderCart(); });
   addEventListener('storage', e => { if (e.key === Loja.KEY) atualizar(); });
   addEventListener('pageshow', atualizar);
   $('#form').addEventListener('submit', e => { e.preventDefault(); submit(); });

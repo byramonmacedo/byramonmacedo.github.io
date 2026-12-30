@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -407,9 +407,9 @@
     <h3 class="pe-sub rv" id="painel">O painel do dono</h3>
     <p class="pe-lead rv">Preço vem do app. O que muda no dia a dia da loja, como folga, falta de item e frete, o dono resolve sozinho em um painel com senha, e o site acompanha.</p>
     <div class="pa-grid">
-      <button type="button" class="pa-card rv" data-open="painel"><img src="assets/img/painel-agenda.webp" alt="Tela da agenda do painel: calendário do mês e formulário para marcar dias" width="1200" height="750" loading="lazy"><b>Agenda</b><span>Marca dias como normal, sem entrega ou fechado, com o motivo que o cliente vê.</span></button>
-      <button type="button" class="pa-card rv" style="--d:.06s" data-open="painel"><img src="assets/img/painel-disponibilidade.webp" alt="Tela de disponibilidade: cada item como pronta entrega, sob encomenda ou indisponível" width="1200" height="750" loading="lazy"><b>Disponibilidade</b><span>Cada item fica à pronta entrega, sob encomenda ou indisponível.</span></button>
-      <button type="button" class="pa-card rv" style="--d:.12s" data-open="painel"><img src="assets/img/painel-frete.webp" alt="Tela de frete com dois valores conforme o pagamento" width="1200" height="750" loading="lazy"><b>Frete</b><span>Dois valores, que o dono troca sem mexer no código.</span></button>
+      <button type="button" class="pa-card rv" data-open="painel"><img src="assets/img/painel-agenda.webp?v=2" alt="Tela da agenda do painel: calendário do mês, próximos avisos e barra para aplicar a situação" width="1200" height="750" loading="lazy"><b>Agenda</b><span>Marca dias ou períodos como sem entrega ou fechado, com o motivo que o cliente vê.</span></button>
+      <button type="button" class="pa-card rv" style="--d:.06s" data-open="painel"><img src="assets/img/painel-disponibilidade.webp?v=2" alt="Tela de produtos: lista com busca, filtro e a situação de cada item" width="1200" height="750" loading="lazy"><b>Produtos</b><span>Marca vários itens de uma vez como pronta entrega, sob encomenda ou indisponível.</span></button>
+      <button type="button" class="pa-card rv" style="--d:.12s" data-open="painel"><img src="assets/img/painel-frete.webp?v=2" alt="Tela de frete com dois valores conforme o pagamento" width="1200" height="750" loading="lazy"><b>Frete</b><span>No Pix o entregador só vai. No cartão ou dinheiro, vai e volta. São dois valores, e o dono troca os dois.</span></button>
     </div>
     <p class="pa-try rv">Para testar, entre com usuário <b>teste</b> e senha <b>teste</b>. Mude algo e volte ao site para ver o efeito.</p>
     <h3 class="pe-sub rv">Como o site e o painel foram feitos</h3>
@@ -417,15 +417,15 @@
       <li class="rv"><span class="n">1</span><h4>Cardápio ligado ao app</h4><p>Primeiro o site ganhou uma função de leitura no banco do Poiesis, para mostrar os preços que o dono já mantinha no app.</p><small>PostgreSQL · Supabase</small></li>
       <li class="rv" style="--d:.06s"><span class="n">2</span><h4>Área fechada no banco</h4><p>Agenda, sessões e configurações ficaram em um esquema privado, que a API não expõe. Site e painel só conversam com funções.</p><small>Esquema privado · RLS</small></li>
       <li class="rv" style="--d:.12s"><span class="n">3</span><h4>Login próprio</h4><p>A senha é guardada só como hash. Cada entrada gera uma sessão com prazo, e erros seguidos bloqueiam novas tentativas.</p><small>PL/pgSQL · pgcrypto · bcrypt</small></li>
-      <li class="rv" style="--d:.18s"><span class="n">4</span><h4>Revisão de segurança</h4><p>Cada ação confere a sessão e valida o que recebeu. Na revisão, limpei os textos digitados e retirei permissões que sobravam.</p><small>Validação no servidor</small></li>
+      <li class="rv" style="--d:.18s"><span class="n">4</span><h4>Revisão de segurança</h4><p>Cada ação confere a sessão e valida o que recebeu. O painel sai sozinho após 30 minutos parado, e a página só roda o próprio código.</p><small>Validação no servidor · CSP</small></li>
       <li class="rv" style="--d:.24s"><span class="n">5</span><h4>Módulos novos</h4><p>Com a base pronta, entraram disponibilidade e frete. O site recebe agenda, itens e frete em uma chamada só.</p><small>JavaScript · REST (RPC)</small></li>
     </ol>
     <div class="pa-tools rv"><h3>Ferramentas</h3><dl>
-      <div><dt>HTML, CSS e JavaScript</dt><dd>as telas do site</dd></div>
+      <div><dt>HTML, CSS e JavaScript</dt><dd>as telas do site e do painel, sem framework</dd></div>
       <div><dt>Supabase</dt><dd>o banco e a API que ligam app, site e painel</dd></div>
       <div><dt>PostgreSQL e PL/pgSQL</dt><dd>regras, validação e permissões</dd></div>
       <div><dt>pgcrypto</dt><dd>hash da senha e das sessões</dd></div>
-      <div><dt>Cloudflare Pages</dt><dd>hospedagem do site</dd></div>
+      <div><dt>Cloudflare Pages</dt><dd>hospedagem do site e do painel</dd></div>
       <div><dt>Poiesis</dt><dd>origem dos produtos e dos preços</dd></div>
     </dl></div>
     <div class="pe-act rv"><button type="button" class="btn btn-or btn-sm" data-open="pedidos">Usar o site de pedidos</button><button type="button" class="btn btn-ghost btn-sm" data-open="painel">Abrir o painel</button><span>Loja, produtos e valores fictícios.</span></div>
@@ -609,7 +609,7 @@
   <p class="vw-foot">Repositório privado: mostro o código em entrevista.</p>
 </template>
 
-<script src="assets/js/deck.js?v=20261230d" defer></script>
-<script src="assets/js/site.js?v=20261230d" defer></script>
+<script src="assets/js/deck.js?v=20261230e" defer></script>
+<script src="assets/js/site.js?v=20261230e" defer></script>
 </body>
 </html>

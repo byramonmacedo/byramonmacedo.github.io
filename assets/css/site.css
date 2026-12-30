@@ -379,7 +379,7 @@ b,strong{font-weight:700}
 .pe-back p b{color:#fff}
 .pe-lead{max-width:62ch;margin:14px auto 0;text-align:center;font-size:18px;font-weight:500;line-height:1.5}
 .pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
-.pa-card{display:block;padding:14px 14px 24px;border-radius:26px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .3s}
+.pa-card{display:flex;flex-direction:column;justify-content:flex-start;padding:14px 14px 24px;border-radius:26px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .3s}
 .pa-card:hover{box-shadow:0 26px 50px -30px rgba(29,41,57,.45)}
 .pa-card img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
 .pa-card b{display:block;margin:18px 10px 0;font-size:21px;font-weight:700;color:var(--ink)}

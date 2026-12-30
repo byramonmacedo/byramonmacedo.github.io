@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pedidos.css?v=20261230">
+<link rel="stylesheet" href="pedidos.css?v=20261230b">
 </head>
 <body>
 <header class="top">
@@ -29,13 +29,13 @@
     <ul id="cart"></ul>
     <form id="form" novalidate>
       <label>Seu nome<input id="name" autocomplete="off" placeholder="Como podemos te chamar?"></label>
-      <label id="quando">Para quando?<select id="dia"></select></label>
       <div class="seg" role="group" aria-label="Como receber"><button type="button" class="on" data-m="retirar" aria-pressed="true">Vou retirar</button><button type="button" data-m="entrega" aria-pressed="false">Entrega</button></div>
       <div id="addr" hidden>
         <label>CEP<input id="cep" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="00000-000"></label>
         <p class="hint" id="addrOut">Exemplos: 10000-001, 10000-002 ou outro para "a combinar".</p>
       </div>
       <div class="seg pay" role="group" aria-label="Pagamento"><button type="button" class="on" data-p="Pix" aria-pressed="true">Pix</button><button type="button" data-p="Cartão" aria-pressed="false">Cartão</button><button type="button" data-p="Dinheiro" aria-pressed="false">Dinheiro</button></div>
+      <p class="hint" id="porque"></p>
       <dl><div><dt>Itens</dt><dd id="sub"></dd></div><div><dt>Entrega</dt><dd id="fee"></dd></div><div class="tot"><dt>Total</dt><dd id="tot"></dd></div></dl>
       <p class="err" id="err" role="alert"></p>
       <button class="wa" type="submit" id="send"></button>
@@ -52,7 +52,7 @@
     <div id="com" hidden></div>
   </div>
 </dialog>
-<script src="estado.js?v=20261230"></script>
-<script src="pedidos.js?v=20261230"></script>
+<script src="estado.js?v=20261230b"></script>
+<script src="pedidos.js?v=20261230b"></script>
 </body>
 </html>

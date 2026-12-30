@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pedidos.css?v=20261230">
-<link rel="stylesheet" href="painel.css?v=20261230">
+<link rel="stylesheet" href="pedidos.css?v=20261230b">
+<link rel="stylesheet" href="painel.css?v=20261230b">
 </head>
 <body class="adm">
 <section class="login" id="login">
@@ -31,41 +31,38 @@
     <div class="brand"><span class="logo" data-ic="store"></span><div><b>Sua Loja</b><small>Painel administrativo</small></div></div>
     <nav class="tabs" role="tablist" aria-label="Módulos">
       <button type="button" role="tab" id="t-agenda" aria-controls="p-agenda" data-t="agenda"><span data-ic="cal"></span>Agenda</button>
-      <button type="button" role="tab" id="t-disp" aria-controls="p-disp" data-t="disp"><span data-ic="tag"></span>Disponibilidade</button>
+      <button type="button" role="tab" id="t-disp" aria-controls="p-disp" data-t="disp"><span data-ic="tag"></span>Produtos</button>
       <button type="button" role="tab" id="t-frete" aria-controls="p-frete" data-t="frete"><span data-ic="truck"></span>Frete</button>
     </nav>
     <div class="tacts"><a class="mini" href="./">Ver o site</a><button type="button" class="mini" id="sair">Sair</button></div>
   </header>
   <main>
     <section role="tabpanel" id="p-agenda" aria-labelledby="t-agenda">
-      <div class="ph"><h1>Agenda</h1><p>Marque um ou mais dias e diga como a loja vai funcionar. O site avisa o cliente.</p></div>
+      <div class="ph"><h1>Agenda</h1><p>Toque nos dias, ou escolha um período, e use a barra de baixo para aplicar. O site avisa o cliente.</p></div>
       <div class="ag">
         <div class="box">
           <div class="mh"><button type="button" id="mPrev" aria-label="Mês anterior"><span data-ic="left"></span></button><h2 id="mTit" aria-live="polite"></h2><button type="button" id="mNext" aria-label="Próximo mês"><span data-ic="right"></span></button></div>
           <div class="wk" aria-hidden="true"><i>Dom</i><i>Seg</i><i>Ter</i><i>Qua</i><i>Qui</i><i>Sex</i><i>Sáb</i></div>
           <div class="cal" id="cal"></div>
-          <ul class="leg"><li class="n">Normal</li><li class="e">Sem entrega</li><li class="f">Fechado</li></ul>
+          <ul class="leg"><li class="n">Normal</li><li class="e">Sem entrega (só retirada)</li><li class="f">Fechado</li></ul>
+          <div class="per"><label>De<input type="date" id="perDe"></label><label>Até<input type="date" id="perAte"></label><button type="button" class="mini" id="perSel">Selecionar</button></div>
         </div>
-        <div class="side">
-          <form class="box" id="fDia">
-            <h2 id="selTit">Nenhum dia marcado</h2>
-            <div class="st3" role="group" aria-label="Situação"><button type="button" data-s="normal">Normal</button><button type="button" data-s="sem_entrega">Sem entrega</button><button type="button" data-s="fechado">Fechado</button></div>
-            <label>Motivo que o cliente vê (opcional)<input id="mot" maxlength="140" autocomplete="off" placeholder="Ex.: folga da equipe"></label>
-            <button class="add big" type="submit" id="salvaDia">Salvar</button>
-          </form>
-          <div class="box"><h2>Próximos dias marcados</h2><ul id="prox"></ul></div>
-        </div>
+        <div class="box"><h2>Próximos avisos</h2><ul id="prox"></ul></div>
       </div>
     </section>
     <section role="tabpanel" id="p-disp" aria-labelledby="t-disp" hidden>
-      <div class="ph"><h1>Disponibilidade</h1><p>O preço vem do app. Aqui o dono diz se o item está à pronta entrega, sob encomenda ou indisponível.</p></div>
-      <div id="disp" class="dl"></div>
+      <div class="ph"><h1>Disponibilidade dos produtos</h1><p>Marque um ou mais produtos e escolha a situação na barra de baixo. O preço vem do app.</p></div>
+      <div class="box pr">
+        <div class="ptop"><input id="buscaProd" type="search" placeholder="Buscar produto" aria-label="Buscar produto" autocomplete="off"><div class="fil" id="fil" role="group" aria-label="Filtrar por situação"><button type="button" data-f="" class="on" aria-pressed="true">Todos</button><button type="button" data-f="pronta_entrega" aria-pressed="false">Pronta entrega</button><button type="button" data-f="sob_encomenda" aria-pressed="false">Sob encomenda</button><button type="button" data-f="indisponivel" aria-pressed="false">Indisponível</button></div></div>
+        <div id="disp"></div>
+      </div>
     </section>
     <section role="tabpanel" id="p-frete" aria-labelledby="t-frete" hidden>
       <div class="ph"><h1>Frete</h1><p>O valor muda conforme o pagamento. O site passa a usar o valor novo no próximo pedido.</p></div>
       <form class="box fr" id="fFrete" novalidate>
-        <label>Pagamento por Pix<span class="mon"><i>R$</i><input id="fPix" inputmode="decimal" autocomplete="off"></span></label>
-        <label>Cartão ou dinheiro na entrega<span class="mon"><i>R$</i><input id="fVolta" inputmode="decimal" autocomplete="off"></span></label>
+        <label>Pix (pago antes, o entregador só vai)<span class="mon"><i>R$</i><input id="fPix" inputmode="decimal" autocomplete="off"></span></label>
+        <label>Cartão ou dinheiro (o entregador vai e volta)<span class="mon"><i>R$</i><input id="fVolta" inputmode="decimal" autocomplete="off"></span></label>
+        <p class="fex" id="fEx"></p>
         <p class="err" id="fErr" role="alert"></p>
         <button class="add big" type="submit">Salvar frete</button>
       </form>
@@ -73,8 +70,11 @@
     <p class="foot">Versão recriada para o portfólio. Loja, itens, datas e valores são fictícios e ficam só neste navegador. <button type="button" id="zera">Voltar ao exemplo inicial</button></p>
   </main>
 </div>
+<form class="acao" id="acao" aria-label="Aplicar aos selecionados" hidden>
+  <div class="in"><p id="selTit" aria-live="polite"></p><div class="st3" id="seg" role="group" aria-label="Situação"></div><input id="mot" maxlength="140" autocomplete="off" placeholder="Motivo (aparece para o cliente)" aria-label="Motivo"><div class="abt"><button type="button" class="mini" id="limpa">Cancelar</button><button class="add big" type="submit">Aplicar</button></div></div>
+</form>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="estado.js?v=20261230"></script>
-<script src="painel.js?v=20261230"></script>
+<script src="estado.js?v=20261230b"></script>
+<script src="painel.js?v=20261230b"></script>
 </body>
 </html>
