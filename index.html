@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/ramon.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/site.css?v=20261230p">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231a">
 <script>
 /* Menos movimento: vale o pedido do sistema. No Android a economia de bateria liga esse pedido sozinha, então lá só vale a escolha feita no rodapé. */
 (function (d) {
   var e; try { e = localStorage.getItem('calmo'); } catch (_) {}
   d.classList.add('js');
   if (e === '1' || (e !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent))) {
-    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261230p">');
+    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261231a">');
   }
 })(document.documentElement);
 </script>
@@ -64,6 +64,7 @@
   <symbol id="m-msg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></g></symbol>
   <symbol id="m-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14h8" /> <path d="M16 4h2a2 2 0 0 1 2 2v2.37" /> <path d="m17 17 3-3-3-3" /> <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" /> <rect x="8" y="2" width="8" height="4" rx="1" /></g></symbol>
   <symbol id="m-com" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></g></symbol>
+  <symbol id="m-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></g></symbol>
   <symbol id="m-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></g></symbol>
   <symbol id="m-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></g></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -487,7 +488,7 @@
     <div class="po-copy">
       <div class="po-brand rv"><img src="assets/img/poiesis-mark.png" alt="" width="44" height="44"><span class="kicker">Produto próprio · Flutter e Supabase</span></div>
       <h2 class="h2 rv" style="--d:.06s">Poiesis: a gestão do pequeno negócio <em>no celular</em></h2>
-      <p class="po-lead rv" style="--d:.12s">Começou como registro de vendas e virou gestão completa: comandas, fiado, estoque, agenda sincronizada com o Google Agenda, fluxo de caixa e capital de giro no modelo do Sebrae. Funciona sem internet e sincroniza quando há rede.</p>
+      <p class="po-lead rv" style="--d:.12s">Começou como registro de vendas e virou gestão completa: comandas que saem sozinhas na impressora, fiado, estoque, agenda sincronizada com o Google Agenda, fluxo de caixa e capital de giro no modelo do Sebrae. Funciona sem internet e sincroniza quando há rede.</p>
       <ul class="po-list rv" style="--d:.18s">
         <li><b>Problema:</b> vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta, e sem saber quanto dinheiro estava parado no estoque.</li>
         <li><b>Solução:</b> app que grava no aparelho e sincroniza com o Supabase, com permissões por pessoa e regras de acesso no PostgreSQL.</li>
@@ -495,7 +496,7 @@
       </ul>
       <div class="po-actions rv" style="--d:.24s">
         <button type="button" class="btn btn-or btn-sm" data-open="poiesis"><svg aria-hidden="true"><use href="#i-play"/></svg>Ver o tour em vídeo</button>
-        <a class="btn btn-ghost btn-sm" href="#pedidos">Ver a ligação com o site</a>
+        <a class="btn btn-ghost btn-sm" href="#comanda">Ver a impressão automática</a>
         <span>Telas redesenhadas com loja e valores de exemplo.</span>
       </div>
     </div>
@@ -505,12 +506,46 @@
       <button type="button" class="ph ph-3" data-zoom-po="2"><img src="assets/img/poiesis-caixa.webp" width="544" height="1120" alt="Capital de giro calculado pelo Poiesis no modelo do Sebrae (dados de exemplo)" loading="lazy"></button>
     </div>
   </div>
+  <div class="wrap im-sec" id="comanda">
+    <div class="pe-head">
+      <span class="kicker rv">Função do Poiesis · impressão automática</span>
+      <h2 class="h2 rv" style="--d:.06s">O cliente pede no site, <em>a comanda sai na impressora</em></h2>
+      <p class="rv" style="--d:.12s">Ninguém copia, digita ou aperta imprimir. Teste: monte o pedido e envie.</p>
+    </div>
+    <div class="lk im rv" id="im" style="--d:.16s">
+      <div class="lk-site" role="group" aria-label="Site do cliente, demonstração">
+        <div class="lk-win" aria-hidden="true"><i></i><i></i><i></i><span>cardápio digital</span></div>
+        <div class="lk-sh"><b>Seu pedido</b><span>Marina · entrega · Pix</span></div>
+        <ul class="lk-list" id="imList">
+          <li data-i="0"><div><b>Coxinha</b><span></span></div><div class="lk-st"><button type="button" data-d="-1" aria-label="Tirar um: Coxinha"><svg aria-hidden="true"><use href="#m-minus"/></svg></button><output></output><button type="button" data-d="1" aria-label="Mais um: Coxinha"><svg aria-hidden="true"><use href="#m-plus"/></svg></button></div></li>
+          <li data-i="1"><div><b>Esfiha de carne</b><span></span></div><div class="lk-st"><button type="button" data-d="-1" aria-label="Tirar um: Esfiha de carne"><svg aria-hidden="true"><use href="#m-minus"/></svg></button><output></output><button type="button" data-d="1" aria-label="Mais um: Esfiha de carne"><svg aria-hidden="true"><use href="#m-plus"/></svg></button></div></li>
+          <li data-i="2"><div><b>Suco natural</b><span></span></div><div class="lk-st"><button type="button" data-d="-1" aria-label="Tirar um: Suco natural"><svg aria-hidden="true"><use href="#m-minus"/></svg></button><output></output><button type="button" data-d="1" aria-label="Mais um: Suco natural"><svg aria-hidden="true"><use href="#m-plus"/></svg></button></div></li>
+        </ul>
+        <p class="im-tot"><span>Total com frete</span><b id="imTot"></b></p>
+        <button type="button" class="btn lk-save" id="imSend">Enviar pedido</button>
+      </div>
+      <div class="lk-path"><ol id="imPath"><li><span class="lk-ic"><svg aria-hidden="true"><use href="#m-web"/></svg></span><div><b>Site</b><span>o cliente envia o pedido</span></div></li><li><span class="lk-ic"><svg aria-hidden="true"><use href="#m-db"/></svg></span><div><b>Banco</b><span>confere e põe na fila</span></div></li><li><span class="lk-ic"><svg aria-hidden="true"><use href="#m-phone"/></svg></span><div><b>Poiesis</b><span>busca e abre a comanda</span></div></li><li><span class="lk-ic"><svg aria-hidden="true"><use href="#m-print"/></svg></span><div><b>Impressora</b><span>recebe por Bluetooth</span></div></li></ol><p class="im-msg" id="imMsg" role="status" aria-live="polite">Pronto para receber pedidos.</p><button type="button" class="btn btn-ghost btn-sm" id="imRe" hidden>Imprimir a comanda</button></div>
+      <div class="im-out" role="group" aria-label="Impressora térmica, demonstração">
+        <div class="im-win"><div class="recibo" id="imPaper"></div></div>
+        <div class="im-prn"><i class="im-slot" aria-hidden="true"></i><div class="im-face"><div><b>Impressora térmica</b><span>Bluetooth · 58 mm</span></div><label class="sw"><input type="checkbox" id="imOn" checked aria-label="Impressora ligada"><i></i><span>Ligada</span></label></div></div>
+      </div>
+    </div>
+    <h3 class="pe-sub rv">Do pedido ao papel, passo a passo</h3>
+    <ol class="pe-steps">
+      <li class="rv" style="--d:0.00s"><span class="n">1</span><h4>O cliente envia o pedido</h4><p>O WhatsApp abre com a mensagem pronta e, no mesmo toque, o site manda o pedido para o banco do Poiesis.</p><small>JavaScript · REST (RPC)</small></li>
+      <li class="rv" style="--d:0.06s"><span class="n">2</span><h4>O banco confere e põe na fila</h4><p>Uma função valida o formato, limita envios seguidos e recusa pedido para dia fechado. O mesmo pedido enviado de novo não entra duas vezes.</p><small>PostgreSQL · PL/pgSQL · RLS</small></li>
+      <li class="rv" style="--d:0.12s"><span class="n">3</span><h4>O app busca sozinho</h4><p>A cada 15 segundos, com o app fechado e a tela apagada. Cada pedido é pego por um celular só, e o serviço volta quando o aparelho reinicia.</p><small>Android · Kotlin · Supabase</small></li>
+      <li class="rv" style="--d:0.18s"><span class="n">4</span><h4>A comanda abre pronta</h4><p>O app reconhece os produtos do catálogo e preenche cliente, itens, entrega e pagamento. Pedido agendado já entra com a data de entrega.</p><small>Flutter · Dart</small></li>
+      <li class="rv" style="--d:0.24s"><span class="n">5</span><h4>A impressora imprime</h4><p>Papel de 58 ou 80 mm, quantidades grandes e QR Code do Pix. Se a impressão falhar, a comanda fica aberta e o celular avisa.</p><small>Bluetooth · ESC/POS</small></li>
+    </ol>
+    <p class="im-nota rv">Modelo recriado para o portfólio. Loja, cliente, valores e QR Code são fictícios. <a href="#pedidos">Ver o site de pedidos</a></p>
+  </div>
   <div class="wrap po-tools">
     <h3 class="pe-sub rv">Ferramentas usadas</h3>
     <div class="pf-tools">
-      <article class="pf-g rv" style="--d:0.00s"><h4>Aplicativo</h4><ul><li><b>Flutter</b><span>telas do app Android</span></li><li><b>Dart</b><span>linguagem do app</span></li><li><b>Riverpod</b><span>estado das telas</span></li><li><b>go_router</b><span>navegação entre as telas</span></li><li><b>Android Keystore</b><span>guarda a chave do banco e o PIN</span></li><li><b>Biometria</b><span>destrava o app com digital ou rosto</span></li></ul></article>
+      <article class="pf-g rv" style="--d:0.00s"><h4>Aplicativo</h4><ul><li><b>Flutter</b><span>telas do app Android</span></li><li><b>Dart</b><span>linguagem do app</span></li><li><b>Riverpod</b><span>estado das telas</span></li><li><b>go_router</b><span>navegação entre as telas</span></li><li><b>Android Keystore</b><span>guarda a chave do banco e o PIN</span></li><li><b>Biometria</b><span>destrava o app com digital ou rosto</span></li><li><b>Kotlin</b><span>impressora e serviço com o app fechado</span></li></ul></article>
       <article class="pf-g rv" style="--d:0.05s"><h4>Dados</h4><ul><li><b>Drift e SQLite</b><span>banco no aparelho, funciona sem internet</span></li><li><b>SQLCipher</b><span>criptografia do banco local</span></li><li><b>Supabase</b><span>contas e sincronização</span></li><li><b>PostgreSQL</b><span>regras de acesso por pessoa (RLS)</span></li></ul></article>
-      <article class="pf-g rv" style="--d:0.10s"><h4>Recursos</h4><ul><li><b>Google Agenda</b><span>compromissos sincronizados</span></li><li><b>Login do Google</b><span>entrada com a conta do celular</span></li><li><b>PDF</b><span>comanda para compartilhar</span></li><li><b>QR Code</b><span>cobrança por Pix</span></li></ul></article>
+      <article class="pf-g rv" style="--d:0.10s"><h4>Recursos</h4><ul><li><b>Google Agenda</b><span>compromissos sincronizados</span></li><li><b>Login do Google</b><span>entrada com a conta do celular</span></li><li><b>PDF</b><span>comanda para compartilhar</span></li><li><b>Bluetooth e ESC/POS</b><span>comanda na impressora térmica</span></li><li><b>QR Code</b><span>cobrança por Pix</span></li></ul></article>
       <article class="pf-g rv" style="--d:0.15s"><h4>Projeto e publicação</h4><ul><li><b>Figma</b><span>telas e identidade visual</span></li><li><b>GitHub Actions</b><span>testes e APK a cada versão</span></li><li><b>GitHub</b><span>histórico do código e versões</span></li></ul></article>
     </div>
   </div>
@@ -555,14 +590,15 @@
     </ol>
     <div class="pe-back rv">
       <h3>E o pedido faz o caminho de volta</h3>
-      <ol><li><svg aria-hidden="true"><use href="#m-msg"/></svg><p><b>Pedido no WhatsApp.</b> O site monta a mensagem com itens, entrega, pagamento e um código.</p></li><li><svg aria-hidden="true"><use href="#m-copy"/></svg><p><b>Copiar e colar no app.</b> O Poiesis lê a mensagem e reconhece os produtos do catálogo.</p></li><li><svg aria-hidden="true"><use href="#m-com"/></svg><p><b>Comanda pronta.</b> Mantém o preço que o cliente viu, avisa se algo não bate e não importa o mesmo código sem perguntar.</p></li></ol>
+      <ol><li><svg aria-hidden="true"><use href="#m-msg"/></svg><p><b>Pedido enviado.</b> O WhatsApp abre com a mensagem pronta e o pedido segue também para o banco do Poiesis.</p></li><li><svg aria-hidden="true"><use href="#m-com"/></svg><p><b>Comanda aberta sozinha.</b> O app busca o pedido, reconhece os produtos e mantém o preço que o cliente viu.</p></li><li><svg aria-hidden="true"><use href="#m-print"/></svg><p><b>Impressa na hora.</b> Sai na impressora térmica da loja. Se precisar, colar a mensagem no app continua funcionando.</p></li></ol>
+      <a class="btn btn-or btn-sm" href="#comanda">Ver a comanda saindo</a>
     </div>
     <h3 class="pe-sub rv" id="loja">O site que o cliente usa</h3>
     <p class="pe-lead rv">O cliente abre o cardápio, monta o pedido e envia pelo WhatsApp, sem criar conta e sem instalar nada.</p>
     <div class="pa-grid">
       <button type="button" class="pa-card rv" style="--d:0.00s" data-open="pedidos"><img src="assets/img/loja-cardapio.webp" alt="Tela do cardápio: categorias, busca, produtos com preço e o pedido ao lado" width="1200" height="750" loading="lazy"><b>Cardápio</b><span>Categorias, busca e preços que vêm direto do app da loja.</span></button>
       <button type="button" class="pa-card rv" style="--d:0.06s" data-open="pedidos"><img src="assets/img/loja-pedido.webp" alt="Tela do pedido: itens, entrega por CEP, pagamento, frete e total" width="1200" height="750" loading="lazy"><b>Montagem do pedido</b><span>O cliente escolhe os itens, a entrega e o pagamento. O frete e o total se ajustam na hora.</span></button>
-      <button type="button" class="pa-card rv" style="--d:0.12s" data-open="pedidos"><img src="assets/img/loja-envio.webp" alt="Mensagem do pedido pronta para o WhatsApp, com itens, entrega, pagamento e total" width="1200" height="750" loading="lazy"><b>Envio no WhatsApp</b><span>A mensagem sai pronta, com um código. No app do dono ela vira comanda.</span></button>
+      <button type="button" class="pa-card rv" style="--d:0.12s" data-open="pedidos"><img src="assets/img/loja-envio.webp?v=2" alt="Pedido enviado: mensagem do WhatsApp ao lado da comanda impressa" width="1200" height="750" loading="lazy"><b>Envio no WhatsApp</b><span>A mensagem sai pronta, com um código. No app do dono a comanda abre e sai impressa.</span></button>
     </div>
     <p class="pa-try rv"><button type="button" class="btn btn-or btn-sm" data-open="pedidos">Fazer um pedido de teste</button></p>
     <h3 class="pe-sub rv" id="painel">O painel do dono</h3>
@@ -760,8 +796,8 @@
   <p class="vw-cap">Tour pelas telas: nova venda sem internet, sincronização, agenda e capital de giro. Telas redesenhadas com loja e valores de exemplo.</p>
   <div class="psr">
     <div><h3>Problema</h3><ul><li>Vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta.</li><li>Sem saber quanto dinheiro estava parado no estoque nem quanto era preciso para girar o mês.</li><li>Era preciso vender mesmo sem sinal de internet.</li></ul></div>
-    <div><h3>Solução</h3><ul><li>App Flutter que grava no aparelho e sincroniza com o Supabase quando há rede.</li><li>Agenda de encomendas e serviços ligada ao Google Agenda, com aviso antes do horário.</li><li>Fluxo de caixa e capital de giro calculados pela planilha do Sebrae.</li><li>Permissões por pessoa: o dono vê tudo; cada funcionário, só o que foi liberado.</li></ul></div>
-    <div><h3>Resultado</h3><ul><li><b>163</b> arquivos Dart no app e <b>58</b> arquivos de teste.</li><li>Regras de acesso testadas no PostgreSQL antes de cada APK.</li><li>APK publicado na release sem passo manual (GitHub Actions).</li></ul></div>
+    <div><h3>Solução</h3><ul><li>App Flutter que grava no aparelho e sincroniza com o Supabase quando há rede.</li><li>Agenda de encomendas e serviços ligada ao Google Agenda, com aviso antes do horário.</li><li>Pedido feito no site vira comanda e sai na impressora térmica, mesmo com o app fechado.</li><li>Fluxo de caixa e capital de giro calculados pela planilha do Sebrae.</li><li>Permissões por pessoa: o dono vê tudo; cada funcionário, só o que foi liberado.</li></ul></div>
+    <div><h3>Resultado</h3><ul><li><b>163</b> arquivos Dart no app e <b>58</b> arquivos de teste.</li><li>Regras de acesso testadas no PostgreSQL antes de cada APK.</li><li>Pedido do site impresso sem copiar nem digitar.</li><li>APK publicado na release sem passo manual (GitHub Actions).</li></ul></div>
   </div>
   <div class="vw-gal phones" data-gal="poiesis"></div>
   <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
@@ -775,15 +811,15 @@
   <div class="vw-actions"><a class="btn btn-ghost btn-xs" href="demos/pedidos/" target="_blank" rel="noopener">Abrir em tela cheia <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
   <div class="psr">
     <div><h3>Problema</h3><ul><li>O preço mudava no app de gestão e precisava mudar também no site.</li><li>Folga, falta de item e frete mudam no dia a dia e não podem depender de mexer no código.</li><li>Pedido solto no WhatsApp precisa ser digitado de novo na comanda.</li></ul></div>
-    <div><h3>Solução</h3><ul><li>Site leve, com busca, categorias, combos, retirada ou entrega, frete e forma de pagamento.</li><li>Preços e itens ativos lidos do Poiesis por uma função de leitura no PostgreSQL.</li><li>Painel com senha para agenda, disponibilidade e frete, com as regras no banco.</li><li>Mensagem do pedido em formato que o app reconhece.</li></ul></div>
-    <div><h3>Resultado</h3><ul><li>O preço é trocado em um lugar só.</li><li>O dono fecha um dia, muda o frete ou marca um item sem pedir ajuda.</li><li>O pedido vira comanda ao colar a mensagem no app.</li></ul></div>
+    <div><h3>Solução</h3><ul><li>Site leve, com busca, categorias, combos, retirada ou entrega, frete e forma de pagamento.</li><li>Preços e itens ativos lidos do Poiesis por uma função de leitura no PostgreSQL.</li><li>Painel com senha para agenda, disponibilidade e frete, com as regras no banco.</li><li>Pedido enviado ao WhatsApp e, no mesmo toque, ao Poiesis, que abre e imprime a comanda.</li></ul></div>
+    <div><h3>Resultado</h3><ul><li>O preço é trocado em um lugar só.</li><li>O dono fecha um dia, muda o frete ou marca um item sem pedir ajuda.</li><li>O pedido vira comanda impressa sem copiar nem digitar.</li></ul></div>
   </div>
   <ul class="tags"><li>JavaScript</li><li>HTML e CSS</li><li>Supabase</li><li>PostgreSQL</li><li>PL/pgSQL</li><li>Cloudflare Pages</li></ul>
   <p class="vw-foot">Repositório privado.</p>
 </template>
 
-<script src="assets/js/deck.js?v=20261230p" defer></script>
-<script src="assets/js/site.js?v=20261230p" defer></script>
-<script src="assets/js/toque.js?v=20261230p" defer></script>
+<script src="assets/js/deck.js?v=20261231a" defer></script>
+<script src="assets/js/site.js?v=20261231a" defer></script>
+<script src="assets/js/toque.js?v=20261231a" defer></script>
 </body>
 </html>

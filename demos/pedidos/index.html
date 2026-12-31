@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pedidos.css?v=20261230k">
+<link rel="stylesheet" href="pedidos.css?v=20261231a">
 </head>
 <body>
 <header class="top">
@@ -45,14 +45,16 @@
 <button type="button" class="fab" id="fab" hidden></button>
 <dialog id="msg" aria-labelledby="msgT">
   <div class="mbox">
-    <h2 id="msgT">Mensagem pronta para o WhatsApp</h2>
-    <p class="hint">No site real, este botão abre a conversa com a loja já preenchida. Aqui nada é enviado.</p>
-    <pre id="txt"></pre>
-    <div class="macts"><button type="button" class="wa" id="toApp">Ver a comanda no app</button><button type="button" class="ghost" id="close">Voltar</button></div>
-    <div id="com" hidden></div>
+    <h2 id="msgT">Pedido enviado</h2>
+    <p class="hint">No site real, o WhatsApp abre com esta mensagem e, no mesmo toque, o pedido vai para o app da loja. Aqui nada é enviado.</p>
+    <div class="mcols">
+      <pre id="txt"></pre>
+      <div class="imp"><p class="imst" id="imst" role="status"></p><div class="impw"><div id="com" hidden></div></div></div>
+    </div>
+    <div class="macts"><button type="button" class="ghost" id="close">Voltar ao cardápio</button></div>
   </div>
 </dialog>
 <script src="estado.js?v=20261230b"></script>
-<script src="pedidos.js?v=20261230k"></script>
+<script src="pedidos.js?v=20261231a"></script>
 </body>
 </html>

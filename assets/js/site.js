@@ -170,12 +170,12 @@
     },
     {
       key: 'poiesis', name: 'Poiesis · app para pequenos negócios', tags: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
-      desc: '<b>Problema:</b> vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta. <b>Solução:</b> app que funciona sem internet, sincroniza com o Supabase e calcula fluxo de caixa e capital de giro pela planilha do Sebrae. <b>Resultado:</b> regras de acesso testadas antes de cada APK, publicado sem passo manual.',
+      desc: '<b>Problema:</b> vendas, fiado e encomendas anotados em caderno ou planilha, com erro de conta. <b>Solução:</b> app que funciona sem internet, sincroniza com o Supabase e calcula fluxo de caixa e capital de giro pela planilha do Sebrae. O pedido feito no site sai sozinho na impressora térmica. <b>Resultado:</b> regras de acesso testadas antes de cada APK, publicado sem passo manual.',
       note: 'Vídeo: telas redesenhadas com loja e valores de exemplo.',
     },
     {
       key: 'pedidos', name: 'Site de pedidos · ligado ao Poiesis', tags: ['JavaScript', 'Supabase', 'PostgreSQL', 'API'],
-      desc: '<b>Problema:</b> trocar o preço no app de gestão e de novo no site. <b>Solução:</b> cardápio digital que lê preços e itens ativos do Poiesis e monta o pedido para o WhatsApp, com painel para agenda, disponibilidade e frete. <b>Resultado:</b> o preço muda em um lugar só, e o dono cuida da rotina sem pedir ajuda.',
+      desc: '<b>Problema:</b> trocar o preço no app de gestão e de novo no site. <b>Solução:</b> cardápio digital que lê preços e itens ativos do Poiesis e envia o pedido ao WhatsApp e ao app, onde a comanda sai impressa, com painel para agenda, disponibilidade e frete. <b>Resultado:</b> o preço muda em um lugar só, e o dono cuida da rotina sem pedir ajuda.',
       note: 'Clique e use. Painel: usuário teste, senha teste. Loja e valores fictícios.',
     },
   ];
@@ -492,7 +492,7 @@
 
   /* ---------- app → site: demonstração do preço ---------- */
   const lk = $('#lk'), lkMsg = $('#lkMsg'), lkNodes = $$('#lkPath li'), lkNet = $('#lkNet');
-  const lkApp = $$('.lk-list li'), lkSite = $$('.lk-menu li');
+  const lkApp = $$('.lk-list li', lk), lkSite = $$('.lk-menu li', lk);
   const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const LK = { app: [[750, true], [1000, true], [1200, true]], site: [[750, true], [1000, true], [1200, true]], run: 0, queued: false, touched: false };
   const lkPause = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
@@ -537,7 +537,7 @@
   });
   $('#lkSave').addEventListener('click', () => {
     LK.touched = true; lkSync();
-    if (innerWidth <= 900) scrollTo({ top: $('.lk-path').getBoundingClientRect().top + scrollY - 88, behavior: RM ? 'auto' : 'smooth' }); // mostra o preço chegando ao site
+    if (innerWidth <= 900) scrollTo({ top: $('.lk-path', lk).getBoundingClientRect().top + scrollY - 88, behavior: RM ? 'auto' : 'smooth' }); // mostra o preço chegando ao site
   });
   lkNet.addEventListener('change', () => { LK.touched = true; if (lkNet.checked && LK.queued) lkSync(); });
   lkRender();
@@ -553,6 +553,78 @@
     if (!LK.touched) lkSync();
   }), { threshold: innerWidth <= 900 ? .25 : .6 });
   lkIO.observe(lk);
+
+  /* ---------- pedido do site → comanda impressa: demonstração ---------- */
+  const im = $('#im'), imMsg = $('#imMsg'), imNodes = $$('#imPath li'), imOn = $('#imOn'), imRe = $('#imRe'), imPaper = $('#imPaper'), imSend = $('#imSend');
+  const IM = { itens: [['Coxinha', 750, 2], ['Esfiha de carne', 600, 1], ['Suco natural', 1000, 2]], frete: 500, num: 128, cod: 'A7K2', run: 0, fila: null, tocou: false };
+  const imTotal = l => l.reduce((t, x) => t + x[1] * x[2], IM.frete);
+  function imPedido() {
+    $$('#imList li').forEach((li, i) => {
+      const [, c, n] = IM.itens[i];
+      $('output', li).textContent = n; $('div span', li).textContent = brl(c); $('button', li).disabled = !n;
+    });
+    const vazio = !IM.itens.some(x => x[2]);
+    $('#imTot').textContent = vazio ? brl(0) : brl(imTotal(IM.itens));
+    imSend.disabled = vazio;
+  }
+  function imRecibo(p) {
+    const agora = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' às');
+    imPaper.innerHTML = `<p class="rc-faixa">PEDIDO DO SITE</p><p class="rc-loja">Sua Loja</p><hr><p class="rc-num">Comanda #${p.num}</p><p class="rc-c">${agora}</p><p class="rc-c">Cliente</p><p class="rc-cli">Marina</p><hr>`
+      + p.itens.map(([n, c, q]) => `<div class="rc-it"><b>${q}x</b><div><strong>${n}</strong><span><i>${q > 1 ? brl(c) + ' cada' : ''}</i>${brl(c * q)}</span></div></div>`).join('')
+      + `<div class="rc-kv"><span>Frete</span><span>${brl(IM.frete)}</span></div><hr><div class="rc-kv rc-tot"><span>TOTAL</span><span>${brl(imTotal(p.itens))}</span></div><hr><p>Entrega: Rua das Acácias, Centro</p><p>Pagamento: Pix</p><p>Pedido do site ${p.cod}</p><hr><p class="rc-cli">Pague com Pix</p><img src="assets/img/qr-exemplo.svg" alt="QR Code de exemplo, sem cobrança" width="112" height="112">`;
+  }
+  function imStep(n, msg) {
+    imNodes.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n); });
+    imMsg.textContent = msg;
+  }
+  async function imImprime(p, ok) {
+    IM.fila = null; imRe.hidden = true;
+    imStep(3, `Imprimindo a comanda #${p.num}.`);
+    imRecibo(p);
+    imPaper.classList.remove('sai'); void imPaper.offsetWidth; imPaper.classList.add('sai');
+    if (IM.tocou && innerWidth <= 900) $('.im-out').scrollIntoView({ block: 'end', behavior: RM ? 'auto' : 'smooth' }); // no celular a impressora fica abaixo
+    await lkPause(2700); if (!ok()) return;
+    imStep(4, `Comanda #${p.num} impressa. Ninguém precisou digitar.`);
+  }
+  async function imEnvia() {
+    const id = ++IM.run, ok = () => id === IM.run;
+    const p = { num: IM.num++, cod: IM.cod, itens: IM.itens.filter(x => x[2]).map(x => [...x]) };
+    IM.cod = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random() * 32 | 0]).join('');
+    IM.fila = null; imRe.hidden = true; imPaper.classList.remove('sai');
+    imStep(0, 'Pedido enviado. O WhatsApp abre com a mesma mensagem.');
+    await lkPause(1100); if (!ok()) return;
+    imStep(1, 'O banco conferiu o pedido e colocou na fila.');
+    await lkPause(1100); if (!ok()) return;
+    imStep(2, `O app buscou o pedido e abriu a comanda #${p.num}.`);
+    await lkPause(1100); if (!ok()) return;
+    if (!imOn.checked) { IM.fila = p; imStep(2, `A comanda #${p.num} está aberta no app, mas a impressora está desligada. O celular avisa.`); return; }
+    await imImprime(p, ok);
+  }
+  $$('#imList li').forEach((li, i) => $$('button', li).forEach(b => b.addEventListener('click', () => { IM.tocou = true; IM.itens[i][2] = clamp(IM.itens[i][2] + +b.dataset.d, 0, 20); imPedido(); })));
+  imSend.addEventListener('click', () => {
+    IM.tocou = true; imEnvia();
+    if (innerWidth <= 900) scrollTo({ top: $('.lk-path', im).getBoundingClientRect().top + scrollY - 88, behavior: RM ? 'auto' : 'smooth' });
+  });
+  imOn.addEventListener('change', () => {
+    IM.tocou = true;
+    imOn.parentElement.lastElementChild.textContent = imOn.checked ? 'Ligada' : 'Desligada';
+    if (!IM.fila) return;
+    imRe.hidden = !imOn.checked;
+    if (imOn.checked) imMsg.textContent = `Impressora ligada. A comanda #${IM.fila.num} pode ser impressa pelo app.`;
+  });
+  imRe.addEventListener('click', () => { const id = ++IM.run; if (IM.fila) imImprime(IM.fila, () => id === IM.run); });
+  imPedido();
+  imRecibo({ num: IM.num, cod: IM.cod, itens: IM.itens });
+  if (RM) imEnvia(); // sem animação: já mostra a comanda impressa
+  else { // imprime um pedido sozinha na primeira vez que aparece
+    const imIO = new IntersectionObserver(es => es.forEach(async e => {
+      if (!e.isIntersecting) return;
+      imIO.disconnect();
+      await lkPause(900);
+      if (!IM.tocou) imEnvia();
+    }), { threshold: innerWidth <= 900 ? .25 : .5 });
+    imIO.observe(im);
+  }
 
   /* ---------- automações ---------- */
   const AUTO = [
@@ -575,7 +647,7 @@
     ['zo', 'Otimização em produção', 'Leituras em lote acabaram com os erros de chave duplicada (de 8 por minuto para zero) e cortaram 75% das requisições no pico.', 'Correção única'],
     ['po', 'Sincronização entre aparelho e nuvem', 'Envio e baixa automáticos, com detecção de conflito e fila de pendências quando falta rede.', 'A cada 2 min e em tempo real'],
     ['po', 'Preço do app no site de pedidos', 'O site lê do Poiesis os preços e os itens ativos por uma função de leitura; trocou no app, muda no cardápio e no carrinho.', 'Ao abrir ou voltar ao site'],
-    ['po', 'Pedido do site vira comanda', 'O app lê a mensagem do WhatsApp, reconhece os produtos do catálogo e monta a comanda, com aviso se algo não bate.', 'A cada pedido'],
+    ['po', 'Pedido do site sai impresso', 'O app busca o pedido, reconhece os produtos do catálogo, abre a comanda e imprime na térmica, mesmo com o app fechado.', 'A cada 15 segundos'],
     ['po', 'Agenda no calendário do celular', 'Encomendas e serviços vão para o Google Agenda, com aviso antes do horário.', 'A cada agendamento'],
     ['po', 'Testes e build a cada mudança', 'Testes de acesso em PostgreSQL, análise, testes Dart e geração dos APKs e do AAB no GitHub Actions.', 'A cada push'],
     ['po', 'Publicação do APK', 'A versão nova vai para a release "APK mais recente" sem passo manual.', 'A cada merge'],
