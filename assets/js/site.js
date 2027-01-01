@@ -659,6 +659,7 @@
   $$('[data-nous]').forEach(b => b.addEventListener('click', () => openLB(GAL.nous, +b.dataset.nous, b)));
   nxMsgs.innerHTML = `<div class="nx-m eu">${NX.casos[0].p}</div>` + nxResp(NX.casos[0]);
   nxStep(4, NX.casos[0].passos[3]); nxB[0].classList.add('on');
+  if (RM) $$('.nx-av img').forEach(i => { i.src = i.dataset.parada; }); // sem animação: o logo fica parado
   if (!RM) { // refaz o caminho sozinha na primeira vez que aparece
     const nxIO = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;

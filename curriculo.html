@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/site.css?v=20270101b">
 <script>
 /* Menos movimento: vale o pedido do sistema. No Android a economia de bateria liga esse pedido sozinha, então lá só vale a escolha feita no rodapé. */
 (function (d) {
   var e; try { e = localStorage.getItem('calmo'); } catch (_) {}
   d.classList.add('js');
   if (e === '1' || (e !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent))) {
-    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20270101a">');
+    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20270101b">');
   }
 })(document.documentElement);
 </script>
@@ -353,7 +353,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/cv.js?v=20270101a" defer></script>
-<script src="assets/js/toque.js?v=20270101a" defer></script>
+<script src="assets/js/cv.js?v=20270101b" defer></script>
+<script src="assets/js/toque.js?v=20270101b" defer></script>
 </body>
 </html>
