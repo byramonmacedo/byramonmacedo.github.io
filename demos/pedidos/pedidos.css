@@ -1,5 +1,8 @@
 :root{--red:#d3261f;--red-d:#b01c16;--bg:#fbf6ee;--ink:#2b1b14;--mut:#7a6a5f;--line:#ecdfd0;--gr:#128c4a}
 *{box-sizing:border-box;margin:0;padding:0}
+/* sem cursor de digitação sobre textos; só nos campos de preencher */
+html{caret-color:transparent}
+input,textarea{caret-color:auto}
 body{font:500 15px/1.45 Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid #f5b433;outline-offset:2px}

@@ -5,6 +5,9 @@
   --side:232px; --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box}
+/* sem cursor de digitação sobre textos; só nos campos de preencher */
+html{caret-color:transparent}
+input,textarea{caret-color:auto}
 html,body{height:100%}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow:hidden}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
