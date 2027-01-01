@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261231a">
+<link rel="stylesheet" href="assets/css/site.css?v=20270101a">
 <script>
 /* Menos movimento: vale o pedido do sistema. No Android a economia de bateria liga esse pedido sozinha, então lá só vale a escolha feita no rodapé. */
 (function (d) {
   var e; try { e = localStorage.getItem('calmo'); } catch (_) {}
   d.classList.add('js');
   if (e === '1' || (e !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches && !/Android/i.test(navigator.userAgent))) {
-    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20261231a">');
+    d.classList.add('calmo'); document.write('<link rel="stylesheet" href="assets/css/calmo.css?v=20270101a">');
   }
 })(document.documentElement);
 </script>
@@ -74,7 +74,7 @@
   <div class="menu" id="menu" hidden>
     <div class="mn-g"><a href="index.html#inicio">Início</a><a href="index.html#servicos">O que eu faço</a><a href="index.html#sobre">Experiência</a><a href="curriculo.html" aria-current="page">Currículo</a><a href="index.html#automacoes">Automações</a><a href="index.html#formacao">Formação</a></div>
     <p class="mn-t">Projetos</p>
-    <div class="mn-g mn-pj"><a href="index.html#projetos">Todos</a><a href="index.html#paideia">Paideia</a><a href="index.html#hub">Hub de Suporte</a><a href="index.html#bi">BI</a><a href="index.html#poiesis">Poiesis</a><a href="index.html#pedidos">Site de pedidos</a></div>
+    <div class="mn-g mn-pj"><a href="index.html#projetos">Todos</a><a href="index.html#paideia">Paideia</a><a href="index.html#nous">Nous (RAG)</a><a href="index.html#hub">Hub de Suporte</a><a href="index.html#bi">BI</a><a href="index.html#poiesis">Poiesis</a><a href="index.html#pedidos">Site de pedidos</a></div>
     <a class="btn btn-or btn-sm mn-fale" href="#contato">Falar comigo</a>
   </div>
 </header>
@@ -202,9 +202,11 @@
         <ul class="job-list">
           <li>Sistema web que reúne secretaria, sala de aula, gestão da rede e espaço do aluno, com diário de classe, planejamento ligado à BNCC e permissões por tela.</li>
           <li>Quadro de horários automático, boletim com QR de validação e painéis de BI. Em homologação, com dados fictícios.</li>
+          <li>Nous, assistente virtual com RAG de domínio fechado (LLM: Google Gemini): respostas ancoradas na base de conhecimento, com fontes citadas, guardrails de escopo, human-in-the-loop e proteção de dados pessoais.</li>
         </ul>
         <div class="job-links">
           <a href="index.html#paideia">Ver o Paideia <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <a href="index.html#nous">Ver a Nous <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
         </div>
       </article>
       <article class="job job-po rv" style="--d:.08s">
@@ -351,7 +353,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/cv.js?v=20261231a" defer></script>
-<script src="assets/js/toque.js?v=20261231a" defer></script>
+<script src="assets/js/cv.js?v=20270101a" defer></script>
+<script src="assets/js/toque.js?v=20270101a" defer></script>
 </body>
 </html>

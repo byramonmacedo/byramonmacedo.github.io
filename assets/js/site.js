@@ -31,7 +31,7 @@
   let navHover = false;
   const spyMap = [
     ['inicio', 'inicio'], ['servicos', 'servicos'], ['sobre', 'sobre'], ['porque', 'sobre'],
-    ['projetos', 'projetos'], ['paideia', 'projetos'], ['paideiatudo', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['pedidos', 'projetos'], ['automacoes', 'projetos'],
+    ['projetos', 'projetos'], ['paideia', 'projetos'], ['paideiatudo', 'projetos'], ['nous', 'projetos'], ['hub', 'projetos'], ['hubtudo', 'projetos'], ['poiesis', 'projetos'], ['pedidos', 'projetos'], ['automacoes', 'projetos'],
     ['contato', 'contato'], ['formacao', 'contato'], ['rodape', 'contato'],
   ].map(([id, key]) => [document.getElementById(id), spyLinks.find(a => a.dataset.spy === key)]).filter(x => x[0] && x[1]);
   let curLink = spyLinks[0];
@@ -309,6 +309,11 @@
       { src: 'assets/img/paideia-mensagens@2x.webp?v=5', thumb: 'assets/img/paideia-mensagens.webp?v=5', label: 'Mensagens', cap: 'Mensagens: conversas entre equipe, alunos e famílias. Dados fictícios.' },
       { src: 'assets/img/paideia-cardapios@2x.webp?v=5', thumb: 'assets/img/paideia-cardapios.webp?v=5', label: 'Cardápios', cap: 'Cardápios: a semana da alimentação escolar em colunas. Dados fictícios.' },
       { src: 'assets/img/paideia-transporte@2x.webp?v=5', thumb: 'assets/img/paideia-transporte.webp?v=5', label: 'Transporte', cap: 'Transporte escolar: rotas, veículos, motoristas e alunos por rota. Dados fictícios.' },
+    ],
+    nous: [
+      { src: 'assets/img/nous-conversa.webp', label: 'Conversa', cap: 'Conversa com a Nous: passo a passo, link para a tela e os artigos usados na resposta. Dados fictícios.' },
+      { src: 'assets/img/nous-base.webp', label: 'Base de conhecimento', cap: 'Base de conhecimento: artigos por categoria e situação, com quem pode ver cada um. Dados fictícios.' },
+      { src: 'assets/img/nous-ajuda.webp', label: 'Ajuda', cap: 'Ajuda: a mesma base aberta a todos os usuários, com busca e categorias. Dados fictícios.' },
     ],
     hub: [
       { src: 'assets/img/hub-painel@2x.webp', thumb: 'assets/img/hub-painel.webp', label: 'Painel', cap: 'Painel de chamados: quanto foi resolvido, prazo, módulos, meses e mapa de calor, lidos das próprias planilhas e filtrados por município. Dados e nomes fictícios.' },
@@ -624,6 +629,43 @@
       if (!IM.tocou) imEnvia();
     }), { threshold: innerWidth <= 900 ? .25 : .5 });
     imIO.observe(im);
+  }
+
+  /* ---------- Nous: o caminho da resposta ---------- */
+  const nx = $('#nx'), nxMsgs = $('#nxMsgs'), nxMsg = $('#nxMsg'), nxNodes = $$('#nxPath li'), nxB = $$('#nxQ button');
+  const NX = { run: 0, tocou: false, casos: [
+    { p: 'Como faço a chamada?', passos: ['É dúvida de uso do Paideia: pode seguir.', 'Encontrou 2 artigos publicados que esta pessoa pode ver.', 'Não há dado pessoal na pergunta.', 'Resposta escrita só com os 2 artigos, que aparecem como fonte.'],
+      r: '<ol><li>Abra o <b>Diário de Classe</b> da turma.</li><li>Marque só quem faltou.</li><li>Clique em <b>Gravar chamada</b>.</li><li>Confira as habilidades da BNCC e clique em <b>Registrar aula</b>.</li></ol>', f: ['Fazer a chamada e registrar a aula', 'Fazer a chamada do AEE'] },
+    { p: 'Como analiso a inscrição do CPF 000.000.000-00?', passos: ['É dúvida de uso do Paideia: pode seguir.', 'Encontrou o artigo sobre as inscrições recebidas.', 'O Google recebe: “Como analiso a inscrição do CPF [documento]?”', 'O Google recebeu “CPF [documento]” no lugar do número. Resposta escrita só com o artigo.'],
+      r: '<ol><li>Abra a inscrição em <b>Inscrições recebidas</b>.</li><li>Passe de <b>Recebida</b> para <b>Em análise</b> e depois <b>Deferida</b>.</li><li>Use <b>Matricular</b> para escolher a turma.</li></ol>', f: ['Analisar as inscrições recebidas'] },
+    { p: 'Escreva uma redação sobre o meio ambiente', fora: true, passos: ['Não é sobre o Paideia: a Nous para aqui e o Google nem é chamado.'],
+      r: 'Só respondo dúvidas sobre o uso do Paideia, com o que está na base de conhecimento. Não achei isso por aqui e registrei a pergunta para a equipe.' },
+  ] };
+  const nxResp = c => `<div class="nx-m">${c.r}${c.f ? `<span class="nx-go">Abrir a tela →</span><div class="nx-f"><small>Artigos usados</small>${c.f.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
+  function nxStep(n, msg, fora) {
+    nxNodes.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n); li.classList.toggle('nao', !!fora && i === 0); li.classList.toggle('pula', !!fora && i > 0); });
+    nxMsg.textContent = msg;
+  }
+  async function nxToca(k) {
+    const id = ++NX.run, c = NX.casos[k], ok = () => id === NX.run;
+    nxB.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+    const eu = `<div class="nx-m eu">${c.p}</div>`;
+    nxMsgs.innerHTML = eu + '<div class="nx-m nx-dig" aria-hidden="true"><i></i><i></i><i></i></div>';
+    for (let i = 0; i < c.passos.length; i++) { nxStep(i, c.passos[i], c.fora); await lkPause(c.fora ? 900 : 1250); if (!ok()) return; }
+    if (!c.fora) nxStep(4, c.passos[3]);
+    nxMsgs.innerHTML = eu + nxResp(c);
+  }
+  nxB.forEach((b, i) => b.addEventListener('click', () => { NX.tocou = true; nxToca(i); }));
+  $$('[data-nous]').forEach(b => b.addEventListener('click', () => openLB(GAL.nous, +b.dataset.nous, b)));
+  nxMsgs.innerHTML = `<div class="nx-m eu">${NX.casos[0].p}</div>` + nxResp(NX.casos[0]);
+  nxStep(4, NX.casos[0].passos[3]); nxB[0].classList.add('on');
+  if (!RM) { // refaz o caminho sozinha na primeira vez que aparece
+    const nxIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      nxIO.disconnect();
+      if (!NX.tocou) nxToca(0);
+    }), { threshold: innerWidth <= 900 ? .25 : .5 });
+    nxIO.observe(nx);
   }
 
   /* ---------- automações ---------- */

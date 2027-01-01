@@ -1108,3 +1108,46 @@ dialog{color:inherit}
 .im-nota a{color:#15803D;text-decoration:underline;text-underline-offset:4px}
 .pe-back>.btn{margin-top:26px}
 @media (max-width:900px){.im-sec{margin-top:80px}.im-msg{margin-top:16px;min-height:92px}}
+/* Nous: assistente com RAG do Paideia */
+.nous{padding:110px 0 120px;background:#EEF1FA}
+.nous .pe-steps li:nth-child(n){grid-column:span 2}
+.nous .hx-stats{margin-top:64px;border-color:#D5DBEA}
+.nous .pe-head{max-width:960px}
+.nx-q{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.nx-q button{min-height:52px;padding:0 24px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #CFD6E6;font-size:17px;font-weight:700;color:var(--ink);transition:background .25s,color .25s,box-shadow .25s}
+.nx-q button:hover{box-shadow:inset 0 0 0 1.5px #3A55B8}
+.nx-q button.on{background:#172B4D;color:#fff;box-shadow:none}
+.nx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center;max-width:1060px;margin:34px auto 0}
+.nx-chat{display:flex;flex-direction:column;height:520px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 34px 70px -40px rgba(15,28,54,.6)}
+.nx-top{display:flex;align-items:center;gap:14px;padding:18px 24px;background:linear-gradient(110deg,#0f1c36,#23386b);color:#fff}
+.nx-top b{display:block;font-size:20px;line-height:1.2}
+.nx-top div span{font-size:15px;font-weight:500;color:rgba(255,255,255,.78)}
+.nx-av{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#172B4D,#3A55B8 50%,#7056C4);box-shadow:0 0 0 2px #D6B46A}
+.nx-av svg{width:27px;height:27px}
+.nx-msgs{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 24px}
+.nx-m{max-width:88%;padding:14px 18px;border-radius:20px;background:#EEF1FA;font-size:16.5px;font-weight:500;line-height:1.42;color:#172B4D;animation:nxin .35s var(--e) both}
+.nx-m.eu{align-self:flex-end;background:#2C4A94;color:#fff}
+.nx-m ol{display:grid;gap:7px;counter-reset:n}
+.nx-m li{position:relative;padding-left:26px;counter-increment:n}
+.nx-m li::before{content:counter(n);position:absolute;left:2px;font-weight:800;color:#3A55B8}
+.nx-go{display:block;margin-top:12px;font-weight:700;color:#945A06}
+.nx-f{display:grid;gap:3px;margin-top:12px;padding-top:11px;border-top:1px solid #D5DBEA;font-size:15px;font-weight:700;color:#2C4A94}
+.nx-f small{font-size:14px;color:#56627a}
+.nx-dig{display:flex;gap:6px;padding:18px}
+.nx-dig i{width:8px;height:8px;border-radius:50%;background:#7C89A6;animation:nxdig .8s infinite alternate}
+.nx-dig i:nth-child(2){animation-delay:.16s}.nx-dig i:nth-child(3){animation-delay:.32s}
+@keyframes nxin{from{opacity:0;transform:translateY(8px)}}
+@keyframes nxdig{to{transform:translateY(-5px);opacity:.5}}
+.nx-path .im-msg{background:#fff;min-height:74px}
+.lk-path li.nao .lk-ic{background:#B42318!important;color:#fff;box-shadow:0 0 0 7px rgba(180,35,24,.14)!important}
+.lk-path li.pula{opacity:.4}
+.pf-g a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){
+  .nous{padding:80px 0 88px}
+  .nx{grid-template-columns:1fr;gap:26px;margin-top:24px}
+  .nx-path{order:-1}
+  .nx-q{gap:8px;margin-top:28px}.nx-q button{min-height:48px;padding:0 18px;font-size:16px}
+  .nx-chat{height:auto;min-height:530px;border-radius:24px}
+  .nx-msgs{padding:18px 16px}.nx-m{max-width:94%;font-size:16px}
+}
+@media (max-width:640px){.nous .pe-steps li:nth-child(n){grid-column:1/-1}}
